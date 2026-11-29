@@ -39,6 +39,7 @@ flowchart LR
 
 | Endpoint | Parameters | Returns |
 | --- | --- | --- |
+| `GET /` | — | HTML landing page: what the service is, the three endpoints, and why `/api/...` is the real surface |
 | `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
 | `GET /api/filters` | — | distinct `languages`, `licenses`, `age_units` |
 | `GET /api/stats` | — | totals, missing-language / missing-license counts, top-10 groupings |
@@ -100,6 +101,7 @@ cd ../frontend && npm install && npm run dev
 | Browser (React) | 25 rows/page, 26 pages; search "flight" → 44; Python → 170; sort toggles ▲/▼; Next advances to page 2 |
 | Console | no JS errors, every `/api/*` call 200 |
 | Layout | 1280 px: `scrollWidth == innerWidth`, zero clipped cells |
+| `GET /` | 200, styled landing page; `/api/nope` still 404 (JSON for clients, whitelabel for browsers) |
 
 `Probe.java` exists because the JDBC step is the one that cannot be reasoned about: it isolates whether
 UCanAccess can open the file and what the column names look like, before any Spring code runs.

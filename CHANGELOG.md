@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- `LandingController` in Project 05: `GET /` returns a small HTML index instead of the Spring whitelabel 404. It states what the service is, links the three endpoints and the React client, and records that unknown paths still 404.
 - `09-ENGINEERING-PROJECTS/05-nasa-repository-registry/`: first working code in the repository — Spring Boot 3.5 API over the Access registry (UCanAccess, JdbcTemplate, explicit DataSource) plus a React 19 + TypeScript + Vite client with search, language/license/age filters, sortable columns and pagination. Verified in-browser: 636 rows, 26 pages, `q=flight` → 44, `language=Python` → 170, no console errors, no layout overflow at 1280 px.
 - Registry identifiers renamed to lower case: table `nasa_github_repositories`, columns `repo_id`, `full_name`, `repo_name`, `owner`, `language`, `license`, `age_value`, `age_unit`, `is_public`, `url`, `description`, `last_pushed`, `captured_on`; files `db/nasa_github_repositories.accdb` and `.csv`.
 - `tools/export_nasa_repos.py` gains the matching default output path.
