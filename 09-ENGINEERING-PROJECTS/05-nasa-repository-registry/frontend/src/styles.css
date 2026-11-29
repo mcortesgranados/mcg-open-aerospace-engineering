@@ -205,3 +205,37 @@ td.center .chip { margin: 0 auto; }
 .chip.status-closed     { background: #ffebee; color: #b71c1c; border: 1px solid #ef9a9a; }
 .chip.status-unscanned  { background: #f5f5f5; color: #757575; border: 1px solid #e0e0e0; }
 .kpi.good b { color: #2e7d32; }
+/* Contribution legend */
+.legend { margin-top: 26px; padding-top: 18px; border-top: 2px solid var(--line); }
+.legendIntro { max-width: 96ch; color: #37474f; font-size: 0.92em; margin: 0 0 12px; }
+.legendGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 10px;
+}
+.legendCard {
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: var(--panel);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+}
+.legendCard.status-open { border-left-color: #2e7d32; }
+.legendCard.status-documented { border-left-color: #1565c0; }
+.legendCard.status-silent { border-left-color: #90a4ae; }
+.legendCard.status-gated { border-left-color: #f9a825; }
+.legendCard.status-closed { border-left-color: #c62828; }
+.legendCard.status-unscanned { border-left-color: #e0e0e0; }
+.legendHead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.legendCount { font-size: 1.25em; font-weight: 700; color: #37474f; font-variant-numeric: tabular-nums; }
+.legendCard .legendSignals {
+  margin: 8px 0 6px;
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.74em;
+  color: #546e7a;
+  letter-spacing: 0.01em;
+}
+.legendCard p { font-size: 0.86em; color: #37474f; margin: 0; line-height: 1.5; }
+.legendFoot { margin: 12px 0 0; font-size: 0.82em; color: var(--muted); max-width: 100ch; }

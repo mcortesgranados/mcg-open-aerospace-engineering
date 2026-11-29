@@ -10,6 +10,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- Contribution legend on the Registry tab: six cards (open, documented, silent, gated, closed, unscanned) with the signal combination, a plain-language definition and the live count, so a chip's meaning is documented in the UI rather than only in the scanner.
+
+### Fixed
+- Legend cards rendered without their status modifier class, so all six left borders were grey; the grid also produced a lopsided 4+2 layout at 1280 px. Cards now carry `legendCard status-<name>`, the grid minimum is 320 px (3+3), and the monospace signals line was being overridden by the card paragraph rule — it has its own selector and a darkened colour (4.37:1 → 5.66:1).
+
+### Added
 - `tools/scan_contributions.py`: probes all 636 repositories for a contribution contract (CONTRIBUTING.md, CODE_OF_CONDUCT.md, GOVERNANCE.md via raw.githubusercontent, plus has_issues from the API) and derives `contribution_status`: open 12, documented 95, silent 513, gated 3, closed 13. Cached in db/contribution_cache.json, ~80 s for the full scan, no token required.
 - Registry schema: seven new columns — has_contributing, has_code_of_conduct, has_governance, issues_enabled, contribution_score, contribution_status, contribution_checked — plus an index on contribution_status.
 - API: `contribution_status` filter, `by_contribution_status` in /api/stats, and the new fields in every row payload.

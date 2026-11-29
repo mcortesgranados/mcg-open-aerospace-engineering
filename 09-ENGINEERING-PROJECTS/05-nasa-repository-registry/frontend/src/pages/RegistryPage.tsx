@@ -5,6 +5,40 @@ import type { AgeUnit, Filters, Page, Repository, SortKey, Stats } from '../type
 
 const PAGE_SIZES = [10, 25, 50, 100]
 
+const STATUS_DEFS: { status: string; signals: string; meaning: string }[] = [
+  {
+    status: 'open',
+    signals: 'guide + code of conduct + issues · score 3-4',
+    meaning: 'A stated process, a conduct policy and a working channel. This is the only status where proposing work is worth the effort.',
+  },
+  {
+    status: 'documented',
+    signals: 'guide + issues · score 2-3',
+    meaning: 'The project says how to contribute and will read issues, but publishes no conduct policy. Workable; expect the process to be informal.',
+  },
+  {
+    status: 'silent',
+    signals: 'issues only · score 1',
+    meaning: 'A tracker exists and nothing else. You can report a defect, but nothing tells you whether a patch would be welcome.',
+  },
+  {
+    status: 'gated',
+    signals: 'guide, issues disabled · score 1-2',
+    meaning: 'Documentation written for an internal team. The rules are visible, the door is not.',
+  },
+  {
+    status: 'closed',
+    signals: 'neither · score 0',
+    meaning: 'Published for transparency or reproducibility, not for co-development. Read it, fork it, cite it — do not queue a pull request.',
+  },
+  {
+    status: 'unscanned',
+    signals: 'not probed yet',
+    meaning: 'Outside the last scan window. Re-run the scanner to fill this in.',
+  },
+]
+
+
 export default function RegistryPage() {
   const [stats, setStats] = useState<Stats | null>(null)
   const [filters, setFilters] = useState<Filters | null>(null)
@@ -185,6 +219,40 @@ export default function RegistryPage() {
           <button disabled={!page || page.page + 1 >= page.total_pages} onClick={() => setPageIndex((p) => p + 1)}>Next</button>
         </span>
       </footer>
+
+      <section id="contribution-legend" className="legend">
+        <h2 className="sub">What “contribution” means here</h2>
+        <p className="legendIntro">
+          Each repository is probed once for a contribution contract: a published <code>CONTRIBUTING.md</code>, a
+          <code>CODE_OF_CONDUCT.md</code>, a <code>GOVERNANCE.md</code>, and whether the GitHub issue tracker is
+          open. The four signals give a score from 0 to 4, and the score decides the status. The question is not
+          whether the code is open — every row here is public and permissively licensed — but whether an
+          <strong> outsider has a stated way in</strong>.
+        </p>
+
+        <div className="legendGrid">
+          {STATUS_DEFS.map((def) => {
+            const count = stats?.by_contribution_status?.find((s) => s.label === def.status)?.count
+            return (
+              <article key={def.status} className={`legendCard status-${def.status}`}>
+                <div className="legendHead">
+                  <span className={`chip status-${def.status}`}>{def.status}</span>
+                  {typeof count === 'number' && <span className="legendCount">{count.toLocaleString()}</span>}
+                </div>
+                <p className="legendSignals">{def.signals}</p>
+                <p>{def.meaning}</p>
+              </article>
+            )
+          })}
+        </div>
+
+        <p className="legendFoot">
+          Scan produced by <code>tools/scan_contributions.py</code> and stored in the
+          <code> contribution_* </code> columns of <code>nasa_github_repositories</code>. Re-running it refreshes
+          the status; the shortlist of repositories worth approaching is in
+          <a href="../../docs/contributions.md"> docs/contributions.md</a>.
+        </p>
+      </section>
 
       <p className="note">
         Age columns are a snapshot of “last updated” at capture time; <code>last_pushed</code> holds the absolute

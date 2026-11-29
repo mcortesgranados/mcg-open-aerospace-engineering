@@ -138,6 +138,8 @@ four probes per repository — `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNA
 | `closed` | neither | red |
 
 Distribution over 636 repositories: **open 12 · documented 95 · silent 513 · gated 3 · closed 13**.
+The same definitions are published in the app, below the table, as six cards with live counts — so the meaning of a
+chip never depends on reading the source of the scanner.
 `nasa/fprime` scores 4/4; `nasa/opera-sds-pcm` is `closed`. Shortlist and reasoning:
 [`docs/contributions.md`](../../docs/contributions.md).
 
