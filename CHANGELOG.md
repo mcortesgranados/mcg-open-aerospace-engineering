@@ -10,6 +10,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- `tools/export_nasa_repos.py`: exports a GitHub organisation's public repositories to CSV, splitting "last updated" into `AgeValue` (integer) and `AgeUnit` (minutes/hours/days/weeks/months/years).
+- `tools/build_access_db.ps1`: builds an MS Access `.accdb` with a `Repositories` table — 13 fields, primary key, unique `FullName` index, three lookup indexes, per-field descriptions and validation rules.
+- `08-DATASETS-AND-APIS/datasets/nasa-repositories.md`: dataset record for the registry — schema, rebuild commands, snapshot metrics, limitations.
+- Registry populated with all 636 public `nasa` repositories (2026-11-29): 44 languages, 9 license labels, 108 without language, 261 without license.
 - `docs/sources/s6-nasa-github.html`: first per-source dossier. Expands register entry S6 (NASA on GitHub) into nine sections — at-a-glance record, why the source qualifies, seven individually verified repositories with licenses and activity, the license-detection trap (NOASSERTION vs Apache-2.0 vs NOSA 1.3), the GitHub-versus-Software-Catalog distinction, a six-step adoption checklist, handling rules, limitations and the request-by-request verification log.
 - Index sources table: S6 links to its dossier and carries a `dossier` chip.
 - Sidebar and chip contrast raised to WCAG AA (`.warn` text `#a33d00`, micro-labels `#546e7a`).

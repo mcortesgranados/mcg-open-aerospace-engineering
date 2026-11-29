@@ -1,0 +1,98 @@
+# Dataset — NASA repository registry (MS Access)
+
+> Status: generated · Class: `DATA` (GitHub API metadata) + `ORIGINAL` (schema and tooling) · Verified: 2026-11-29
+
+A local MS Access database that consolidates the public repository inventory of the `nasa` GitHub
+organisation into one editable table. It exists for management and review rather than publication: the
+binary is regenerable from the API and is therefore **not committed** to the repository.
+
+## Why Access
+
+The registry is meant to be filtered, sorted, annotated and corrected by hand — for example to record
+which repositories were reviewed for a dossier, or to mark a repository as adopted. Access gives that
+without writing an application. The same rows are also exported to CSV, so nothing depends on Access
+for reading the data.
+
+## Files
+
+| File | Tracked | Purpose |
+| --- | --- | --- |
+| `db/nasa-repositories.accdb` | No (git-ignored) | The registry itself, one table |
+| `db/nasa-repos.csv` | No (git-ignored) | Flat export, UTF-8 with BOM, one row per repository |
+| `tools/export_nasa_repos.py` | Yes | Fetches the organisation and writes the CSV |
+| `tools/build_access_db.ps1` | Yes | Creates the `.accdb` and loads the CSV |
+
+Ignoring both generated files follows the data rule in [`08-DATASETS-AND-APIS/README.md`](../README.md)
+§D4: commit schemas, fixtures and retrieval scripts — never bulk data.
+
+## Rebuild
+
+```bash
+python tools/export_nasa_repos.py --org nasa --out db/nasa-repos.csv
+pwsh -NoProfile -File tools/build_access_db.ps1 -Csv db/nasa-repos.csv -Accdb db/nasa-repositories.accdb
+```
+
+Requires Python 3.11+ with no third-party packages, and Microsoft Access 2007 or later. The first
+command makes seven unauthenticated GitHub API calls; with `--token` a personal access token raises the
+rate limit.
+
+## Table `Repositories`
+
+| Field | Type | Rules | Meaning |
+| --- | --- | --- | --- |
+| `RepoID` | AutoNumber | Primary key | Surrogate key |
+| `FullName` | Short Text (200) | Required, unique | `owner/repo` |
+| `RepoName` | Short Text (100) | Required | Repository name |
+| `Owner` | Short Text (100) | Required, indexed | Organisation or user |
+| `Language` | Short Text (50) | Required, indexed | Primary language, or `Not specified` |
+| `License` | Short Text (120) | Required | License label, or `Not specified` |
+| `AgeValue` | Long Integer | Required, `>0`, indexed with `AgeUnit` | Magnitude of the last update |
+| `AgeUnit` | Short Text (10) | Required, `In ('minutes','hours','days','weeks','months','years')` | Unit that qualifies `AgeValue` |
+| `IsPublic` | Yes/No | Required | Publicly readable |
+| `URL` | Short Text (255) | Required | Canonical repository URL |
+| `Description` | Long Text | Optional | Repository description, may be empty |
+| `LastPushed` | Date/Time | Optional | Absolute timestamp the age was derived from |
+| `CapturedOn` | Date/Time | Optional | When the snapshot was taken |
+
+### Why the age is two columns
+
+`"2 hours ago"` in a single text column cannot be sorted, filtered or compared. Splitting it gives a
+numeric field for logic (`WHERE AgeValue <= 24 AND AgeUnit = 'hours'`) and a text field that states the
+unit. `LastPushed` keeps the absolute time so the age can be recomputed — the two age columns are a
+snapshot and go stale, the timestamp does not.
+
+## Snapshot contents — 2026-11-29
+
+| Metric | Value |
+| --- | --- |
+| Rows | 636 (matches the 636 repositories reported by the organisation page) |
+| Public / private | 636 / 0 — the export requests `type=public` only |
+| Distinct languages | 44 |
+| Distinct licenses | 9 |
+| `Language = 'Not specified'` | 108 |
+| `License = 'Not specified'` | 261 |
+| Age distribution | years 316 · days 163 · months 144 · hours 13 |
+
+## Known limitations
+
+- **It is a snapshot.** Ages are frozen at capture time; re-run the export to refresh. Do not treat
+  `AgeValue` as live.
+- **`License` is GitHub's label, not an SPDX identifier.** `Other` means GitHub could not classify the
+  file; `Not specified` means no license file was detected. Both require opening the repository's
+  `LICENSE` before any reuse — see the S6 dossier, section 4.
+- **Descriptions are raw GitHub text**, sometimes truncated by the API and sometimes absent.
+- **No stars, forks or open issues.** Deliberately out of scope; add columns if they earn their place.
+- **Access is proprietary.** The CSV is the portable artefact; nothing here requires Access to read.
+
+## Suggested next steps
+
+1. Add a `Reviewed` (Yes/No) and `Notes` field so the table doubles as a review log for the source
+   dossiers.
+2. Build a query for stale candidates:
+   `SELECT RepoName, LastPushed FROM Repositories WHERE LastPushed < DateAdd('yyyy', -1, Now()) ORDER BY LastPushed;`
+3. Attach a combo box to `AgeUnit` using the validation list already stored in the field description.
+
+## Sources
+
+GitHub REST API, `GET /orgs/nasa/repos?type=public` — classified `DATA` under register entry
+[S6](../../SOURCES.md), verified 2026-11-29. Organization page: <https://github.com/nasa>.

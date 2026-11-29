@@ -74,3 +74,6 @@ desktop.ini
 # Local verification artifacts (browser screenshots, throwaway scripts)
 shots/
 _*.py
+
+# Generated local database artifacts (regenerable from tools/)
+db/
