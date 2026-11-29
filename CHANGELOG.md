@@ -9,6 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Changed
+- Visual index restyled to a light theme (`docs/index.html`, `docs/index.es.html`): light page background with white content area, blue/green/purple heading hierarchy, blue note cards, amber callouts, bordered tables with per-row colour markers and hover highlight, and a right-aligned grey footer. Applied in both languages with a shared stylesheet block.
+- The verified-sources register uses the traceability table variant: grouped row tints, gradient header and colour-coded `S1…S13` identifiers with left borders.
+- Fixed a 226 px horizontal overflow below 826 px viewport width by adding `min-width: 0` to the layout column and grid children, and `max-width: 100%` to table wrappers. Verified at 1440 px, 600 px and 380 px with zero page-level scroll.
+
 ### Planned
 - Phase 1 content: discipline overview pages, vehicle dossiers, glossary expansion.
 - `tools/check_structure.py`, markdownlint configuration, link-check CI workflow.

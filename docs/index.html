@@ -7,136 +7,219 @@
 <meta name="description" content="Index of the current state of the Open Aerospace Engineering repository: architecture, governance documents, engineering projects, verified sources, roadmap and executed validation.">
 <style>
   :root{
-    --bg:#0b1220; --bg-2:#070d18; --panel:#0f1a2b; --line:#1e293b; --line-soft:#16233a;
-    --text:#e2e8f0; --muted:#94a3b8; --accent:#22d3ee; --accent-2:#67e8f9; --amber:#fcd34d;
+    --bg:#fafbfc; --panel:#fff; --line:#e0e0e0; --line-soft:#eceff1; --text:#23272f;
+    --muted:#5f6b7a; --blue:#1565c0; --blue-dark:#0d47a1; --green:#2e7d32;
+    --purple:#7b1fa2; --orange:#ef6c00; --note-bg:#e3f2fd; --note-line:#1976d2;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
-    margin:0;background:var(--bg);color:var(--text);
-    font:16px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
+    margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;
   }
-  a{color:var(--accent-2);text-decoration:none}
+  a{color:var(--blue);text-decoration:none}
   a:hover{text-decoration:underline}
-  a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  a:focus-visible{outline:2px solid #64b5f6;outline-offset:2px;border-radius:3px}
 
-  .layout{display:grid;grid-template-columns:262px minmax(0,1fr);min-height:100vh}
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
   aside{
     position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
-    padding:26px 18px 32px;background:var(--bg-2);border-right:1px solid var(--line);
+    padding:22px 16px 28px;background:var(--panel);border-right:1px solid var(--line);
   }
-  .brand{display:flex;gap:10px;align-items:center;margin-bottom:4px}
-  .brand strong{color:#f8fafc;font-size:14.5px;line-height:1.3;display:block}
-  .brand small{color:var(--muted);font-size:11.5px;letter-spacing:.04em}
-  aside nav{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+  main{max-width:none;min-width:0;margin:0;padding:16px 20px 48px;background:var(--panel)}
+
+  /* ---------- Sidebar ---------- */
+  .brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+  .brand strong{display:block;color:var(--blue);font-size:14.5px;line-height:1.3;font-weight:700}
+  .brand small{color:#78909c;font-size:11.5px;letter-spacing:.03em}
+  aside nav{margin-top:20px;display:flex;flex-direction:column;gap:1px}
   aside nav span.navlabel{
-    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#64748b;
-    padding:0 10px 8px;font-weight:700;
+    padding:0 10px 8px;color:#90a4ae;font-size:10.5px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;
   }
-  aside nav a{padding:6px 10px;border-radius:6px;color:#cbd5e1;font-size:13.5px;border-left:2px solid transparent}
-  aside nav a:hover{background:#111d2f;color:#f8fafc;text-decoration:none;border-left-color:#334155}
-  aside .meta{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:#64748b;line-height:1.8}
+  aside nav a{
+    padding:6px 10px;border-radius:5px;border-left:3px solid transparent;
+    color:#37474f;font-size:13.5px;
+  }
+  aside nav a:hover{background:var(--note-bg);color:var(--blue-dark);border-left-color:var(--blue);text-decoration:none}
+  aside .meta{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:#78909c;font-size:11.5px;line-height:1.8}
   aside .meta code{font-size:11px}
 
-  main{padding:52px 48px 88px;max-width:1120px}
-  .eyebrow{color:var(--accent);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-  h1{font-size:clamp(28px,4vw,40px);line-height:1.18;letter-spacing:-.015em;margin:10px 0 14px;color:#f8fafc}
-  h2{font-size:21px;line-height:1.3;margin:0 0 10px;color:#f1f5f9;letter-spacing:-.01em}
-  h3{font-size:15.5px;margin:0 0 6px;color:#f1f5f9}
-  h4{font-size:13px;margin:14px 0 6px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.07em}
-  h3.sub{font-size:13px;margin:16px 0 6px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.07em;font-weight:600}
-  p{margin:0 0 12px}
-  .lead{color:#b6c2d4;font-size:17px;max-width:74ch}
-  section{padding:42px 0;border-top:1px solid var(--line-soft)}
-  section:first-of-type{border-top:0;padding-top:34px}
-  .sec-head{margin-bottom:18px;max-width:80ch}
-  .sec-head p{color:var(--muted);font-size:14.5px;margin:0}
-
-  .hero{border:1px solid var(--line);border-radius:14px;padding:30px 30px 26px;background:
-    radial-gradient(1200px 320px at 12% -20%,rgba(34,211,238,.13),transparent 60%),var(--panel);margin-bottom:6px}
-  .hero-top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
-  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
-  .chip{display:inline-block;font-size:11px;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.7}
-  .ok{color:#6ee7b7;border-color:#065f46;background:#052e24}
-  .warn{color:var(--amber);border-color:#78350f;background:#2a1c05}
-  .info{color:#93c5fd;border-color:#1e3a8a;background:#0b1a33}
-  .neutral{color:#cbd5e1;border-color:#334155;background:#111d2f}
-  .orbit{flex:0 0 96px;opacity:.9}
-
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin-top:24px}
-  .kpi{background:#0c1626;border:1px solid var(--line);border-radius:10px;padding:14px 14px 12px}
-  .kpi b{display:block;font-size:25px;color:#f8fafc;line-height:1.15;letter-spacing:-.02em}
-  .kpi span{font-size:11.5px;color:var(--muted);display:block;margin-top:2px}
-
-  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:#0c1626}
-  table{width:100%;border-collapse:collapse;font-size:13.5px}
-  th{text-align:left;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#8fa1b8;
-     border-bottom:1px solid var(--line);padding:10px 14px;font-weight:700;white-space:nowrap}
-  td{padding:10px 14px;border-bottom:1px solid #131f31;vertical-align:top}
-  tr:last-child td{border-bottom:0}
-  tbody tr:hover td{background:#0e1929}
-  td.num{font-variant-numeric:tabular-nums;color:#cbd5e1;white-space:nowrap}
-
-  code{font-family:"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;font-size:12.5px;
-       background:#111d2f;border:1px solid #1e293b;border-radius:4px;padding:1px 5px;color:#a5f3fc}
-  pre{margin:0;background:var(--bg-2);border:1px solid var(--line);border-left:3px solid var(--accent);
-      border-radius:8px;padding:14px 16px;overflow:auto;font-size:12.5px;line-height:1.7;color:#cbd5e1}
-  pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
-
-  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 17px}
-  .card .path{font-size:12px;color:#8fa1b8;font-family:Consolas,monospace}
-  .card p{font-size:13.5px;color:#b6c2d4;margin:6px 0 0}
-  .stack{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-  .stack span{font-size:11px;color:#cbd5e1;background:#111d2f;border:1px solid #1e293b;border-radius:5px;padding:2px 7px}
-
-  ul.clean{padding-left:18px;margin:8px 0 0;color:#b6c2d4;font-size:14px}
-  ul.clean li{margin-bottom:6px}
-  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
-
-  .timeline{list-style:none;padding:0;margin:18px 0 0;border-left:1px solid var(--line)}
-  .timeline li{padding:0 0 22px 26px;position:relative}
-  .timeline li::before{content:"";position:absolute;left:-5.5px;top:7px;width:8px;height:8px;border-radius:50%;
-    background:#334155;border:2px solid var(--bg)}
-  .timeline li.active::before{background:var(--accent);box-shadow:0 0 0 4px rgba(34,211,238,.14)}
-  .timeline li:last-child{padding-bottom:0}
-  .timeline h3{margin-bottom:2px}
-  .timeline .when{font-size:11.5px;color:#8fa1b8;text-transform:uppercase;letter-spacing:.08em}
-  .timeline p{font-size:13.5px;color:#b6c2d4;margin:6px 0 0}
-
-  .callout{border:1px solid #78350f;background:#1c1405;border-radius:10px;padding:14px 16px;margin-top:14px}
-  .callout strong{color:var(--amber)}
-  .note{border:1px solid var(--line);background:#0c1626;border-radius:10px;padding:16px 18px;margin-top:16px}
-  .note p:last-child{margin-bottom:0}
-
-  footer{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:#64748b;font-size:12px}
-  footer p{margin:0 0 6px}
-  .divider{height:1px;background:var(--line);margin:22px 0}
+  /* ---------- Typography ---------- */
+  h1{color:var(--blue);font-size:clamp(28px,3.6vw,38px);line-height:1.18;letter-spacing:-.01em;margin:10px 0 12px}
+  h2{color:var(--green);font-size:21px;line-height:1.3;margin:32px 0 8px}
+  h3{color:var(--purple);font-size:16px;line-height:1.35;margin:24px 0 6px}
+  h4{color:#6a1b9a;font-size:12.5px;margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+  p{margin:0 0 10px}
+  .eyebrow{color:var(--blue);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .lead{max-width:78ch;color:#37474f;font-size:17px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
   .right{text-align:right}
-  .nowrap{white-space:nowrap}
+  section{padding:26px 0;border-top:1px solid var(--line-soft)}
+  section:first-of-type{border-top:0;padding-top:8px}
+  .sec-head{margin-bottom:14px}
+  .sec-head p{max-width:92ch;color:var(--muted);font-size:14.5px;margin:0}
+  h3.sub{color:var(--purple);font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:18px 0 6px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    margin:14px 0 6px;padding:26px 28px 22px;border:1px solid #c5d8ec;border-radius:10px;
+    background:linear-gradient(135deg,#f8fbff,#f7fcf8);box-shadow:0 6px 18px rgba(21,101,192,.08);
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+  .orbit{flex:0 0 96px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+
+  /* ---------- Tags / chips ---------- */
+  .chip{
+    display:inline-block;padding:3px 8px;border-radius:4px;border:0;
+    background:var(--note-bg);color:var(--blue);font-size:.82em;font-weight:600;
+    line-height:1.6;white-space:nowrap;
+  }
+  .ok{background:#e8f5e9;color:#1b5e20}
+  .warn{background:#fff8e1;color:#e65100}
+  .info{background:var(--note-bg);color:var(--blue-dark)}
+  .neutral{background:#eceff1;color:#455a64}
+  a.chip:hover{text-decoration:none;filter:brightness(.96)}
+  .langlink{padding:4px 10px}
+
+  /* ---------- KPI grid ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+  .kpi{
+    padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    box-shadow:0 3px 8px rgba(0,0,0,.04);
+  }
+  .kpi b{display:block;color:var(--blue);font-size:24px;line-height:1.15;letter-spacing:-.01em}
+  .kpi span{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+
+  /* ---------- Notes and callouts ---------- */
+  .note{
+    margin:18px 0;padding:16px 20px;border-left:4px solid var(--note-line);
+    border-radius:7px;background:var(--note-bg);
+  }
+  .note ul{list-style:disc inside;margin:0;padding-left:1.2em}
+  .note li{margin-bottom:3px;line-height:1.35}
+  .note p{margin:0 0 6px;line-height:1.5}
+  .note p:last-child{margin-bottom:0}
+  .callout{
+    margin:18px 0;padding:12px 18px;border-left:4px solid #fbc02d;
+    border-radius:5px;background:#fffde7;
+  }
+  .callout strong{color:#8d6e00}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{max-width:100%;overflow-x:auto;border:1px solid #ccc;border-radius:8px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:.93em}
+  th{
+    padding:6px;border:1px solid #ccc;background:#f6f8fa;
+    color:var(--blue);font-size:.86em;font-weight:700;text-align:left;white-space:nowrap;
+  }
+  td{padding:6px;border:1px solid #ccc;vertical-align:top}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:#455a64}
+
+  /* Shared table interaction: coloured row marker plus full-row hover */
+  table tbody tr{transition:background .15s ease,box-shadow .15s ease}
+  table tbody tr td:first-child::before{content:'🔹 '}
+  table tbody tr:nth-child(4n+1) td:first-child{background:#e8f5e9;border-left:5px solid var(--green)}
+  table tbody tr:nth-child(4n+2) td:first-child{background:var(--note-bg);border-left:5px solid var(--blue)}
+  table tbody tr:nth-child(4n+3) td:first-child{background:#fff3e0;border-left:5px solid var(--orange)}
+  table tbody tr:nth-child(4n) td:first-child{background:#f3e5f5;border-left:5px solid var(--purple)}
+  table tbody tr:hover td,table tbody tr:focus-within td{background:#dff3ff !important}
+  table tbody tr:hover,table tbody tr:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+
+  /* Traceability variant (used by the verified-sources register) */
+  .traceability{border:2px solid #90caf9;border-radius:9px;padding:6px;background:linear-gradient(135deg,#f8fbff,#f7fcf8)}
+  .traceability th,.traceability td{padding:10px}
+  .traceability th{background:linear-gradient(135deg,var(--blue),var(--green));border-color:var(--blue-dark);color:#fff}
+  .traceability tbody tr{transition:background .15s ease,box-shadow .15s ease}
+  .traceability tbody tr:hover td,.traceability tbody tr:focus-within td{background:#dff3ff !important}
+  .traceability tbody tr:hover,.traceability tbody tr:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+  .traceability .req-id::before{content:none}
+  .traceability .req-id{
+    white-space:nowrap;text-align:center;font-weight:900;color:var(--blue-dark);
+    background:var(--note-bg);border-radius:5px;
+  }
+  .traceability tbody tr:nth-child(-n+5) td{background:#eef8ff}
+  .traceability tbody tr:nth-child(n+6):nth-child(-n+8) td{background:#f3f0ff}
+  .traceability tbody tr:nth-child(n+9):nth-child(-n+10) td{background:#fff5e6}
+  .traceability tbody tr:nth-child(11) td{background:#fffde7}
+  .traceability tbody tr:nth-child(12) td{background:#e0f7fa}
+  .traceability tbody tr:nth-child(13) td{background:#fce4ec}
+  .traceability tbody tr:nth-child(-n+5) .req-id{color:#1b5e20;background:#dcedc8;border-left:5px solid var(--green)}
+  .traceability tbody tr:nth-child(n+6):nth-child(-n+8) .req-id{color:#4527a0;background:#e8eaf6;border-left:5px solid #5e35b1}
+  .traceability tbody tr:nth-child(n+9):nth-child(-n+10) .req-id{color:#e65100;background:#fff3e0;border-left:5px solid var(--orange)}
+  .traceability tbody tr:nth-child(11) .req-id{color:#795548;background:#fff8e1;border-left:5px solid #f9a825}
+  .traceability tbody tr:nth-child(12) .req-id{color:#006064;background:#e0f7fa;border-left:5px solid #00838f}
+  .traceability tbody tr:nth-child(13) .req-id{color:#880e4f;background:#fce4ec;border-left:5px solid #c2185b}
+
+  /* ---------- Cards, grids ---------- */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;min-width:0}
+  .grid2 > *,.two-col > *{min-width:0}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .card{
+    padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    box-shadow:0 3px 8px rgba(0,0,0,.04);
+  }
+  .card h3{margin-top:6px}
+  .card p{color:#37474f;font-size:14px;margin:6px 0 0}
+  .card .path{color:#546e7a;font-family:Consolas,'Courier New',monospace;font-size:12px}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .stack span{
+    padding:3px 8px;border-radius:4px;background:var(--note-bg);color:var(--blue);
+    font-size:.8em;font-weight:600;
+  }
+
+  /* ---------- Lists, timeline ---------- */
+  ul.clean{margin:8px 0 0;padding-left:18px;color:#37474f;font-size:14px}
+  ul.clean li{margin-bottom:4px}
+  .timeline{list-style:none;margin:16px 0 0;padding:0 0 0 20px;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 18px 20px}
+  .timeline li::before{
+    content:"";position:absolute;left:-7px;top:6px;width:10px;height:10px;
+    border:2px solid #fff;border-radius:50%;background:#c8d6e5;
+  }
+  .timeline li.active::before{background:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.18)}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline .when{color:#90a4ae;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .timeline p{color:#37474f;font-size:13.5px;margin:6px 0 0}
+
+  /* ---------- Code ---------- */
+  pre{
+    margin:0;padding:14px;border:1px solid var(--line-soft);border-radius:8px;
+    background:#f6f8fa;overflow:auto;font-size:.92em;line-height:1.7;color:#263238;
+  }
+  pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+  code{
+    padding:1px 5px;border:1px solid #e6e9ed;border-radius:3px;background:#f3f5f7;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.9em;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line-soft);color:#888;font-size:1em;text-align:right}
+  footer p{margin:0 0 4px;line-height:1.5}
+  footer code{font-size:.94em}
 
   @media (max-width:900px){
     .layout{grid-template-columns:1fr}
-    aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
-          display:grid;grid-template-columns:1fr;gap:0;padding:20px 18px}
-    aside nav{flex-direction:row;flex-wrap:wrap;gap:4px}
+    aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 14px}
+    aside nav{flex-direction:row;flex-wrap:wrap;gap:2px}
     aside nav span.navlabel{display:none}
-    aside .meta{margin-top:14px;padding-top:12px}
-    main{padding:26px 18px 64px}
-    .hero{padding:22px}
+    aside .meta{margin-top:12px;padding-top:10px}
+    main{padding:12px 12px 40px}
+    .hero{padding:20px}
     .orbit{display:none}
+    .traceability th,.traceability td{padding:6px}
   }
   @media print{
     aside{display:none}
     .layout{grid-template-columns:1fr}
-    body{background:#fff;color:#111}
-    .hero,.card,.note,.kpi,.table-wrap{background:#fff;border-color:#ccc}
-    h1,h2,h3,b{color:#000}
-    .lead,.card p,td,p{color:#222}
+    body{background:#fff}
+    main{padding:0}
+    .hero,.card,.note,.callout,.kpi,.table-wrap{box-shadow:none}
+    a{color:#000;text-decoration:none}
   }
-  a.chip:hover{text-decoration:none;filter:brightness(1.2)}
-  .langlink{font-size:12px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -145,11 +228,11 @@
   <aside>
     <div class="brand">
       <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" fill="none" stroke="#22d3ee" stroke-width="1.4" opacity=".55"/>
-        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#67e8f9" stroke-width="1.2"
+        <circle cx="16" cy="16" r="13" fill="none" stroke="#1565c0" stroke-width="1.4" opacity=".55"/>
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#2e7d32" stroke-width="1.2"
                  transform="rotate(-28 16 16)" opacity=".8"/>
-        <circle cx="16" cy="16" r="4.2" fill="#0b1220" stroke="#22d3ee" stroke-width="1.6"/>
-        <circle cx="28" cy="11" r="1.9" fill="#fcd34d"/>
+        <circle cx="16" cy="16" r="4.2" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+        <circle cx="28" cy="11" r="1.9" fill="#ef6c00"/>
       </svg>
       <div>
         <strong>Open Aerospace<br>Engineering</strong>
@@ -196,13 +279,13 @@
           </p>
         </div>
         <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true">
-          <circle cx="60" cy="60" r="46" fill="none" stroke="#1e3a5f" stroke-width="1"/>
-          <circle cx="60" cy="60" r="30" fill="none" stroke="#164e63" stroke-width="1" stroke-dasharray="3 4"/>
-          <ellipse cx="60" cy="60" rx="52" ry="18" fill="none" stroke="#22d3ee" stroke-width="1.2"
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#bbdefb" stroke-width="1"/>
+          <circle cx="60" cy="60" r="30" fill="none" stroke="#c8e6c9" stroke-width="1" stroke-dasharray="3 4"/>
+          <ellipse cx="60" cy="60" rx="52" ry="18" fill="none" stroke="#1565c0" stroke-width="1.2"
                    opacity=".7" transform="rotate(-30 60 60)"/>
-          <circle cx="60" cy="60" r="9" fill="#0f1a2b" stroke="#22d3ee" stroke-width="2"/>
-          <circle cx="106" cy="38" r="3.4" fill="#fcd34d"/>
-          <circle cx="17" cy="79" r="2.6" fill="#67e8f9"/>
+          <circle cx="60" cy="60" r="9" fill="#ffffff" stroke="#1565c0" stroke-width="2"/>
+          <circle cx="106" cy="38" r="3.4" fill="#ef6c00"/>
+          <circle cx="17" cy="79" r="2.6" fill="#2e7d32"/>
         </svg>
       </div>
 
@@ -628,23 +711,21 @@ Tracker (02) --orbital states--> Mission Control --> React dashboards</code></pr
            license, method) is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID</th><th>Source</th><th>Class</th><th>Status</th><th>Link</th></tr></thead>
+      <div class="table-wrap traceability"><table><thead><tr><th>ID</th><th>Source</th><th>Class</th><th>Status</th><th>Link</th></tr></thead>
           <tbody>
-            <tr><td class="num">S1</td><td>SpaceX — official site</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
-            <tr><td class="num">S2</td><td>Starlink</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.starlink.com/">starlink.com</a></td></tr>
-            <tr><td class="num">S3</td><td><code>github.com/SpaceX</code> — <em>not SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclassified</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
-            <tr><td class="num">S4</td><td>Falcon Payload User&rsquo;s Guide (PDF, ed. 2025-05-09)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf">content.spacex.com</a></td></tr>
-            <tr><td class="num">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
-            <tr><td class="num">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
-            <tr><td class="num">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
-            <tr><td class="num">S8</td><td>NASA Technical Reports Server</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://ntrs.nasa.gov/">ntrs.nasa.gov</a></td></tr>
-            <tr><td class="num">S9</td><td>NASA Open APIs</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://api.nasa.gov/">api.nasa.gov</a></td></tr>
-            <tr><td class="num">S10</td><td>CelesTrak (GP/SupGP, SATCAT, SOCRATES)</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://celestrak.org/">celestrak.org</a></td></tr>
-            <tr><td class="num">S11</td><td>SpaceX-API (community, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
-            <tr><td class="num">S12</td><td>European Space Agency</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
-            <tr><td class="num">S13</td><td>NASA/JPL</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200 (GET)</span></td><td><a href="https://www.jpl.nasa.gov/">jpl.nasa.gov</a></td></tr>
+            <tr><td class="num req-id">S1</td><td>SpaceX — official site</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
+            <tr><td class="num req-id">S2</td><td>Starlink</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.starlink.com/">starlink.com</a></td></tr>
+            <tr><td class="num req-id">S3</td><td><code>github.com/SpaceX</code> — <em>not SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclassified</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
+            <tr><td class="num req-id">S4</td><td>Falcon Payload User&rsquo;s Guide (PDF, ed. 2025-05-09)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf">content.spacex.com</a></td></tr>
+            <tr><td class="num req-id">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
+            <tr><td class="num req-id">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
+            <tr><td class="num req-id">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
+            <tr><td class="num req-id">S8</td><td>NASA Technical Reports Server</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://ntrs.nasa.gov/">ntrs.nasa.gov</a></td></tr>
+            <tr><td class="num req-id">S9</td><td>NASA Open APIs</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://api.nasa.gov/">api.nasa.gov</a></td></tr>
+            <tr><td class="num req-id">S10</td><td>CelesTrak (GP/SupGP, SATCAT, SOCRATES)</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://celestrak.org/">celestrak.org</a></td></tr>
+            <tr><td class="num req-id">S11</td><td>SpaceX-API (community, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
+            <tr><td class="num req-id">S12</td><td>European Space Agency</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
+            <tr><td class="num req-id">S13</td><td>NASA/JPL</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200 (GET)</span></td><td><a href="https://www.jpl.nasa.gov/">jpl.nasa.gov</a></td></tr>
           </tbody>
         </table>
       </div>
