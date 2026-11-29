@@ -30,6 +30,7 @@ A public, bilingual (English / Spanish) knowledge base and open-source laborator
 | Check a source, license or verification date | [`SOURCES.md`](SOURCES.md) |
 | See what changed | [`CHANGELOG.md`](CHANGELOG.md) |
 | Work as an AI coding agent | [`AGENTS.md`](AGENTS.md) |
+| See a visual snapshot of current progress | [`docs/index.html`](docs/index.html) — open in a browser, no build step |
 
 ## Repository map
 
@@ -89,6 +90,7 @@ Not yet selected — see [AI_CONTEXT.md Q1](AI_CONTEXT.md#151-open-decisions-blo
 - [`ROADMAP.md`](ROADMAP.md) — fases, hitos y criterios de finalización.
 - [`SOURCES.md`](SOURCES.md) — fuentes verificadas, licencias y fechas de verificación.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — cómo contribuir.
+- [`docs/index.html`](docs/index.html) — índice visual del estado actual del proyecto (se abre en el navegador).
 
 ## Alcance
 

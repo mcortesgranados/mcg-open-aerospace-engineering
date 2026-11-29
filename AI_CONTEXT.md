@@ -903,6 +903,7 @@ Every engineering project README must state: *"Independent educational and resea
 | Leaf directories | 54 created (`.gitkeep` placeholders) |
 | Governance documents | `AI_CONTEXT.md`, `AGENTS.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `SOURCES.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md` |
 | Project specifications | 4 project READMEs with full specs |
+| Visual index | `docs/index.html` — Spanish-language snapshot of this document; `AI_CONTEXT.md` remains canonical |
 | Code | None yet (Phase 1 is documentation-only) |
 | Verified sources | 13 primary + 8 open-source components recorded in `SOURCES.md` |
 | Continuous integration | Not configured yet (Phase 2) |

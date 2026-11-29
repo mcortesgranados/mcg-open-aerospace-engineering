@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 - `AI_CONTEXT.md`: foundational context — vision, scope, information classification, repository architecture (11 top-level directories, 54 leaf directories), technology stack with per-technology roles, verified reference sources, four engineering project specifications, five-phase roadmap summary, documentation and language policy, 16 permanent AI development rules, context-file ownership map, workflow conventions, quality gates, risk and legal boundaries, open questions.
 - `AGENTS.md`: executable operating instructions for AI coding agents — pre-flight checks, hard constraints, standard workflows, validation commands, required report format, escalation rules, anti-patterns.
-- `ROADMAP.md`: five phases with 30 milestones, measurable exit criteria, dependency graph, cross-cutting workstreams, risk gates.
+- `ROADMAP.md`: five phases with 31 milestones, measurable exit criteria, dependency graph, cross-cutting workstreams, risk gates.
 - `ARCHITECTURE.md`: component responsibilities, context diagram, three versioned integration contracts (telemetry frame, orbital state, alert event), storage layout, ingestion pipeline, deployment topology, non-functional requirements, ADR index, extension points.
 - `SOURCES.md`: full records for 13 primary sources and 8 open-source components with class, license/terms, technical relevance, verification method and date; verification log; correction log; evaluation criteria; re-verification cadence; attribution snippets.
 - `CONTRIBUTING.md`: contribution paths, data and source rules, code and documentation standards, commit conventions, 10-point review checklist, licensing caveat.
@@ -31,6 +31,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - `.gitignore`: Python, Java, Node, environment, data and IDE exclusions.
 - `tools/check_links.py`: validates relative links and heading anchors across all Markdown files (GitHub-compatible slug generation).
 - `tools/check_tables.py`: validates pipe-count consistency within Markdown tables.
+- `docs/index.html`: self-contained Spanish-language visual index of the project state — 13 sections covering what was built, directory map, governance documents, the four project specs, stack, verified sources, the four corrections, roadmap, executed validation, open questions and next steps. No JavaScript, no external assets, opens offline from `file://`.
+- `README.md`: link to the visual index in both language sections.
 - `10-EDUCATION-AND-RESEARCH/glossary/README.md`: bilingual EN/ES glossary (93 terms across propulsion, orbital mechanics, flight mechanics, avionics, communications, reliability and data/AI), marked normative for repository terminology.
 
 ### Added — Repository structure
