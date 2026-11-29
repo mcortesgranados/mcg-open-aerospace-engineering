@@ -9,6 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added
+- `docs/contribution-targets.md` and `tools/rank_contribution_targets.py`: the 209 repositories pushed within four months of the capture, ranked by the probability that an outside pull request gets reviewed. The ranking runs twice — a documented prior over the captured fields (process, licence, recency, project size, tracker flag), then measured throughput for the top 15 (open issues, open PRs, merges in 90 days, distinct authors, dispatch). The gap between the two orders is published as its own section.
+- Where the prior was wrong, stated per repository: `nasa/LPDAAC-Data-Resources` ranked first at 100 with **0 open issues** and one merge per quarter; `nasa/terra-ui-components` ranked 16th and merges **42 PRs in 90 days**; `nasa/openmct` ranked 96th on 13,234 stars and sits at a dispatch of **0.14** with 60 open PRs.
+- `docs/contributions.md` §3c linking the two questions — who publishes a process, versus where a contribution lands.
+
 ### Changed
 - `AI_CONTEXT.md` revised to v1.5: Project 05 documented as implemented (three tabs, 27 charts, endpoints, module map), the contribution-status model and its six interpretation rules (§7.5.1), MS Access operational rules (§5.6), frontend conventions distilled from real defects (§5.3.1), analytics grouping (§7.5.3), directory tree with `docs/`, `tools/` and `db/`, and a measured state snapshot (25 commits, 595 files, 487/636 without a usable licence, no automated tests). Appendix B now carries the Project 05 run commands.
 

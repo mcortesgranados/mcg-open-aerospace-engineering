@@ -135,6 +135,36 @@ worth filing, and a paste-ready draft when it is.
 
 Only 132 are worth an issue at all, and of those perhaps a dozen are worth *your* time. The rest are
 screening results, not a to-do list.
+
+---
+
+## 3c. Where a contribution is actually likely to land
+
+The scan above answers *who publishes a contribution process*. It does not answer the question a
+contributor actually asks: **where will my pull request be reviewed?**
+
+[`contribution-targets.md`](contribution-targets.md) answers that for the 209 repositories with a push in
+the last four months — ranked from most to least likely, with the reasons stated. It runs in two passes:
+
+| Pass | Input | Coverage | What it can see |
+| --- | --- | --- | --- |
+| **Prior** | the captured dataset | all 209 | process, licence, recency, project size, tracker flag |
+| **Measured** | the GitHub API, read per repository | 15 | open issues, open PRs, merges in 90 days, distinct authors, dispatch |
+
+The measured pass exists because the prior is confidently wrong in both directions. It ranked
+`nasa/LPDAAC-Data-Resources` first at a score of 100 — guide, conduct, open tracker, pushed two days
+earlier — against a tracker with **zero issues** and one merge per quarter. It ranked
+`nasa/terra-ui-components` sixteenth, and that repository merges **42 pull requests in 90 days**. Those two
+corrections are the argument for reading the page instead of trusting the table.
+
+Two numbers from that pass are worth carrying in your head:
+
+- **Dispatch** = `merged / (merged + open)`. `nasa/openmct` sits at **0.14** with 60 open PRs against 10
+  merges and 13,234 stars: attention is not capacity. `nasa/fpp` sits at **0.94**.
+- **An empty tracker is not an open door.** It is an absent conversation. `nasa/LPDAAC-Data-Resources` and
+  `nasa/VITALS` both publish complete contribution guides over an issue list with nothing in it, and both
+  merge about one pull request per quarter from a single account.
+
 ## 4. Rules for using this ledger
 
 1. **Never call a fork "accepted".** Endorsement requires a merged commit; anything else is `fork-only`.

@@ -643,6 +643,8 @@ Locations inspected: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, t
 5. **No individual issue without inspecting that repository first.** Screening data is not evidence of anything repository-specific; each dossier states what was and was not checked.
 6. **Aggregate observations go to the policy channel**, not to individual maintainers: `HQ-SMD-SPD41@mail.nasa.gov` or the public discussion in `nasa/smd-open-science-guidelines`. NASA OIG is not an appropriate channel for a documentation gap.
 
+**Where a contribution is likely to land** is a different question from who publishes a process, and it has its own document: [`docs/contribution-targets.md`](docs/contribution-targets.md) ranks the 209 recently active repositories by the probability that an outside pull request is reviewed, first from the captured fields and then from measured throughput for the top 15 (open issues, open PRs, merges in 90 days, distinct authors, dispatch). Its most useful output is where the two orders disagree.
+
 Per-repository output lives in `docs/issues/silent/` (README index + 471 dossiers, grouped `no-license-active` 53 / `licensed-active` 79 / `no-license-dormant` 30 / `licensed-dormant` 32 / `abandoned` 277); the ledger `docs/contributions.md` owns method and counts. Regenerate with `tools/scan_contributions.py` then `tools/generate_silent_dossiers.py`.
 
 #### 7.5.2 Frontend module map
