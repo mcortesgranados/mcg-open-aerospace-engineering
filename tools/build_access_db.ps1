@@ -94,6 +94,7 @@ $fieldDescriptions = [ordered]@{
     has_contributing   = "Yes when the repository publishes CONTRIBUTING.md"
     has_code_of_conduct = "Yes when the repository publishes CODE_OF_CONDUCT.md"
     has_governance     = "Yes when the repository publishes GOVERNANCE.md"
+    guide_source       = "Where the contribution guide lives: CONTRIBUTING.md, README.md or none"
     issues_enabled     = "Yes when the GitHub issue tracker is open"
     contribution_score = "0-4: contributing + code of conduct + governance + open issues"
     contribution_status = "open | documented | silent | gated | closed | unscanned"
@@ -144,6 +145,9 @@ try {
     Add-Field "has_contributing"    $dbBoolean $null $false $false $null $null
     Add-Field "has_code_of_conduct" $dbBoolean $null $false $false $null $null
     Add-Field "has_governance"      $dbBoolean $null $false $false $null $null
+    Add-Field "guide_source"        $dbText 20 $false $true `
+        "In ('CONTRIBUTING.md','README.md','none')" `
+        "guide_source must be CONTRIBUTING.md, README.md or none."
     Add-Field "issues_enabled"      $dbBoolean $null $false $false $null $null
     Add-Field "contribution_score"  $dbLong    $null $false $false ">=0 AND <=4" "contribution_score must be between 0 and 4."
     Add-Field "contribution_status" $dbText 20 $false $true `
@@ -207,6 +211,7 @@ try {
         $rs.Fields.Item("has_contributing").Value    = if ($r.HasContributing -eq "TRUE") { "True" } else { "False" }
         $rs.Fields.Item("has_code_of_conduct").Value = if ($r.HasCodeOfConduct -eq "TRUE") { "True" } else { "False" }
         $rs.Fields.Item("has_governance").Value      = if ($r.HasGovernance -eq "TRUE") { "True" } else { "False" }
+        $rs.Fields.Item("guide_source").Value        = [string]$r.GuideSource
         $rs.Fields.Item("issues_enabled").Value      = if ($r.IssuesEnabled -eq "TRUE") { "True" } else { "False" }
         if ($r.ContributionScore) { $rs.Fields.Item("contribution_score").Value = [string]$r.ContributionScore }
         if ($r.ContributionStatus) { $rs.Fields.Item("contribution_status").Value = [string]$r.ContributionStatus }

@@ -27,20 +27,20 @@ Ignoring both generated files follows the data rule in [`08-DATASETS-AND-APIS/RE
 
 ## Contribution contract columns
 
-The last seven columns answer a different question from the rest of the row: not *what* the repository is, but
+The last eight columns answer a different question from the rest of the row: not *what* the repository is, but
 *whether an outsider can act on it*. They are filled by a separate scan, because probing 636 repositories
 through the API would exhaust the anonymous rate limit.
 
 ```bash
 python tools/export_nasa_repos.py --org nasa --out db/nasa_github_repositories.csv
-python tools/scan_contributions.py          # 3,180 HEAD requests, ~80 s, cached
+python tools/scan_contributions.py          # 3,180 HEAD + 526 README fetches, ~2 min, cached
 pwsh -NoProfile -File tools/build_access_db.ps1   # reads the enriched CSV
 ```
 
-Status derivation: `open` = contributing + code of conduct + issues · `documented` = contributing + issues ·
-`silent` = issues only · `gated` = contributing without issues · `closed` = neither.
+Status derivation, where *guide* means `CONTRIBUTING.md` or imperative guidance in the `README`: `open` = guide + code of conduct + issues · `documented` = guide + issues ·
+`silent` = issues but no guide anywhere · `gated` = guide without issues · `closed` = neither.
 
-Result on 2026-11-29: open 12 · documented 95 · silent 513 · gated 3 · closed 13. The shortlist and the
+Result on 2026-11-29: open 14 · documented 135 · silent 471 · gated 3 · closed 13. Guide found in `CONTRIBUTING.md` 110, `README.md` 42, none 484 — the README pass recovered 42 repositories the first version had mislabelled `silent`. The shortlist and the
 reasoning are in [`docs/contributions.md`](../../docs/contributions.md).
 
 ## Rebuild
@@ -71,6 +71,14 @@ rate limit.
 | `description` | Long Text | Optional | Repository description, may be empty |
 | `last_pushed` | Date/Time | Optional | Absolute timestamp the age was derived from |
 | `captured_on` | Date/Time | Optional | When the snapshot was taken |
+| `has_contributing` | Yes/No | — | `CONTRIBUTING.md` published |
+| `has_code_of_conduct` | Yes/No | — | `CODE_OF_CONDUCT.md` published |
+| `has_governance` | Yes/No | — | `GOVERNANCE.md` published |
+| `guide_source` | Short Text (20) | `In ('CONTRIBUTING.md','README.md','none')` | Where the contribution guide was found |
+| `issues_enabled` | Yes/No | — | GitHub issue tracker open |
+| `contribution_score` | Long Integer | `>=0 AND <=4` | Guide + code of conduct + governance + issues |
+| `contribution_status` | Short Text (20) | `In ('open','documented','silent','gated','closed','unscanned')` | What an outsider can actually do |
+| `contribution_checked` | Date/Time | — | When the contract was probed |
 
 ### Why the age is two columns
 

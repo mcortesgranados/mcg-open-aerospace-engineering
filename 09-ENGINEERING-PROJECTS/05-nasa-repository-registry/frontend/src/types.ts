@@ -17,6 +17,7 @@ export interface Repository {
   has_contributing: boolean
   has_code_of_conduct: boolean
   has_governance: boolean
+  guide_source: 'CONTRIBUTING.md' | 'README.md' | 'none' | ''
   issues_enabled: boolean
   contribution_score: number
   contribution_status: ContributionStatus

@@ -27,7 +27,7 @@ public class RegistryRepository {
     private static final String SELECT_COLUMNS =
             "repo_id, full_name, repo_name, owner, language, license, "
           + "age_value, age_unit, is_public, url, description, last_pushed, captured_on, "
-          + "has_contributing, has_code_of_conduct, has_governance, issues_enabled, "
+          + "has_contributing, has_code_of_conduct, has_governance, guide_source, issues_enabled, "
           + "contribution_score, contribution_status, contribution_checked";
 
     private static final RowMapper<RepositoryRecord> MAPPER = (ResultSet rs, int i) -> new RepositoryRecord(
@@ -47,6 +47,7 @@ public class RegistryRepository {
             rs.getBoolean("has_contributing"),
             rs.getBoolean("has_code_of_conduct"),
             rs.getBoolean("has_governance"),
+            rs.getString("guide_source"),
             rs.getBoolean("issues_enabled"),
             rs.getInt("contribution_score"),
             rs.getString("contribution_status"),

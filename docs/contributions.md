@@ -52,39 +52,58 @@ quota, no token) and combines them with the `has_issues` flag from the API listi
 | --- | --- | --- |
 | `open` | contributing + code of conduct + issues | There is a stated process and a channel. Act. |
 | `documented` | contributing + issues | Guidance without a conduct policy; still workable. |
-| `silent` | issues only | A channel but no rules — expect a maintainer to improvise. |
+| `silent` | issues only, no guide anywhere | A channel but no rules — expect a maintainer to improvise. |
 | `gated` | contributing, issues disabled | Documentation for an internal team; no entry point. |
 | `closed` | neither | Published for transparency, not for co-development. |
 
 ### Scan result, 2026-11-29 — all 636 repositories
 
-| Status | Count |
-| --- | --- |
-| `open` | **12** |
-| `documented` | 95 |
-| `silent` | **513** |
-| `gated` | 3 |
-| `closed` | 13 |
+| Status | Count | Guide found in |
+| --- | --- | --- |
+| `open` | **14** | 12 × `CONTRIBUTING.md`, 2 × `README.md` |
+| `documented` | **135** | 98 × `CONTRIBUTING.md`, 37 × `README.md` |
+| `silent` | **471** | none anywhere |
+| `gated` | 3 | `CONTRIBUTING.md`, tracker closed |
+| `closed` | 13 | none, tracker closed |
 
-The shape of the organisation is the finding: **513 of 636** repositories have an issue tracker but no
-contribution guide. The channel exists; the process does not.
+Where the guide lives, across all 636: `CONTRIBUTING.md` **110**, `README.md` **42**, nowhere **484**.
 
-### The 12 repositories open to outside contributions
+The shape of the organisation is still the finding: **471 of 636** repositories run an issue tracker and publish
+no contribution guide anywhere.
 
-| Repository | Language | Stars | Score |
-| --- | --- | --- | --- |
-| [nasa/fprime](https://github.com/nasa/fprime) | C++ | 11,905 | 4/4 |
-| [nasa/cFS](https://github.com/nasa/cFS) | C | 1,597 | 3/4 |
-| [nasa/EMIT-Data-Resources](https://github.com/nasa/EMIT-Data-Resources) | HTML | 201 | 3/4 |
-| [nasa/GEDI-Data-Resources](https://github.com/nasa/GEDI-Data-Resources) | Jupyter Notebook | 110 | 3/4 |
-| [nasa/LPDAAC-Data-Resources](https://github.com/nasa/LPDAAC-Data-Resources) | Jupyter Notebook | 81 | 3/4 |
-| [nasa/VITALS](https://github.com/nasa/VITALS) | Jupyter Notebook | 61 | 3/4 |
-| [nasa/ECOSTRESS-Data-Resources](https://github.com/nasa/ECOSTRESS-Data-Resources) | Jupyter Notebook | 49 | 3/4 |
-| [nasa/AppEEARS-Data-Resources](https://github.com/nasa/AppEEARS-Data-Resources) | Jupyter Notebook | 38 | 3/4 |
-| [nasa/ncompare](https://github.com/nasa/ncompare) | Python | 34 | 3/4 |
-| [nasa/eo-metadata-tools](https://github.com/nasa/eo-metadata-tools) | Python | 27 | 3/4 |
-| [nasa/oceandata-notebooks](https://github.com/nasa/oceandata-notebooks) | Jupyter Notebook | 24 | 3/4 |
-| [nasa/LSDAO](https://github.com/nasa/LSDAO) | Makefile | 1 | 3/4 |
+### Why the first scan was wrong
+
+The first version probed only the conventional files and reported **513 silent / 95 documented**. A sample of
+40 `silent` repositories showed 15 % do document contributions in the README — `nasa/astrobee` ("we welcome
+contributions from the public"), `nasa/XPlaneConnect`, `nasa/apod-api` ("we do accept pull requests"), plus
+`nasa/stitchee`, `nasa/MXMCPy` and `nasa/CryptoLib` at lower star counts.
+
+The scanner now reads `README.md` when `CONTRIBUTING.md` is absent and records the location in `GuideSource`.
+The phrase list had to be tightened: matching the bare stem `contribut` produced three false positives on
+"Contributors" thank-you tables out of six sampled hits. It now requires a heading that names the act
+(`Contributing`, not `Contributors`) or an imperative phrase ("contributions are welcome", "submit a pull
+request").
+
+Result: **42 repositories moved out of `silent`**, `open` went 12 → 14, `documented` 95 → 135.
+
+### The 14 repositories open to outside contributions
+
+| Repository | Language | Stars | Score | Guide |
+| --- | --- | --- | --- | --- |
+| [nasa/fprime](https://github.com/nasa/fprime) | C++ | 11,905 | 4/4 | `CONTRIBUTING.md` |
+| [nasa/cFS](https://github.com/nasa/cFS) | C | 1,597 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/EMIT-Data-Resources](https://github.com/nasa/EMIT-Data-Resources) | HTML | 201 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/GEDI-Data-Resources](https://github.com/nasa/GEDI-Data-Resources) | Jupyter Notebook | 110 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/LPDAAC-Data-Resources](https://github.com/nasa/LPDAAC-Data-Resources) | Jupyter Notebook | 81 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/VITALS](https://github.com/nasa/VITALS) | Jupyter Notebook | 61 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/ECOSTRESS-Data-Resources](https://github.com/nasa/ECOSTRESS-Data-Resources) | Jupyter Notebook | 49 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/AppEEARS-Data-Resources](https://github.com/nasa/AppEEARS-Data-Resources) | Jupyter Notebook | 38 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/ncompare](https://github.com/nasa/ncompare) | Python | 34 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/eo-metadata-tools](https://github.com/nasa/eo-metadata-tools) | Python | 27 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/oceandata-notebooks](https://github.com/nasa/oceandata-notebooks) | Jupyter Notebook | 24 | 3/4 | `CONTRIBUTING.md` |
+| [nasa/open-science-tools](https://github.com/nasa/open-science-tools) | Jupyter Notebook | 15 | 3/4 | `README.md` |
+| [nasa/smd-open-science-guidelines](https://github.com/nasa/smd-open-science-guidelines) | Makefile | 7 | 3/4 | `README.md` |
+| [nasa/LSDAO](https://github.com/nasa/LSDAO) | Makefile | 1 | 3/4 | `CONTRIBUTING.md` |
 
 `fprime` is the only repository scoring 4/4 — contribution guide, code of conduct, governance and an open
 tracker. Its own guide sets the expectation: *"opening an issue is an approval gate; do not invest
@@ -112,6 +131,6 @@ significant implementation effort until maintainers confirm that the work is in 
 
 ## Sources
 
-GitHub REST API (`/orgs/nasa/repos`, 2026-11-29) plus `raw.githubusercontent.com` file probes, 3,180 HEAD
-requests over 636 repositories. Raw probe results: `db/contribution_cache.json`. Ranked output:
+GitHub REST API (`/orgs/nasa/repos`, 2026-11-29) plus `raw.githubusercontent.com` probes: 3,180 HEAD requests
+for the contract files and 526 README fetches for the fallback, over 636 repositories. Raw probe results: `db/contribution_cache.json`. Ranked output:
 `db/nasa_github_repositories_enriched.csv`. Register entry: [`SOURCES.md`](../SOURCES.md) S6.

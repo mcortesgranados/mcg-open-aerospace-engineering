@@ -199,7 +199,12 @@ export default function RegistryPage() {
                 <td className="center"><span className="chip" style={languageChip(r.language)}>{r.language}</span></td>
                 <td className="center"><span className="chip" style={licenseChip(r.license)}>{shortLicense(r.license)}</span></td>
                 <td className="nowrap age center">{r.age_value} {r.age_unit}</td>
-                <td className="nowrap center"><span className={`chip status-${r.contribution_status || 'unscanned'}`}>{r.contribution_status || 'unscanned'}</span></td>
+                <td className="nowrap center"><span
+                  className={`chip status-${r.contribution_status || 'unscanned'}`}
+                  title={`guide: ${r.guide_source || 'unknown'} · score ${r.contribution_score}/4 · checked ${r.contribution_checked || '—'}`}
+                >
+                  {r.contribution_status || 'unscanned'}
+                </span></td>
                 <td className="nowrap center">{r.is_public ? 'Yes' : 'No'}</td>
               </tr>
             ))}
@@ -212,7 +217,7 @@ export default function RegistryPage() {
 
       <footer className="pager">
         <span>
-          {loading ? 'Loading…' : page ? `${page.total.toLocaleString()} rows · page ${page.page + 1} of ${Math.max(page.total_pages, 1)}` : ''}
+          {loading ? 'Loading…' : page ? `${page.total.toLocaleString()} ${page.total === 1 ? 'row' : 'rows'} · page ${page.page + 1} of ${Math.max(page.total_pages, 1)}` : ''}
         </span>
         <span className="buttons">
           <button disabled={!page || page.page <= 0} onClick={() => setPageIndex((p) => Math.max(0, p - 1))}>Previous</button>
@@ -223,7 +228,7 @@ export default function RegistryPage() {
       <section id="contribution-legend" className="legend">
         <h2 className="sub">What “contribution” means here</h2>
         <p className="legendIntro">
-          Each repository is probed once for a contribution contract: a published <code>CONTRIBUTING.md</code>, a
+          Each repository is probed once for a contribution contract: a published <code>CONTRIBUTING.md</code> (or, failing that, imperative guidance inside the <code>README</code>), a
           <code>CODE_OF_CONDUCT.md</code>, a <code>GOVERNANCE.md</code>, and whether the GitHub issue tracker is
           open. The four signals give a score from 0 to 4, and the score decides the status. The question is not
           whether the code is open — every row here is public and permissively licensed — but whether an

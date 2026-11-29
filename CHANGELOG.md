@@ -9,6 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+- Contribution scan under-reported: it probed only CONTRIBUTING.md, CODE_OF_CONDUCT.md and GOVERNANCE.md, so 42 repositories that document contributions in their README were labelled `silent`. A 40-repository sample showed 15 % of them mention contributions there (nasa/astrobee, nasa/XPlaneConnect, nasa/apod-api, nasa/stitchee). The scanner now reads README.md when CONTRIBUTING.md is absent and records the location in a new `guide_source` column. Recomputed: open 12 → 14, documented 95 → 135, silent 513 → 471; guide found in CONTRIBUTING.md 110, README.md 42, nowhere 484.
+- The README heuristic had to be tightened first: matching the bare stem `contribut` produced three false positives on "Contributors" thank-you tables out of six sampled hits, so it now requires a heading naming the act or an imperative phrase.
+- Pager read "1 rows" for single-result searches.
+
 ### Added
 - Statistics tab: chart 27 (contribution status by language, stacked, scrollable legend, series coloured with the same hue as the registry chips) and consolidated table 5 (status x top-8 languages plus Not specified and Other, with row and column totals). New aggregate contribution_by_language. The cross-tab shows the shape of the contract: open is 6 of 12 Jupyter Notebook, documented is dominated by Python (27) and C (22), and closed carries 5 repositories with no language at all.
 

@@ -30,6 +30,7 @@ public record RepositoryRecord(
         boolean hasContributing,
         boolean hasCodeOfConduct,
         boolean hasGovernance,
+        String guideSource,
         boolean issuesEnabled,
         int contributionScore,
         String contributionStatus,

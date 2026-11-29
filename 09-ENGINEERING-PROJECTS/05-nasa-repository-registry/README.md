@@ -143,7 +143,7 @@ rows; lowest contrast 5.46:1 (AA needs 4.5).
 
 A sixth column, `contribution_status`, answers a different question from the rest of the row: not *what* the
 repository is, but *whether an outsider can act on it*. It is derived by `tools/scan_contributions.py` from
-four probes per repository — `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` (read from
+four probes per repository — `CONTRIBUTING.md` (or imperative guidance in the `README`), `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` (read from
 `raw.githubusercontent.com`, so no API quota is consumed) plus the GitHub `has_issues` flag.
 
 | Status | Contract | Chip |
@@ -154,7 +154,7 @@ four probes per repository — `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNA
 | `gated` | guide but issues disabled | amber |
 | `closed` | neither | red |
 
-Distribution over 636 repositories: **open 12 · documented 95 · silent 513 · gated 3 · closed 13**.
+Distribution over 636 repositories: **open 14 · documented 135 · silent 471 · gated 3 · closed 13**. Guide located in `CONTRIBUTING.md` 110, in `README.md` 42, nowhere 484.
 The same definitions are published in the app, below the table, as six cards with live counts — so the meaning of a
 chip never depends on reading the source of the scanner.
 `nasa/fprime` scores 4/4; `nasa/opera-sds-pcm` is `closed`. Shortlist and reasoning:
