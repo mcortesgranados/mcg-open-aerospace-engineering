@@ -141,18 +141,30 @@
     white-space:nowrap;text-align:center;font-weight:900;color:var(--blue-dark);
     background:var(--note-bg);border-radius:5px;
   }
-  .traceability tbody tr:nth-child(-n+5) td{background:#eef8ff}
-  .traceability tbody tr:nth-child(n+6):nth-child(-n+8) td{background:#f3f0ff}
-  .traceability tbody tr:nth-child(n+9):nth-child(-n+10) td{background:#fff5e6}
-  .traceability tbody tr:nth-child(11) td{background:#fffde7}
-  .traceability tbody tr:nth-child(12) td{background:#e0f7fa}
-  .traceability tbody tr:nth-child(13) td{background:#fce4ec}
-  .traceability tbody tr:nth-child(-n+5) .req-id{color:#1b5e20;background:#dcedc8;border-left:5px solid var(--green)}
-  .traceability tbody tr:nth-child(n+6):nth-child(-n+8) .req-id{color:#4527a0;background:#e8eaf6;border-left:5px solid #5e35b1}
-  .traceability tbody tr:nth-child(n+9):nth-child(-n+10) .req-id{color:#e65100;background:#fff3e0;border-left:5px solid var(--orange)}
-  .traceability tbody tr:nth-child(11) .req-id{color:#795548;background:#fff8e1;border-left:5px solid #f9a825}
-  .traceability tbody tr:nth-child(12) .req-id{color:#006064;background:#e0f7fa;border-left:5px solid #00838f}
-  .traceability tbody tr:nth-child(13) .req-id{color:#880e4f;background:#fce4ec;border-left:5px solid #c2185b}
+
+  /* Group tints keyed to source families (explicit classes, so inserted rows keep the mapping) */
+  .traceability tbody tr.g-spacex td{background:#eef8ff}
+  .traceability tbody tr.g-spacex .req-id{color:#1b5e20;background:#dcedc8;border-left:5px solid var(--green)}
+  .traceability tbody tr.g-nasa-docs td{background:#f3f0ff}
+  .traceability tbody tr.g-nasa-docs .req-id{color:#4527a0;background:#e8eaf6;border-left:5px solid #5e35b1}
+  .traceability tbody tr.g-nasa-data td{background:#fff5e6}
+  .traceability tbody tr.g-nasa-data .req-id{color:#e65100;background:#fff3e0;border-left:5px solid var(--orange)}
+  .traceability tbody tr.g-community td{background:#fffde7}
+  .traceability tbody tr.g-community .req-id{color:#795548;background:#fff8e1;border-left:5px solid #f9a825}
+  .traceability tbody tr.g-esa td{background:#e0f7fa}
+  .traceability tbody tr.g-esa .req-id{color:#006064;background:#e0f7fa;border-left:5px solid #00838f}
+  .traceability tbody tr.g-jpl td{background:#fce4ec}
+  .traceability tbody tr.g-jpl .req-id{color:#880e4f;background:#fce4ec;border-left:5px solid #c2185b}
+
+  /* Description row: one colspan cell under each register entry */
+  .traceability tbody tr.desc td,
+  .traceability tbody tr.desc td:first-child{
+    padding:9px 14px 11px;border-left:0;border-top:0;background:#fbfdff;
+    color:#455a64;font-size:.9em;line-height:1.55;
+  }
+  .traceability tbody tr.desc td::before{content:none}
+  .traceability tbody tr.desc strong{color:var(--blue-dark)}
+  .traceability tbody tr.desc em{color:#546e7a}
 
   /* ---------- Cards, grids ---------- */
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;min-width:0}
@@ -713,19 +725,32 @@ Tracker (02) --orbital states--> Mission Control --> React dashboards</code></pr
 
       <div class="table-wrap traceability"><table><thead><tr><th>ID</th><th>Source</th><th>Class</th><th>Status</th><th>Link</th></tr></thead>
           <tbody>
-            <tr><td class="num req-id">S1</td><td>SpaceX — official site</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
-            <tr><td class="num req-id">S2</td><td>Starlink</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.starlink.com/">starlink.com</a></td></tr>
-            <tr><td class="num req-id">S3</td><td><code>github.com/SpaceX</code> — <em>not SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclassified</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
-            <tr><td class="num req-id">S4</td><td>Falcon Payload User&rsquo;s Guide (PDF, ed. 2025-05-09)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf">content.spacex.com</a></td></tr>
-            <tr><td class="num req-id">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
-            <tr><td class="num req-id">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
-            <tr><td class="num req-id">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
-            <tr><td class="num req-id">S8</td><td>NASA Technical Reports Server</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://ntrs.nasa.gov/">ntrs.nasa.gov</a></td></tr>
-            <tr><td class="num req-id">S9</td><td>NASA Open APIs</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://api.nasa.gov/">api.nasa.gov</a></td></tr>
-            <tr><td class="num req-id">S10</td><td>CelesTrak (GP/SupGP, SATCAT, SOCRATES)</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://celestrak.org/">celestrak.org</a></td></tr>
-            <tr><td class="num req-id">S11</td><td>SpaceX-API (community, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
-            <tr><td class="num req-id">S12</td><td>European Space Agency</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
-            <tr><td class="num req-id">S13</td><td>NASA/JPL</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200 (GET)</span></td><td><a href="https://www.jpl.nasa.gov/">jpl.nasa.gov</a></td></tr>
+            <tr class="g-spacex"><td class="num req-id">S1</td><td>SpaceX — official site</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
+            <tr class="desc"><td colspan="5">Official corporate channel and the entry point for every other SpaceX reference used in this repository: vehicle overviews, mission pages and program announcements, with the customer-facing user guides published on SpaceX-controlled hosts (see S4 and S5). Classified OFFICIAL and published under site terms of use with no open-content license, so pages are summarized and cited by URL rather than mirrored; imagery and tables are never redistributed.</td></tr>
+            <tr class="g-spacex"><td class="num req-id">S2</td><td>Starlink</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.starlink.com/">starlink.com</a></td></tr>
+            <tr class="desc"><td colspan="5">Official service channel for the Starlink constellation: coverage and availability information, terminal products, support material and published performance context. It is used here for ground-segment and service-level context only, never as a source of orbital data &mdash; element sets come from CelesTrak. Classified OFFICIAL under site terms. Coverage, pricing and service specifications change frequently, so any figure taken from these pages must carry an explicit &ldquo;as of&rdquo; date.</td></tr>
+            <tr class="g-spacex"><td class="num req-id">S3</td><td><code>github.com/SpaceX</code> — <em>not SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclassified</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
+            <tr class="desc"><td colspan="5">Frequently mistaken for a corporate organization. The GitHub API reports this account as type &ldquo;User&rdquo;, display name &ldquo;Michael Williams&rdquo;, created on 2010-08-30, holding 26 public repositories whose subjects (Minecraft server tooling, pfSense documentation, CentOS kernel sources, Terraform providers) have no relation to aerospace engineering. No official SpaceX GitHub organization was verified. Classified COMMUNITY and kept in this register only as documented correction C1, so the assumption is not repeated.</td></tr>
+            <tr class="g-spacex"><td class="num req-id">S4</td><td>Falcon Payload User&rsquo;s Guide (PDF, ed. 2025-05-09)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf">content.spacex.com</a></td></tr>
+            <tr class="desc"><td colspan="5">Customer-facing engineering document and the authoritative public reference for vehicle-level statements about Falcon 9 and Falcon Heavy: payload interfaces, mechanical and thermal environments, fairing envelope, payload mass and volume accommodations, and the mission integration flow. Published as a PDF, edition dated 2025-05-09. No redistribution license is stated, so it is cited and summarized only; tables are not reproduced wholesale and the file is never mirrored in this repository.</td></tr>
+            <tr class="g-spacex"><td class="num req-id">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
+            <tr class="desc"><td colspan="5">Companion document for the smallsat rideshare program, describing plate configurations (quarter, half, full and full XL volume, with an included mass tier per port), payload accommodations, spacecraft data package requirements and launch-site processing. Discovered through the official rideshare page, which links it directly. Public PDF with no stated redistribution license: cite it, reference the relevant section, and never redistribute the file or reproduce its tables verbatim.</td></tr>
+            <tr class="g-nasa-docs"><td class="num req-id">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
+            <tr class="desc"><td colspan="5">Official NASA organization hosting public repositories for flight software, engineering tools, data clients and visualization frameworks. The organization page reported 636 public repositories at verification time. Licenses vary per repository and are frequently misdetected by tooling &mdash; nasa/openmct, for example, is Apache-2.0 according to its LICENSE.md while GitHub reports NOASSERTION. Always open the license file and record the SPDX identifier before adopting any code.</td></tr>
+            <tr class="g-nasa-docs"><td class="num req-id">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
+            <tr class="desc"><td colspan="5">Catalog of NASA-developed software available at no cost, organized by center and technical category. Access is governed by release type rather than by a single license: General Public, Open Source, U.S. Release Only, U.S. and Foreign, and U.S. Government Purpose. Requests route to the responsible Center Software Release Authority, typically within five business days, and certain codes are available for licensing only. Only &ldquo;Open Source Release&rdquo; maps to the OSS class used in this repository.</td></tr>
+            <tr class="g-nasa-docs"><td class="num req-id">S8</td><td>NASA Technical Reports Server</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://ntrs.nasa.gov/">ntrs.nasa.gov</a></td></tr>
+            <tr class="desc"><td colspan="5">Primary archive for NASA and NACA technical literature: reports, conference papers, journal articles and theses spanning propulsion, structures, thermal analysis, guidance and mission design. Documents are publicly readable, but redistribution rights vary per item, so this repository cites document identifiers and URLs instead of mirroring files. It is the preferred literature source for the discipline pages under 03-SPACE-ENGINEERING whenever a first-party agency report exists.</td></tr>
+            <tr class="g-nasa-data"><td class="num req-id">S9</td><td>NASA Open APIs</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://api.nasa.gov/">api.nasa.gov</a></td></tr>
+            <tr class="desc"><td colspan="5">Key-based access to NASA data services. A developer key is required for sustained use: verified limits are 1,000 requests per hour per key, while the shared DEMO_KEY allows 30 requests per hour and 50 per day per IP address, with remaining quota exposed in X-RateLimit headers. The surface is not stable: APOD migrated to a WordPress endpoint on 2026-09-10 with the legacy API archived on 2026-12-01, and the Earth and Mars Rover APIs were archived. Adapters and a deprecation watch are mandatory.</td></tr>
+            <tr class="g-nasa-data"><td class="num req-id">S10</td><td>CelesTrak (GP/SupGP, SATCAT, SOCRATES)</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://celestrak.org/">celestrak.org</a></td></tr>
+            <tr class="desc"><td colspan="5">Non-profit source of public orbital data: GP and SupGP element sets, SATCAT object metadata, SOCRATES conjunction reports, Earth orientation parameters, space-weather files and GPS almanacs. Use is governed by the CelesTrak Usage Policy (authored 2026-05-15, updated 2026-11-16): prefer CSV over JSON, request compression, download once per update cycle, and stop immediately on any non-200 response. Five-digit catalog numbers were exhausted on 2026-07-11, so six-digit objects cannot be published in TLE format.</td></tr>
+            <tr class="g-community"><td class="num req-id">S11</td><td>SpaceX-API (community, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
+            <tr class="desc"><td colspan="5">Community-maintained REST API exposing public launch, rocket, core, capsule, Starlink, launchpad and landing-pad data, with an OpenAPI specification and a list of client libraries. Licensed Apache-2.0, which permits reuse subject to attribution and NOTICE obligations. It is not an official SpaceX API and its maintenance is best-effort: about 10.9k stars and a last push on 2024-08-17 at verification time. Cache responses and never present its output as first-party data.</td></tr>
+            <tr class="g-esa"><td class="num req-id">S12</td><td>European Space Agency</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
+            <tr class="desc"><td colspan="5">European intergovernmental agency: mission and launcher documentation, science and Earth-observation material, plus portals for open data and open-source software. Used here as a comparative source for launcher and mission architecture and for European institutional context. Licensing is product-specific &mdash; data products and software each carry their own terms and open-data programmes differ by catalogue &mdash; so a blanket &ldquo;ESA data is open&rdquo; assumption is rejected: record the license of the specific product.</td></tr>
+            <tr class="g-jpl"><td class="num req-id">S13</td><td>NASA/JPL</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200 (GET)</span></td><td><a href="https://www.jpl.nasa.gov/">jpl.nasa.gov</a></td></tr>
+            <tr class="desc"><td colspan="5">NASA center responsible for deep-space robotic missions, the Deep Space Network and near-Earth asteroid tracking. Relevant for mission context, navigation and tracking references, and as a route to asteroid close-approach information. Operational quirk worth recording: the host rejects HEAD requests from non-browser clients with HTTP 403, so availability must be verified with GET. Imagery licensing varies per asset and must be checked individually rather than assumed.</td></tr>
           </tbody>
         </table>
       </div>

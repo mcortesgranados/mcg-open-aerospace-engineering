@@ -10,6 +10,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Changed
+- Verified-sources register: each of the 13 entries now carries a full-width description row (`colspan="5"`, 450–513 characters) stating what the source is, what it is used for in this repository, and the handling constraint that follows from its class and license.
+- Traceability tints moved from positional (`nth-child`) to semantic group classes (`g-spacex`, `g-nasa-docs`, `g-nasa-data`, `g-community`, `g-esa`, `g-jpl`), so inserting rows no longer shifts the colour mapping.
 - Visual index restyled to a light theme (`docs/index.html`, `docs/index.es.html`): light page background with white content area, blue/green/purple heading hierarchy, blue note cards, amber callouts, bordered tables with per-row colour markers and hover highlight, and a right-aligned grey footer. Applied in both languages with a shared stylesheet block.
 - The verified-sources register uses the traceability table variant: grouped row tints, gradient header and colour-coded `S1…S13` identifiers with left borders.
 - Fixed a 226 px horizontal overflow below 826 px viewport width by adding `min-width: 0` to the layout column and grid children, and `max-width: 100%` to table wrappers. Verified at 1440 px, 600 px and 380 px with zero page-level scroll.
