@@ -31,8 +31,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - `.gitignore`: Python, Java, Node, environment, data and IDE exclusions.
 - `tools/check_links.py`: validates relative links and heading anchors across all Markdown files (GitHub-compatible slug generation).
 - `tools/check_tables.py`: validates pipe-count consistency within Markdown tables.
-- `docs/index.html`: self-contained Spanish-language visual index of the project state — 13 sections covering what was built, directory map, governance documents, the four project specs, stack, verified sources, the four corrections, roadmap, executed validation, open questions and next steps. No JavaScript, no external assets, opens offline from `file://`.
-- `README.md`: link to the visual index in both language sections.
+- `docs/index.html`: self-contained English visual index of the project state — 13 sections covering what was built, directory map, governance documents, the four project specs, stack, verified sources, the four corrections, roadmap, executed validation, open questions and next steps. No JavaScript, no external assets, opens offline from `file://`.
+- `docs/index.es.html`: Spanish mirror of the visual index, with a language switcher in both directions.
+- `README.md`: link to the visual index in both language sections (EN → `docs/index.html`, ES → `docs/index.es.html`).
 - `10-EDUCATION-AND-RESEARCH/glossary/README.md`: bilingual EN/ES glossary (93 terms across propulsion, orbital mechanics, flight mechanics, avionics, communications, reliability and data/AI), marked normative for repository terminology.
 
 ### Added — Repository structure

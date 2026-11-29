@@ -90,7 +90,7 @@ Not yet selected — see [AI_CONTEXT.md Q1](AI_CONTEXT.md#151-open-decisions-blo
 - [`ROADMAP.md`](ROADMAP.md) — fases, hitos y criterios de finalización.
 - [`SOURCES.md`](SOURCES.md) — fuentes verificadas, licencias y fechas de verificación.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — cómo contribuir.
-- [`docs/index.html`](docs/index.html) — índice visual del estado actual del proyecto (se abre en el navegador).
+- [`docs/index.es.html`](docs/index.es.html) — índice visual del estado actual del proyecto (versión en español; se abre en el navegador).
 
 ## Alcance
 

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open Aerospace Engineering — Índice del proyecto</title>
-<meta name="description" content="Índice del estado actual del repositorio Open Aerospace Engineering: arquitectura, documentos, proyectos, fuentes verificadas, roadmap y validación.">
+<title>Open Aerospace Engineering — Project Index</title>
+<meta name="description" content="Index of the current state of the Open Aerospace Engineering repository: architecture, governance documents, engineering projects, verified sources, roadmap and executed validation.">
 <style>
   :root{
     --bg:#0b1220; --bg-2:#070d18; --panel:#0f1a2b; --line:#1e293b; --line-soft:#16233a;
@@ -135,6 +135,8 @@
     h1,h2,h3,b{color:#000}
     .lead,.card p,td,p{color:#222}
   }
+  a.chip:hover{text-decoration:none;filter:brightness(1.2)}
+  .langlink{font-size:12px;padding:3px 10px}
 </style>
 </head>
 <body>
@@ -151,46 +153,46 @@
       </svg>
       <div>
         <strong>Open Aerospace<br>Engineering</strong>
-        <small>Índice del proyecto</small>
+        <small>Project index</small>
       </div>
     </div>
 
-    <nav aria-label="Secciones">
-      <span class="navlabel">Contenido</span>
-      <a href="#resumen">1 · Resumen de lo hecho</a>
-      <a href="#estructura">2 · Estructura del repositorio</a>
-      <a href="#documentos">3 · Documentos de gobierno</a>
-      <a href="#proyectos">4 · Proyectos de ingeniería</a>
-      <a href="#stack">5 · Stack tecnológico</a>
-      <a href="#fuentes">6 · Fuentes verificadas</a>
-      <a href="#correcciones">7 · Correcciones aplicadas</a>
+    <nav aria-label="Sections">
+      <span class="navlabel">Contents</span>
+      <a href="#built">1 · What has been built</a>
+      <a href="#structure">2 · Repository structure</a>
+      <a href="#documents">3 · Governance documents</a>
+      <a href="#projects">4 · Engineering projects</a>
+      <a href="#stack">5 · Technology stack</a>
+      <a href="#sources">6 · Verified sources</a>
+      <a href="#corrections">7 · Corrections applied</a>
       <a href="#roadmap">8 · Roadmap</a>
-      <a href="#validacion">9 · Validación</a>
-      <a href="#abierto">10 · Preguntas abiertas</a>
-      <a href="#siguiente">11 · Próximos pasos</a>
-      <a href="#english">Abstract (EN)</a>
-      <a href="#nota">Nota sobre esta página</a>
+      <a href="#validation">9 · Validation</a>
+      <a href="#open">10 · Open questions</a>
+      <a href="#next">11 · Next steps</a>
+      <a href="#spanish">Resumen (ES)</a>
+      <a href="#about">About this page</a>
     </nav>
 
     <div class="meta">
-      <div><code>main</code> · commit <code>ce90b2f</code></div>
-      <div>Verificación de fuentes: 2026-11-28</div>
-      <div>Estado: Fase 1 · Base de conocimiento</div>
-      <div>Licencia: pendiente (Q1)</div>
+      <div><code>main</code> · snapshot 2026-11-28</div>
+      <div>Sources verified: 2026-11-28</div>
+      <div>Status: Phase 1 · Knowledge Base</div>
+      <div>License: pending (Q1)</div>
+      <div style="margin-top:10px"><a class="chip info langlink" href="index.es.html">Versión en español</a></div>
     </div>
   </aside>
 
   <main>
-
     <header class="hero">
       <div class="hero-top">
         <div style="min-width:0">
           <div class="eyebrow">Open Knowledge · Research · Software · AI Laboratory</div>
           <h1>Open Aerospace Engineering</h1>
           <p class="lead">
-            Base de conocimiento bilingüe de ingeniería aeroespacial, laboratorio de software de código
-            abierto y espacio de investigación aplicada en inteligencia artificial. Esta página resume
-            <strong>todo lo producido hasta ahora</strong> en el repositorio y enlaza cada artefacto.
+            A bilingual aerospace-engineering knowledge base, open-source software laboratory and applied-AI
+            research sandbox. This page summarises <strong>everything produced so far</strong> in the repository
+            and links every artifact.
           </p>
         </div>
         <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true">
@@ -205,109 +207,108 @@
       </div>
 
       <div class="badges">
-        <span class="chip ok">13 fuentes verificadas · 2026-11-28</span>
-        <span class="chip info">Fase 1 en curso</span>
-        <span class="chip neutral">24 documentos Markdown</span>
-        <span class="chip neutral">4 proyectos especificados</span>
-        <span class="chip warn">Licencia sin definir</span>
+        <span class="chip ok">13 sources verified · 2026-11-28</span>
+        <span class="chip info">Phase 1 in progress</span>
+        <span class="chip neutral">24 Markdown documents</span>
+        <span class="chip neutral">4 projects specified</span>
+        <span class="chip warn">License unresolved</span>
       </div>
 
       <div class="kpis">
-        <div class="kpi"><b>11</b><span>directorios de primer nivel</span></div>
-        <div class="kpi"><b>54</b><span>subdirectorios hoja</span></div>
-        <div class="kpi"><b>24</b><span>documentos Markdown</span></div>
-        <div class="kpi"><b>29.5k</b><span>palabras de documentación</span></div>
-        <div class="kpi"><b>13</b><span>fuentes primarias verificadas</span></div>
-        <div class="kpi"><b>8</b><span>componentes OSS con licencia</span></div>
-        <div class="kpi"><b>31</b><span>hitos en 5 fases</span></div>
-        <div class="kpi"><b>93</b><span>términos EN/ES en glosario</span></div>
+        <div class="kpi"><b>11</b><span>top-level directories</span></div>
+        <div class="kpi"><b>54</b><span>leaf subdirectories</span></div>
+        <div class="kpi"><b>24</b><span>Markdown documents</span></div>
+        <div class="kpi"><b>29.5k</b><span>words of documentation</span></div>
+        <div class="kpi"><b>13</b><span>verified primary sources</span></div>
+        <div class="kpi"><b>8</b><span>OSS components with licenses</span></div>
+        <div class="kpi"><b>31</b><span>milestones across 5 phases</span></div>
+        <div class="kpi"><b>93</b><span>EN/ES glossary terms</span></div>
       </div>
     </header>
 
-    <section id="resumen">
+    <section id="built">
       <div class="sec-head">
-        <h2>1 · Resumen de lo hecho</h2>
-        <p>Se partió de un repositorio vacío (sin commits) y se construyó el esqueleto completo de
-           documentación, la memoria técnica del proyecto y las especificaciones de los cuatro proyectos.</p>
+        <h2>1 · What has been built</h2>
+        <p>The starting point was an empty repository with no commits. What exists now is the full documentation
+           skeleton, the project's technical memory, and complete specifications for the four engineering projects.</p>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Artefacto</th><th>Qué resuelve</th><th class="right">Tamaño</th></tr>
+            <tr><th>Artifact</th><th>What it resolves</th><th class="right">Size</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><a href="../AI_CONTEXT.md"><code>AI_CONTEXT.md</code></a></td>
-              <td>Memoria fundacional: visión, alcance, clasificación de la información, arquitectura, stack,
-                  fuentes, proyectos, roadmap, política de idioma, 16 reglas permanentes para agentes de IA,
-                  riesgos y preguntas abiertas.</td>
-              <td class="num right">969 líneas</td>
+              <td>Foundational memory: vision, scope, information classification, architecture, stack, sources,
+                  projects, roadmap, language policy, 16 permanent rules for AI agents, risks and open questions.</td>
+              <td class="num right">969 lines</td>
             </tr>
             <tr>
               <td><a href="../AGENTS.md"><code>AGENTS.md</code></a></td>
-              <td>Instrucciones ejecutables para agentes: pre-flight, restricciones A1–A10, flujos por tipo de
-                  tarea, comandos de validación, formato de reporte y anti-patrones observados.</td>
-              <td class="num right">135 líneas</td>
+              <td>Executable agent instructions: pre-flight, constraints A1–A10, per-task workflows, validation
+                  commands, report format and observed anti-patterns.</td>
+              <td class="num right">135 lines</td>
             </tr>
             <tr>
               <td><a href="../ROADMAP.md"><code>ROADMAP.md</code></a></td>
-              <td>Cinco fases, 31 hitos con criterios de salida medibles, grafo de dependencias, workstreams
-                  transversales y puertas de riesgo.</td>
-              <td class="num right">141 líneas</td>
+              <td>Five phases, 31 milestones with measurable exit criteria, dependency graph, cross-cutting
+                  workstreams and risk gates.</td>
+              <td class="num right">141 lines</td>
             </tr>
             <tr>
               <td><a href="../ARCHITECTURE.md"><code>ARCHITECTURE.md</code></a></td>
-              <td>Componentes y responsabilidades, diagrama de contexto, tres contratos versionados (trama de
-                  telemetría, estado orbital, evento de alerta), almacenamiento, pipeline de ingesta, NFRs y ADRs.</td>
-              <td class="num right">264 líneas</td>
+              <td>Component responsibilities, context diagram, three versioned contracts (telemetry frame, orbital
+                  state, alert event), storage layout, ingestion pipeline, NFRs and ADRs.</td>
+              <td class="num right">264 lines</td>
             </tr>
             <tr>
               <td><a href="../SOURCES.md"><code>SOURCES.md</code></a></td>
-              <td>Registro autoritativo: 13 fuentes primarias y 8 componentes OSS con clase, licencia,
-                  relevancia, método de verificación y fecha; bitácora y registro de correcciones.</td>
-              <td class="num right">292 líneas</td>
+              <td>Authoritative registry: 13 primary sources and 8 OSS components with class, license, relevance,
+                  verification method and date; verification log and correction log.</td>
+              <td class="num right">292 lines</td>
             </tr>
             <tr>
               <td><a href="../CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></td>
-              <td>Rutas de contribución, reglas de datos y fuentes, estándares de código y documentación,
-                  convención de commits y checklist de revisión de 10 puntos.</td>
-              <td class="num right">105 líneas</td>
+              <td>Contribution paths, data and source rules, code and documentation standards, commit convention
+                  and a 10-point review checklist.</td>
+              <td class="num right">105 lines</td>
             </tr>
             <tr>
               <td><a href="../CHANGELOG.md"><code>CHANGELOG.md</code></a></td>
-              <td>Registro fechado de cambios (Keep a Changelog), versión baseline 0.1.0.</td>
-              <td class="num right">58 líneas</td>
+              <td>Dated change record (Keep a Changelog), baseline version 0.1.0.</td>
+              <td class="num right">58 lines</td>
             </tr>
             <tr>
               <td><a href="../README.md"><code>README.md</code></a></td>
-              <td>Portada pública bilingüe EN/ES con mapa de navegación, tabla de proyectos, estado y avisos legales.</td>
-              <td class="num right">99 líneas</td>
+              <td>Bilingual public entry point (EN/ES) with navigation map, project table, status and legal notices.</td>
+              <td class="num right">99 lines</td>
             </tr>
             <tr>
-              <td><a href="../10-EDUCATION-AND-RESEARCH/glossary/README.md">Glosario EN/ES</a></td>
-              <td>93 términos normativos en seis grupos (propulsión, mecánica orbital, mecánica de vuelo,
-                  aviónica y comunicaciones, fiabilidad, datos e IA) más vocabulario propio del repositorio.</td>
-              <td class="num right">93 términos</td>
+              <td><a href="../10-EDUCATION-AND-RESEARCH/glossary/README.md">EN/ES glossary</a></td>
+              <td>93 normative terms in six groups (propulsion, orbital mechanics, flight mechanics, avionics and
+                  communications, reliability, data and AI) plus repository-specific vocabulary.</td>
+              <td class="num right">93 terms</td>
             </tr>
             <tr>
               <td><a href="../tools/check_links.py"><code>tools/check_links.py</code></a></td>
-              <td>Valida enlaces relativos y anclas de encabezado con slug compatible con GitHub.</td>
+              <td>Validates relative links and heading anchors using GitHub-compatible slug generation.</td>
               <td class="num right">Python</td>
             </tr>
             <tr>
               <td><a href="../tools/check_tables.py"><code>tools/check_tables.py</code></a></td>
-              <td>Valida la consistencia de columnas en todas las tablas Markdown.</td>
+              <td>Validates column consistency across every Markdown table.</td>
               <td class="num right">Python</td>
             </tr>
             <tr>
               <td><a href="../.gitignore"><code>.gitignore</code></a> · <a href="../.gitattributes"><code>.gitattributes</code></a></td>
-              <td>Exclusiones (secretos, datos crudos, modelos, entornos) y normalización de fin de línea a LF.</td>
+              <td>Exclusions (secrets, raw data, models, environments) and LF line-ending normalisation.</td>
               <td class="num right">—</td>
             </tr>
             <tr>
-              <td><a href="index.html"><code>docs/index.html</code></a></td>
-              <td>Esta página: índice visual y verificable del estado del proyecto.</td>
+              <td><a href="index.html"><code>docs/index.html</code></a> · <a href="index.es.html"><code>docs/index.es.html</code></a></td>
+              <td>This page and its Spanish mirror: a verifiable visual index of project state.</td>
               <td class="num right">HTML</td>
             </tr>
           </tbody>
@@ -315,474 +316,473 @@
       </div>
 
       <div class="callout">
-        <strong>Decisión de diseño clave.</strong> Ningún contenido se duplica entre documentos:
-        <code>AI_CONTEXT.md</code> explica el <em>porqué</em> y el conjunto; cada documento de la raíz posee
-        una sola preocupación (agentes, roadmap, arquitectura, fuentes, contribución, historial) y las
-        especificaciones detalladas viven en el README de cada proyecto.
+        <strong>Key design decision.</strong> No content is duplicated between documents:
+        <code>AI_CONTEXT.md</code> explains the <em>why</em> and the whole; each root document owns a single
+        concern (agents, roadmap, architecture, sources, contributing, history), and detailed specifications live
+        in each project's README.
       </div>
     </section>
 
-    <section id="estructura">
+    <section id="structure">
       <div class="sec-head">
-        <h2>2 · Estructura del repositorio</h2>
-        <p>Once directorios numerados con prefijo de dos dígitos (orden estable en GitHub y en el explorador),
-           cada uno con un README índice, y 54 subdirectorios hoja preparados para contenido.</p>
+        <h2>2 · Repository structure</h2>
+        <p>Eleven directories with a two-digit numeric prefix (stable ordering in GitHub and in file explorers),
+           each with an index README, plus 54 leaf subdirectories ready for content.</p>
       </div>
 
       <div class="grid2">
         <div class="card">
           <div class="path">01-SPACEX/</div>
           <h3>SpaceX</h3>
-          <p>Documentación pública y análisis: Falcon 9, Falcon Heavy, Starship, Dragon, Starlink y operaciones.</p>
+          <p>Public documentation and analysis: Falcon 9, Falcon Heavy, Starship, Dragon, Starlink and operations.</p>
           <div class="stack"><span>falcon-9</span><span>falcon-heavy</span><span>starship</span><span>dragon</span><span>starlink</span><span>missions-and-operations</span></div>
         </div>
         <div class="card">
           <div class="path">02-NASA/</div>
           <h3>NASA</h3>
-          <p>Programas, catálogo de software con tipos de release, APIs públicas e informes técnicos (NTRS).</p>
+          <p>Programs, the software catalog with release types, public APIs and technical reports (NTRS).</p>
           <div class="stack"><span>programs-and-missions</span><span>software-catalog</span><span>data-and-apis</span><span>technical-reports</span></div>
         </div>
         <div class="card">
           <div class="path">03-SPACE-ENGINEERING/</div>
-          <h3>Ingeniería espacial</h3>
-          <p>Disciplinas independientes del operador: propulsión, órbitas, estructuras, aviónica, comunicaciones, térmica, fiabilidad.</p>
+          <h3>Space engineering</h3>
+          <p>Operator-independent disciplines: propulsion, orbits, structures, avionics, communications, thermal, reliability.</p>
           <div class="stack"><span>propulsion</span><span>orbital-mechanics</span><span>structures-and-materials</span><span>avionics-and-gnc</span><span>communications</span><span>thermal-and-fluids</span><span>safety-and-reliability</span></div>
         </div>
         <div class="card">
           <div class="path">04-SATELLITES/</div>
-          <h3>Satélites</h3>
-          <p>Constelaciones, plataformas, segmento terreno y seguimiento orbital con datos públicos.</p>
+          <h3>Satellites</h3>
+          <p>Constellations, platforms, ground segment and orbital tracking built on public element sets.</p>
           <div class="stack"><span>constellations</span><span>satellite-platforms</span><span>ground-segment</span><span>tracking-and-orbits</span></div>
         </div>
         <div class="card">
           <div class="path">05-OPEN-SOURCE-SOFTWARE/</div>
-          <h3>Software libre</h3>
-          <p>Catálogo evaluado (licencia, mantenimiento, encaje), librerías aeroespaciales, simuladores y tooling.</p>
+          <h3>Open-source software</h3>
+          <p>Evaluated catalog (license, maintenance, fitness), aerospace libraries, simulators and tooling.</p>
           <div class="stack"><span>catalog</span><span>aerospace-libraries</span><span>simulation-tools</span><span>tooling-and-devops</span></div>
         </div>
         <div class="card">
           <div class="path">06-ARTIFICIAL-INTELLIGENCE/</div>
-          <h3>Inteligencia artificial</h3>
-          <p>ML clásico, deep learning, visión, analítica predictiva, detección de anomalías y MLOps, con reglas de evaluación M1–M8.</p>
+          <h3>Artificial intelligence</h3>
+          <p>Classical ML, deep learning, vision, predictive analytics, anomaly detection and MLOps, under evaluation rules M1–M8.</p>
           <div class="stack"><span>machine-learning</span><span>deep-learning</span><span>computer-vision</span><span>predictive-analytics</span><span>anomaly-detection</span><span>mlops</span></div>
         </div>
         <div class="card">
           <div class="path">07-SIMULATION-AND-MODELING/</div>
-          <h3>Simulación y modelado</h3>
-          <p>Dinámica de vuelo, gemelos digitales, visualización 3D, CFD/térmica y diseño de misión, con declaración de fidelidad obligatoria.</p>
+          <h3>Simulation and modeling</h3>
+          <p>Flight dynamics, digital twins, 3D visualization, CFD/thermal and mission design, with mandatory fidelity declarations.</p>
           <div class="stack"><span>flight-dynamics</span><span>digital-twins</span><span>3d-visualization</span><span>cfd-and-thermal</span><span>mission-design</span></div>
         </div>
         <div class="card">
           <div class="path">08-DATASETS-AND-APIS/</div>
-          <h3>Datos y APIs</h3>
-          <p>Registro de conjuntos y APIs, esquemas versionados, pipeline de ingesta y matriz de licencias y procedencia.</p>
+          <h3>Datasets and APIs</h3>
+          <p>Dataset and API registry, versioned schemas, ingestion pipeline and the licensing/provenance matrix.</p>
           <div class="stack"><span>datasets</span><span>apis</span><span>data-engineering</span><span>licensing-and-provenance</span></div>
         </div>
         <div class="card">
           <div class="path">09-ENGINEERING-PROJECTS/</div>
-          <h3>Proyectos de ingeniería</h3>
-          <p>Cuatro proyectos ejecutables con especificación completa: arquitectura, requisitos, testing y documentación.</p>
+          <h3>Engineering projects</h3>
+          <p>Four runnable projects with full specifications: architecture, requirements, testing and documentation.</p>
           <div class="stack"><span>01 mission-control</span><span>02 starlink-tracker</span><span>03 ai-telemetry</span><span>04 digital-twin</span></div>
         </div>
         <div class="card">
           <div class="path">10-EDUCATION-AND-RESEARCH/</div>
-          <h3>Educación e investigación</h3>
-          <p>Guías, cursos, notas de papers, proyectos de estudiantes y glosario bilingüe normativo.</p>
+          <h3>Education and research</h3>
+          <p>Guides, courses, paper notes, student projects and the normative bilingual glossary.</p>
           <div class="stack"><span>guides</span><span>courses</span><span>research-papers</span><span>student-projects</span><span>glossary</span></div>
         </div>
         <div class="card">
           <div class="path">11-REFERENCES/</div>
-          <h3>Referencias</h3>
-          <p>Biblioteca curada de metadatos: guías de usuario, documentos de agencia, normas y bibliografía (sin archivos espejo).</p>
+          <h3>References</h3>
+          <p>Curated metadata library: user guides, agency documents, standards and bibliography (no mirrored files).</p>
           <div class="stack"><span>spacex</span><span>nasa</span><span>esa-and-international</span><span>standards-and-handbooks</span><span>bibliography</span></div>
         </div>
         <div class="card">
           <div class="path">docs/ · tools/</div>
-          <h3>Índice y validación</h3>
-          <p>Esta página HTML y los dos validadores de Markdown que se ejecutan antes de cada commit.</p>
-          <div class="stack"><span>index.html</span><span>check_links.py</span><span>check_tables.py</span></div>
+          <h3>Index and validation</h3>
+          <p>This page, its Spanish mirror, and the two Markdown validators that run before every commit.</p>
+          <div class="stack"><span>index.html</span><span>index.es.html</span><span>check_links.py</span><span>check_tables.py</span></div>
         </div>
       </div>
     </section>
-    <section id="documentos">
+    <section id="documents">
       <div class="sec-head">
-        <h2>3 · Documentos de gobierno y propiedad del contenido</h2>
-        <p>Cada archivo de la raíz posee una única preocupación. En caso de conflicto, la precedencia es:
+        <h2>3 · Governance documents and content ownership</h2>
+        <p>Each root file owns exactly one concern. On conflict, precedence is:
            <code>AI_CONTEXT.md</code> &gt; <code>ARCHITECTURE.md</code> &gt; <code>ROADMAP.md</code> &gt;
-           README de directorio &gt; resto.</p>
+           directory README &gt; everything else.</p>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Archivo</th><th>Posee</th><th>No debe contener</th><th>Se actualiza cuando</th></tr>
+            <tr><th>File</th><th>Owns</th><th>Must not contain</th><th>Updated when</th></tr>
           </thead>
           <tbody>
             <tr>
               <td><a href="../AI_CONTEXT.md"><code>AI_CONTEXT.md</code></a></td>
-              <td>Visión, alcance, clasificación, mapa de arquitectura, stack, resumen de proyectos, reglas de IA, preguntas abiertas</td>
-              <td>Procedimientos paso a paso, referencias completas de API</td>
-              <td>Cambia alcance, arquitectura, stack o reglas</td>
+              <td>Vision, scope, classification, architecture map, stack, project summaries, AI rules, open questions</td>
+              <td>Step-by-step procedures, full API references</td>
+              <td>Scope, architecture, stack or rules change</td>
             </tr>
             <tr>
               <td><a href="../AGENTS.md"><code>AGENTS.md</code></a></td>
-              <td>Workflow ejecutable de agentes, validaciones, formato de reporte</td>
-              <td>Justificación del proyecto, detalle de roadmap</td>
-              <td>Cambia el flujo de trabajo o el tooling</td>
+              <td>Executable agent workflow, validation commands, report format</td>
+              <td>Project rationale, roadmap detail</td>
+              <td>Workflow or tooling changes</td>
             </tr>
             <tr>
               <td><a href="../ROADMAP.md"><code>ROADMAP.md</code></a></td>
-              <td>Fases, hitos, entregables, dependencias, criterios de salida</td>
-              <td>Justificación tecnológica, registros de fuentes</td>
-              <td>Se completa un hito o se replanifica</td>
+              <td>Phases, milestones, deliverables, dependencies, exit criteria</td>
+              <td>Technology rationale, source records</td>
+              <td>A milestone completes or the plan changes</td>
             </tr>
             <tr>
               <td><a href="../ARCHITECTURE.md"><code>ARCHITECTURE.md</code></a></td>
-              <td>Descomposición, flujos de datos, esquemas, contratos, despliegue, índice de ADRs</td>
-              <td>Declaraciones de visión, prosa promocional</td>
-              <td>Cambia cualquier decisión de diseño</td>
+              <td>Decomposition, data flows, schemas, contracts, deployment, ADR index</td>
+              <td>Vision statements, promotional prose</td>
+              <td>Any design decision changes</td>
             </tr>
             <tr>
               <td><a href="../SOURCES.md"><code>SOURCES.md</code></a></td>
-              <td>Fuentes verificadas, clases, licencias, bitácora y correcciones</td>
-              <td>Análisis de ingeniería</td>
-              <td>Se añade o reverifica una fuente</td>
+              <td>Verified sources, classes, licenses, verification log, corrections</td>
+              <td>Engineering analysis</td>
+              <td>A source is added or re-verified</td>
             </tr>
             <tr>
               <td><a href="../CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a></td>
-              <td>Flujo de contribución, estándares, checklist de revisión</td>
-              <td>Contexto del proyecto</td>
-              <td>Cambia el proceso</td>
+              <td>Contribution flow, standards, review checklist</td>
+              <td>Project background</td>
+              <td>The process changes</td>
             </tr>
             <tr>
               <td><a href="../CHANGELOG.md"><code>CHANGELOG.md</code></a></td>
-              <td>Registro fechado de cambios significativos</td>
-              <td>Planificación, trabajo futuro</td>
-              <td>Cada cambio relevante integrado</td>
+              <td>Dated record of significant changes</td>
+              <td>Planning, forward-looking work</td>
+              <td>Every relevant merged change</td>
             </tr>
             <tr>
               <td><a href="../README.md"><code>README.md</code></a></td>
-              <td>Portada pública, orientación rápida, navegación, avisos</td>
-              <td>Reglas internas para agentes</td>
-              <td>Cambio estructural o nueva sección mayor</td>
+              <td>Public entry point, quick orientation, navigation, disclaimers</td>
+              <td>Internal agent rules</td>
+              <td>Structural change or new major section</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="sub">Las 16 reglas permanentes para agentes de IA (resumen)</h3>
-      <p class="small muted" style="margin-bottom:8px">R1 leer <code>AI_CONTEXT.md</code> · R2 inspeccionar antes de crear o reemplazar ·
-        R3 preservar funcionalidad y estructura · R4 no duplicar documentación · R5 preferir fuentes oficiales ·
-        R6 verificar enlaces y fechas · R7 nunca inventar especificaciones ni licencias · R8 respetar licencias y atribución ·
-        R9 citar URLs junto a la afirmación · R10 separar hecho verificado de supuesto y propuesta · R11 ejemplos completos y ejecutables ·
-        R12 incluir pruebas y validación · R13 actualizar <code>AI_CONTEXT.md</code> ante cambios significativos ·
-        R14 mantener consistencia (términos, unidades, rutas) · R15 nunca publicar secretos ni datos controlados ·
-        R16 detenerse y reportar antes que adivinar.</p>
-      <p class="small muted">Cada regla tiene un método de verificación asociado en la sección 10 de
+      <h3 class="sub">The 16 permanent AI agent rules (summary)</h3>
+      <p class="small muted" style="margin-bottom:8px">R1 read <code>AI_CONTEXT.md</code> · R2 inspect before creating or replacing ·
+        R3 preserve functionality and structure · R4 never duplicate documentation · R5 prefer official sources ·
+        R6 verify links and dates · R7 never fabricate specifications or licenses · R8 respect licenses and attribution ·
+        R9 cite URLs next to the claim · R10 separate verified fact from assumption and proposal · R11 complete, runnable examples ·
+        R12 include tests and validation · R13 update <code>AI_CONTEXT.md</code> on significant change ·
+        R14 keep terminology, units and paths consistent · R15 never publish secrets or controlled data ·
+        R16 stop and report rather than guess.</p>
+      <p class="small muted">Each rule has an associated verification method in section 10 of
         <a href="../AI_CONTEXT.md#10-ai-development-rules-permanent">AI_CONTEXT.md</a>.</p>
     </section>
 
-    <section id="proyectos">
+    <section id="projects">
       <div class="sec-head">
-        <h2>4 · Proyectos de ingeniería (especificados)</h2>
-        <p>Cuatro proyectos independientes, ejecutables y educativos. <strong>Ninguno es un sistema oficial de
-           SpaceX, NASA o ESA</strong>; los modelos son simplificados y no representan vuelo real. Cada
-           especificación incluye propósito, arquitectura, tecnologías, fuentes de datos, requisitos
-           funcionales, estructura de directorios, roadmap, estrategia de pruebas y documentación exigida.</p>
+        <h2>4 · Engineering projects (specified)</h2>
+        <p>Four independent, runnable, educational projects. <strong>None is an official SpaceX, NASA or ESA
+           system</strong>; the models are simplified and not flight-representative. Each specification covers
+           purpose, architecture, technologies, data sources, functional requirements, directory structure,
+           roadmap, testing strategy and required documentation.</p>
       </div>
 
       <div class="grid2">
         <div class="card">
-          <div class="eyebrow">Fase 2 · Java · Spring Boot</div>
+          <div class="eyebrow">Phase 2 · Java · Spring Boot</div>
           <h3 style="margin-top:6px">01 — Aerospace Mission Control</h3>
-          <p>Plataforma de monitoreo y analítica de misión: ingesta de telemetría, reglas de alerta, consultas
-             temporales, dashboard en vivo y replay determinista.</p>
+          <p>Mission monitoring and analytics platform: telemetry ingestion, alert rules, time-bucketed queries,
+             a live dashboard and deterministic replay.</p>
           <div class="stack"><span>Java 17+</span><span>Spring Boot 3.x</span><span>Kafka</span><span>PostgreSQL</span><span>TimescaleDB</span><span>React + TS</span><span>Testcontainers</span></div>
-          <h4>Requisitos clave</h4>
+          <h4>Key requirements</h4>
           <ul class="clean">
-            <li>FR-1 · 1.000 tramas/s agregadas con orden por vehículo</li>
-            <li>FR-5 · motor de reglas: umbral, tasa de cambio, persistencia</li>
-            <li>FR-6 · ciclo de vida de alerta con auditoría</li>
-            <li>FR-8 · replay que reproduce la misma secuencia de alertas</li>
+            <li>FR-1 · 1,000 frames/s aggregate with ordering per vehicle</li>
+            <li>FR-5 · rule engine: threshold, rate-of-change, persistence</li>
+            <li>FR-6 · alert lifecycle with audit trail</li>
+            <li>FR-8 · replay reproduces the identical alert sequence</li>
           </ul>
-          <p class="small muted" style="margin-top:10px">6 hitos · <a href="../09-ENGINEERING-PROJECTS/01-aerospace-mission-control/README.md">especificación completa →</a></p>
+          <p class="small muted" style="margin-top:10px">6 milestones · <a href="../09-ENGINEERING-PROJECTS/01-aerospace-mission-control/README.md">full specification →</a></p>
         </div>
 
         <div class="card">
-          <div class="eyebrow">Fase 4 · Python · FastAPI · Three.js</div>
+          <div class="eyebrow">Phase 4 · Python · FastAPI · Three.js</div>
           <h3 style="margin-top:6px">02 — Starlink Constellation Tracker</h3>
-          <p>Seguimiento orbital y visualización de la constelación con datos públicos: propagación SGP4,
-             trazas terrestres, predicción de pasos y analítica de capas orbitales.</p>
+          <p>Orbital tracking and constellation visualization on public data: SGP4 propagation, ground tracks,
+             pass prediction and shell analytics.</p>
           <div class="stack"><span>Python 3.11+</span><span>FastAPI</span><span>SGP4</span><span>NumPy</span><span>Three.js</span><span>CesiumJS (cand.)</span></div>
-          <h4>Requisitos clave</h4>
+          <h4>Key requirements</h4>
           <ul class="clean">
-            <li>FR-2 · propagación con marco y escala de tiempo explícitos</li>
-            <li>FR-3 · indicador de frescura por objeto (edad del elemento)</li>
-            <li>FR-4 · ≥5.000 objetos a ≥30 FPS</li>
-            <li>FR-8 · modo offline con fixtures, sin red en CI</li>
+            <li>FR-2 · propagation with explicit frame and time scale</li>
+            <li>FR-3 · freshness indicator per object (element-set epoch age)</li>
+            <li>FR-4 · ≥5,000 objects at ≥30 FPS</li>
+            <li>FR-8 · offline mode from fixtures, no network in CI</li>
           </ul>
-          <p class="small muted" style="margin-top:10px">7 hitos · <a href="../09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker/README.md">especificación completa →</a></p>
+          <p class="small muted" style="margin-top:10px">7 milestones · <a href="../09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker/README.md">full specification →</a></p>
         </div>
 
         <div class="card">
-          <div class="eyebrow">Fase 3 · Python · PyTorch</div>
+          <div class="eyebrow">Phase 3 · Python · PyTorch</div>
           <h3 style="margin-top:6px">03 — AI Rocket Telemetry Analyzer</h3>
-          <p>Analítica de telemetría con IA: detección de anomalías, análisis predictivo y visualización
-             de ingeniería, construida sobre una metodología de evaluación defendible.</p>
+          <p>AI telemetry analytics: anomaly detection, predictive analysis and engineering visualization, built
+             on a defensible evaluation methodology.</p>
           <div class="stack"><span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>FastAPI</span><span>Kafka</span><span>MLflow (cand.)</span></div>
-          <h4>Requisitos clave</h4>
+          <h4>Key requirements</h4>
           <ul class="clean">
-            <li>FR-1 · dataset reproducible por semilla (hash idéntico)</li>
-            <li>FR-4 · precisión/recall con presupuesto de falsa alarma declarado</li>
-            <li>FR-5 · atribución de canales por alerta</li>
-            <li>FR-7 · ficha de modelo y de dataset por artefacto</li>
+            <li>FR-1 · seed-reproducible dataset (identical hash)</li>
+            <li>FR-4 · precision/recall at a stated false-alarm budget</li>
+            <li>FR-5 · per-alert channel attribution</li>
+            <li>FR-7 · model card and dataset card for every artifact</li>
           </ul>
-          <p class="small muted" style="margin-top:10px">6 hitos · <a href="../09-ENGINEERING-PROJECTS/03-ai-rocket-telemetry-analyzer/README.md">especificación completa →</a></p>
+          <p class="small muted" style="margin-top:10px">6 milestones · <a href="../09-ENGINEERING-PROJECTS/03-ai-rocket-telemetry-analyzer/README.md">full specification →</a></p>
         </div>
 
         <div class="card">
-          <div class="eyebrow">Fase 4 · Python · Three.js</div>
+          <div class="eyebrow">Phase 4 · Python · Three.js</div>
           <h3 style="margin-top:6px">04 — Rocket Digital Twin</h3>
-          <p>Entorno de simulación 3D con física, trayectorias y visualización de ingeniería: modelo de vehículo
-             parametrizado, integrador documentado y detección de eventos por búsqueda de raíces.</p>
+          <p>3D simulation environment with physics, trajectories and engineering visualization: parameterized
+             vehicle model, documented integrator and root-finding event detection.</p>
           <div class="stack"><span>Python</span><span>NumPy/SciPy</span><span>C++ (cand.)</span><span>Orekit</span><span>Three.js</span><span>React + TS</span></div>
-          <h4>Requisitos clave</h4>
+          <h4>Key requirements</h4>
           <ul class="clean">
-            <li>FR-1 · sin constantes embebidas en el código de física</li>
-            <li>FR-3 · MECO, separación, carenado y SECO detectados</li>
-            <li>FR-6 · overlays sincronizados con el cursor de tiempo</li>
-            <li>FR-8 · bloque de supuestos y validez en cada ejecución</li>
+            <li>FR-1 · no hard-coded constants in physics code</li>
+            <li>FR-3 · MECO, staging, fairing and SECO detected</li>
+            <li>FR-6 · overlays synchronized to the time cursor</li>
+            <li>FR-8 · assumptions and validity block emitted per run</li>
           </ul>
-          <p class="small muted" style="margin-top:10px">6 hitos · <a href="../09-ENGINEERING-PROJECTS/04-rocket-digital-twin/README.md">especificación completa →</a></p>
+          <p class="small muted" style="margin-top:10px">6 milestones · <a href="../09-ENGINEERING-PROJECTS/04-rocket-digital-twin/README.md">full specification →</a></p>
         </div>
       </div>
 
       <div class="note">
-        <h3 class="sub" style="margin-top:0">Integración prevista (Fase 5, opcional y desacoplada)</h3>
-        <pre><code>Digital Twin (04) --telemetría--> Kafka --> Mission Control (01)
-                                     \------> AI Analyzer (03) --puntuaciones--> Mission Control
-Tracker (02) --estados orbitales--> Mission Control --> dashboards React</code></pre>
-        <p class="small muted" style="margin-top:10px">Los esquemas son el único contrato entre proyectos. Cada proyecto debe
-           funcionar solo y degradarse con elegancia si falta un par.</p>
+        <h3 class="sub" style="margin-top:0">Planned integration (Phase 5, optional and decoupled)</h3>
+        <pre><code>Digital Twin (04) --telemetry--> Kafka --> Mission Control (01)
+                                     \------> AI Analyzer (03) --scores--> Mission Control
+Tracker (02) --orbital states--> Mission Control --> React dashboards</code></pre>
+        <p class="small muted" style="margin-top:10px">Schemas are the only contract between projects. Each project must run
+           standalone and degrade gracefully when a peer is absent.</p>
       </div>
     </section>
 
     <section id="stack">
       <div class="sec-head">
-        <h2>5 · Stack tecnológico</h2>
-        <p>Estado por tecnología: <span class="chip ok">ADOPTADO</span> comprometido ·
-           <span class="chip info">CANDIDATO</span> permitido sin compromiso ·
-           <span class="chip neutral">EVALUAR</span> en comparación. Cada elección incluye su rol y su
-           aplicación aeroespacial concreta en la sección 5 de <a href="../AI_CONTEXT.md#5-technology-stack">AI_CONTEXT.md</a>.</p>
+        <h2>5 · Technology stack</h2>
+        <p>Status per technology: <span class="chip ok">ADOPTED</span> committed ·
+           <span class="chip info">CANDIDATE</span> allowed without commitment ·
+           <span class="chip neutral">EVALUATE</span> under comparison. Each choice includes its role and its
+           concrete aerospace application in section 5 of <a href="../AI_CONTEXT.md#5-technology-stack">AI_CONTEXT.md</a>.</p>
       </div>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Capa</th><th>Tecnologías</th><th>Rol en el proyecto</th></tr></thead>
+          <thead><tr><th>Layer</th><th>Technologies</th><th>Role in this project</th></tr></thead>
           <tbody>
             <tr>
               <td><strong>Backend</strong></td>
               <td>Java 17+ · Spring Boot · Python 3.11+ · FastAPI</td>
-              <td>Servicios de misión con contratos OpenAPI; análisis, propagación y serving de modelos en Python.</td>
+              <td>Mission services behind OpenAPI contracts; analysis, propagation and model serving in Python.</td>
             </tr>
             <tr>
               <td><strong>Frontend</strong></td>
               <td>React · TypeScript · Three.js · Angular · JavaScript</td>
-              <td>Dashboards de telemetría, consola de alertas, globo 3D y gemelo digital. Sin TS no se publica UI.</td>
+              <td>Telemetry dashboards, alert console, 3D globe and digital twin. No UI ships without TS.</td>
             </tr>
             <tr>
-              <td><strong>Inteligencia artificial</strong></td>
-              <td>PyTorch · TensorFlow · Hugging Face · ML · DL · Visión · Analítica predictiva · Detección de anomalías</td>
-              <td>Detección de anomalías en telemetría, degradación y RUL, atribución de causa por canal.</td>
+              <td><strong>Artificial intelligence</strong></td>
+              <td>PyTorch · TensorFlow · Hugging Face · ML · DL · Computer vision · Predictive analytics · Anomaly detection</td>
+              <td>Telemetry anomaly detection, degradation and RUL estimation, per-channel cause attribution.</td>
             </tr>
             <tr>
-              <td><strong>Ingeniería de datos</strong></td>
-              <td>Apache Kafka · Apache Spark · Big Data · Sistemas distribuidos</td>
-              <td>Bus de eventos de telemetría, backfills históricos, consumidores idempotentes y replayables.</td>
+              <td><strong>Data engineering</strong></td>
+              <td>Apache Kafka · Apache Spark · Big Data · Distributed systems</td>
+              <td>Telemetry event bus, historical backfills, idempotent and replayable consumers.</td>
             </tr>
             <tr>
-              <td><strong>Bases de datos</strong></td>
+              <td><strong>Databases</strong></td>
               <td>PostgreSQL · TimescaleDB · MongoDB</td>
-              <td>Metadatos relacionales, series temporales de telemetría y estados orbitales, documentos crudos.</td>
+              <td>Relational metadata, telemetry and orbital-state time series, raw documents.</td>
             </tr>
             <tr>
               <td><strong>Cloud</strong></td>
               <td>AWS · Microsoft Azure · Google Cloud Platform</td>
-              <td>Almacenamiento de snapshots, Kafka gestionado, ejecución de contenedores. Toda opción cloud tiene sustituto local.</td>
+              <td>Snapshot storage, managed Kafka, container runtime. Every cloud option has a local substitute.</td>
             </tr>
             <tr>
-              <td><strong>Simulación aeroespacial</strong></td>
+              <td><strong>Aerospace simulation</strong></td>
               <td>Python · C++ · OpenRocket · Orekit · CesiumJS · Three.js</td>
-              <td>Dinámica de vuelo, validación cruzada de propagación, renderizado de globo y escenas 3D.</td>
+              <td>Flight dynamics, propagation cross-validation, globe and 3D scene rendering.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
-
-    <section id="fuentes">
+    <section id="sources">
       <div class="sec-head">
-        <h2>6 · Fuentes verificadas</h2>
-        <p>Todas las URLs se solicitaron el <strong>2026-11-28</strong> con redirecciones y agente de navegador;
-           se registró el código HTTP observado. El detalle completo (descripción, relevancia, documentación,
-           licencia y método) está en <a href="../SOURCES.md">SOURCES.md</a>.</p>
+        <h2>6 · Verified sources</h2>
+        <p>Every URL was requested on <strong>2026-11-28</strong> with redirects enabled and a browser user agent;
+           the observed HTTP status is recorded. Full detail (description, relevance, available documentation,
+           license, method) is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
       </div>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>ID</th><th>Fuente</th><th>Clase</th><th>Estado</th><th>Enlace</th></tr></thead>
+          <thead><tr><th>ID</th><th>Source</th><th>Class</th><th>Status</th><th>Link</th></tr></thead>
           <tbody>
-            <tr><td class="num">S1</td><td>SpaceX — sitio oficial</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
+            <tr><td class="num">S1</td><td>SpaceX — official site</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.spacex.com/">spacex.com</a></td></tr>
             <tr><td class="num">S2</td><td>Starlink</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.starlink.com/">starlink.com</a></td></tr>
-            <tr><td class="num">S3</td><td><code>github.com/SpaceX</code> — <em>no es SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclasificada</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
+            <tr><td class="num">S3</td><td><code>github.com/SpaceX</code> — <em>not SpaceX</em></td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip warn">reclassified</span></td><td><a href="https://github.com/SpaceX">github.com/SpaceX</a></td></tr>
             <tr><td class="num">S4</td><td>Falcon Payload User&rsquo;s Guide (PDF, ed. 2025-05-09)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://content.spacex.com/cms-assets/assets/falcon-users-guide-2025-05-09.pdf">content.spacex.com</a></td></tr>
             <tr><td class="num">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
-            <tr><td class="num">S6</td><td>NASA en GitHub (636 repositorios)</td><td><span class="chip info">OSS (varía)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
+            <tr><td class="num">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
             <tr><td class="num">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
             <tr><td class="num">S8</td><td>NASA Technical Reports Server</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://ntrs.nasa.gov/">ntrs.nasa.gov</a></td></tr>
             <tr><td class="num">S9</td><td>NASA Open APIs</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://api.nasa.gov/">api.nasa.gov</a></td></tr>
             <tr><td class="num">S10</td><td>CelesTrak (GP/SupGP, SATCAT, SOCRATES)</td><td><span class="chip info">DATA</span></td><td><span class="chip ok">200</span></td><td><a href="https://celestrak.org/">celestrak.org</a></td></tr>
-            <tr><td class="num">S11</td><td>SpaceX-API (comunidad, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
-            <tr><td class="num">S12</td><td>Agencia Espacial Europea</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
+            <tr><td class="num">S11</td><td>SpaceX-API (community, Apache-2.0)</td><td><span class="chip warn">COMMUNITY</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/r-spacex/SpaceX-API">github.com/r-spacex/SpaceX-API</a></td></tr>
+            <tr><td class="num">S12</td><td>European Space Agency</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://www.esa.int/">esa.int</a></td></tr>
             <tr><td class="num">S13</td><td>NASA/JPL</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200 (GET)</span></td><td><a href="https://www.jpl.nasa.gov/">jpl.nasa.gov</a></td></tr>
           </tbody>
         </table>
       </div>
 
-      <h3 class="sub">Componentes de código abierto con licencia verificada</h3>
+      <h3 class="sub">Open-source components with verified licenses</h3>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Componente</th><th>Licencia (SPDX)</th><th>Uso previsto</th></tr></thead>
+          <thead><tr><th>Component</th><th>License (SPDX)</th><th>Intended use</th></tr></thead>
           <tbody>
-            <tr><td>Orekit</td><td><code>Apache-2.0</code></td><td>Dinámica de vuelo de alta fidelidad; referencia de validación</td></tr>
-            <tr><td>OpenRocket</td><td><code>GPL-3.0-or-later</code></td><td>Simulación de cohetes de modelismo; solo como herramienta externa (copyleft)</td></tr>
-            <tr><td>NASA Open MCT</td><td><code>Apache-2.0</code></td><td>Framework de consola de misión (candidato en Fase 5)</td></tr>
-            <tr><td>CesiumJS</td><td><code>Apache-2.0</code></td><td>Renderizado de globo con precisión geográfica</td></tr>
-            <tr><td>Three.js</td><td><code>MIT</code></td><td>Renderizador 3D por defecto</td></tr>
-            <tr><td>Astropy</td><td><code>BSD-3-Clause</code></td><td>Escalas de tiempo, coordenadas y unidades</td></tr>
-            <tr><td>Skyfield</td><td><code>MIT</code></td><td>Efemérides y cálculo de pasos</td></tr>
-            <tr><td>poliastro</td><td><code>MIT</code></td><td>Solo referencia: sin actividad desde 2023-10-14</td></tr>
+            <tr><td>Orekit</td><td><code>Apache-2.0</code></td><td>High-fidelity flight dynamics; validation reference</td></tr>
+            <tr><td>OpenRocket</td><td><code>GPL-3.0-or-later</code></td><td>Model-rocket simulation; external tool only (copyleft)</td></tr>
+            <tr><td>NASA Open MCT</td><td><code>Apache-2.0</code></td><td>Mission-control console framework (Phase 5 candidate)</td></tr>
+            <tr><td>CesiumJS</td><td><code>Apache-2.0</code></td><td>Geographically accurate globe rendering</td></tr>
+            <tr><td>Three.js</td><td><code>MIT</code></td><td>Default 3D renderer</td></tr>
+            <tr><td>Astropy</td><td><code>BSD-3-Clause</code></td><td>Time scales, coordinates, units</td></tr>
+            <tr><td>Skyfield</td><td><code>MIT</code></td><td>Ephemerides and pass computation</td></tr>
+            <tr><td>poliastro</td><td><code>MIT</code></td><td>Reference only: no activity since 2023-10-14</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="small muted" style="margin-top:10px">Regla aplicada: la licencia se leyó del archivo <code>LICENSE</code>, no del README
-         ni del badge de GitHub (que reporta &laquo;NOASSERTION&raquo; o &laquo;Other&raquo; en varios casos).</p>
+      <p class="small muted" style="margin-top:10px">Applied rule: the license was read from the <code>LICENSE</code> file,
+         not from the README or the GitHub badge (which reports &ldquo;NOASSERTION&rdquo; or &ldquo;Other&rdquo; in several cases).</p>
     </section>
 
-    <section id="correcciones">
+    <section id="corrections">
       <div class="sec-head">
-        <h2>7 · Correcciones aplicadas tras verificar</h2>
-        <p>Cuatro supuestos heredados no resistieron la verificación. Se registraron como C1–C4 en
-           <a href="../SOURCES.md#4-correction-log">SOURCES.md</a> y se corrigieron en toda la documentación.</p>
+        <h2>7 · Corrections applied after verification</h2>
+        <p>Four inherited assumptions did not survive verification. They are recorded as C1–C4 in
+           <a href="../SOURCES.md#4-correction-log">SOURCES.md</a> and were corrected across the documentation.</p>
       </div>
 
       <div class="grid2">
         <div class="card" style="border-color:#78350f">
           <span class="chip warn">C1</span>
-          <h3 style="margin-top:8px"><code>github.com/SpaceX</code> no es SpaceX</h3>
-          <p>Se asumía que era la organización oficial. La API de GitHub devuelve <code>type: User</code>,
-             nombre &laquo;Michael Williams&raquo;, alta en 2010 y 26 repositorios sin relación con aeroespacial
-             (Minecraft, documentación de pfSense, kernels CentOS).</p>
-          <p><strong>Acción:</strong> reclasificada como <span class="chip warn">COMMUNITY</span>, retirada de la lista
-             oficial y documentada como anti-patrón en <code>AGENTS.md</code>. No se verificó ninguna organización
-             oficial de SpaceX en GitHub.</p>
+          <h3 style="margin-top:8px"><code>github.com/SpaceX</code> is not SpaceX</h3>
+          <p>It was assumed to be the official organization. The GitHub API returns <code>type: User</code>, name
+             &ldquo;Michael Williams&rdquo;, created 2010, with 26 repositories unrelated to aerospace
+             (Minecraft tooling, pfSense documentation, CentOS kernels).</p>
+          <p><strong>Action:</strong> reclassified as <span class="chip warn">COMMUNITY</span>, removed from the official
+             list and documented as an anti-pattern in <code>AGENTS.md</code>. No official SpaceX GitHub organization
+             was verified.</p>
         </div>
         <div class="card" style="border-color:#78350f">
           <span class="chip warn">C2</span>
-          <h3 style="margin-top:8px">TLE ya no es un modelo de datos válido</h3>
-          <p>Los números de catálogo de 5 dígitos se agotaron el <strong>2026-07-11</strong>; el SATCAT oficial
-             supera 101.521. Los objetos nuevos (6 dígitos) no pueden publicarse en formato TLE.</p>
-          <p><strong>Acción:</strong> la ingesta usa GP en CSV/JSON de CelesTrak y el modelo interno es
-             vector de estado / elementos; TLE queda solo como entrada legada.</p>
+          <h3 style="margin-top:8px">TLE is no longer a valid data model</h3>
+          <p>Five-digit catalog numbers were exhausted on <strong>2026-07-11</strong>; the official SATCAT is above
+             101,521. New six-digit objects cannot be published in TLE format.</p>
+          <p><strong>Action:</strong> ingestion uses CelesTrak GP in CSV/JSON and the internal model is a state
+             vector / element set; TLE remains only as a legacy input.</p>
         </div>
         <div class="card" style="border-color:#78350f">
           <span class="chip warn">C3</span>
-          <h3 style="margin-top:8px">Las APIs de NASA migraron</h3>
-          <p>APOD pasó a un endpoint WordPress el 2026-09-10 (la API heredada se archiva el 2026-12-01);
-             la API Earth quedó archivada a favor de Earthdata GIBS; la API Mars Rover también fue archivada.</p>
-          <p><strong>Acción:</strong> capa de adaptadores y lista de vigilancia de deprecaciones antes de integrar.</p>
+          <h3 style="margin-top:8px">NASA APIs have migrated</h3>
+          <p>APOD moved to a WordPress endpoint on 2026-09-10 (legacy API archived 2026-12-01); the Earth API was
+             archived in favour of Earthdata GIBS; the Mars Rover API was also archived.</p>
+          <p><strong>Action:</strong> adapter layer plus a deprecation watch list before integration.</p>
         </div>
         <div class="card" style="border-color:#78350f">
           <span class="chip warn">C4</span>
-          <h3 style="margin-top:8px">El software de NASA no es uniformemente abierto</h3>
-          <p>El catálogo distribuye bajo cinco tipos de release: General Public, Open Source, U.S. Release Only,
-             U.S. and Foreign, U.S. Government Purpose. Solo &laquo;Open Source Release&raquo; equivale a <code>OSS</code>.</p>
-          <p><strong>Acción:</strong> se registra el tipo de release por código; nunca se asume licencia por organización.</p>
+          <h3 style="margin-top:8px">NASA software is not uniformly open source</h3>
+          <p>The catalog distributes under five release types: General Public, Open Source, U.S. Release Only,
+             U.S. and Foreign, U.S. Government Purpose. Only &ldquo;Open Source Release&rdquo; maps to <code>OSS</code>.</p>
+          <p><strong>Action:</strong> the release type is recorded per code; a license is never assumed from the issuing organization.</p>
         </div>
       </div>
     </section>
     <section id="roadmap">
       <div class="sec-head">
-        <h2>8 · Roadmap: cinco fases, 31 hitos</h2>
-        <p>Un hito se considera completo solo cuando un tercero puede verificarlo con comandos documentados.
-           Detalle por fase en <a href="../ROADMAP.md">ROADMAP.md</a>.</p>
+        <h2>8 · Roadmap: five phases, 31 milestones</h2>
+        <p>A milestone is complete only when a third party can verify it using documented commands.
+           Per-phase detail in <a href="../ROADMAP.md">ROADMAP.md</a>.</p>
       </div>
 
       <ol class="timeline">
         <li class="active">
-          <div class="when">Fase 1 · en curso</div>
-          <h3>Base de conocimiento <span class="chip info" style="vertical-align:middle">7 hitos</span></h3>
-          <p>Estructura, contexto, fuentes verificadas y columna educativa. <strong>Salida:</strong> cero enlaces
-             internos roto; 100&nbsp;% de fuentes con fecha de verificación; cada página con bloque de estado y clase.</p>
-          <p class="small muted">Hecho: 1.1 fundación · 1.2 registro de fuentes · 1.6 glosario (93 términos) ·
-             1.7 validadores. Pendiente: 1.3 páginas de disciplina, 1.4 dossieres de vehículos, 1.5 biblioteca de agencias, CI.</p>
+          <div class="when">Phase 1 · in progress</div>
+          <h3>Knowledge Base <span class="chip info" style="vertical-align:middle">7 milestones</span></h3>
+          <p>Structure, context, verified sources and the educational spine. <strong>Exit:</strong> zero broken internal
+             links; 100% of sources carry a verification date; every page has a status and class block.</p>
+          <p class="small muted">Done: 1.1 foundation · 1.2 source registry · 1.6 glossary (93 terms) ·
+             1.7 validators. Pending: 1.3 discipline pages, 1.4 vehicle dossiers, 1.5 agency library, CI.</p>
         </li>
         <li>
-          <div class="when">Fase 2</div>
-          <h3>Ingeniería de datos <span class="chip neutral" style="vertical-align:middle">6 hitos</span></h3>
-          <p>Registros de datasets y APIs, cliente CelesTrak conforme a política, cliente NASA, esquemas versionados,
-             MVP del proyecto 01 y puertas de calidad de datos.</p>
-          <p class="small muted"><strong>Salida:</strong> pipeline completo en &lt;15 min desde un clon limpio; ingesta
-             de 1 kHz durante 10 min sin pérdidas; cumplimiento de política documentado.</p>
+          <div class="when">Phase 2</div>
+          <h3>Data Engineering <span class="chip neutral" style="vertical-align:middle">6 milestones</span></h3>
+          <p>Dataset and API registries, policy-compliant CelesTrak client, NASA client, versioned schemas, Project 01
+             MVP and data quality gates.</p>
+          <p class="small muted"><strong>Exit:</strong> pipeline runs end to end in &lt;15 min from a clean clone;
+             1 kHz ingest for 10 min with zero loss; policy compliance documented.</p>
         </li>
         <li>
-          <div class="when">Fase 3</div>
-          <h3>IA aeroespacial <span class="chip neutral" style="vertical-align:middle">7 hitos</span></h3>
-          <p>Dataset sintético con taxonomía de fallos, baselines, modelo profundo, harness de evaluación,
-             explicabilidad, serving y fichas de modelo.</p>
-          <p class="small muted"><strong>Salida:</strong> métricas reproducibles ±2&nbsp;% a semilla fija; tabla comparativa
-             con baselines; presupuesto de falsa alarma declarado; demo de detección de extremo a extremo.</p>
+          <div class="when">Phase 3</div>
+          <h3>Aerospace AI <span class="chip neutral" style="vertical-align:middle">7 milestones</span></h3>
+          <p>Synthetic dataset with fault taxonomy, baselines, deep model, evaluation harness, explainability,
+             serving and model cards.</p>
+          <p class="small muted"><strong>Exit:</strong> reproducible metrics within ±2% at fixed seed; baseline
+             comparison table; stated false-alarm budget; end-to-end detection demo.</p>
         </li>
         <li>
-          <div class="when">Fase 4</div>
-          <h3>Laboratorio de simulación <span class="chip neutral" style="vertical-align:middle">6 hitos</span></h3>
-          <p>Núcleo de física, modelo de vehículo parametrizado, suite de trayectorias, propagación orbital,
-             entorno 3D e informe de validación.</p>
-          <p class="small muted"><strong>Salida:</strong> suite de regresión pasa; propagación dentro de tolerancia
-             declarada; ≥5.000 objetos interactivos; supuestos documentados por modelo.</p>
+          <div class="when">Phase 4</div>
+          <h3>Simulation Lab <span class="chip neutral" style="vertical-align:middle">6 milestones</span></h3>
+          <p>Physics core, parameterized vehicle model, trajectory suite, orbital propagation, 3D environment and
+             validation report.</p>
+          <p class="small muted"><strong>Exit:</strong> regression suite passes; propagation within stated tolerance;
+             ≥5,000 interactive objects; assumptions documented per model.</p>
         </li>
         <li>
-          <div class="when">Fase 5</div>
-          <h3>Plataforma aeroespacial <span class="chip neutral" style="vertical-align:middle">5 hitos</span></h3>
-          <p>Integración de los cuatro proyectos, despliegue con Docker Compose, sitio de documentación bilingüe,
-             currículo y release v1.0.0.</p>
-          <p class="small muted"><strong>Salida:</strong> escenario completo reproducible desde pasos documentados;
-             sitio sin advertencias; paridad bilingüe en páginas de primer nivel; release etiquetado.</p>
+          <div class="when">Phase 5</div>
+          <h3>Aerospace Platform <span class="chip neutral" style="vertical-align:middle">5 milestones</span></h3>
+          <p>Integration of the four projects, Docker Compose deployment, bilingual documentation site, curriculum
+             and v1.0.0 release.</p>
+          <p class="small muted"><strong>Exit:</strong> full scenario reproducible from documented steps; site builds
+             without warnings; bilingual parity on top-level pages; release tagged.</p>
         </li>
       </ol>
 
       <div class="callout">
-        <strong>Puerta crítica.</strong> La Fase 2 bloquea a las demás: sin esquemas estables ni ingesta conforme a
-        licencias, el trabajo de IA y de simulación produce artefactos no reproducibles.
+        <strong>Critical gate.</strong> Phase 2 blocks the rest: without stable schemas and license-compliant
+        ingestion, AI and simulation work produces non-reproducible artifacts.
       </div>
     </section>
 
-    <section id="validacion">
+    <section id="validation">
       <div class="sec-head">
-        <h2>9 · Validación ejecutada</h2>
-        <p>Antes del commit se ejecutaron los validadores del propio repositorio. Resultado real, no estimado.</p>
+        <h2>9 · Validation executed</h2>
+        <p>The repository's own validators ran before the commit. These are actual outputs, not estimates.</p>
       </div>
 
       <div class="grid2" style="margin-bottom:16px">
-        <div class="kpi"><b>162</b><span>enlaces relativos y anclas comprobados · 0 errores</span></div>
-        <div class="kpi"><b>139</b><span>tablas verificadas · 0 inconsistencias</span></div>
-        <div class="kpi"><b>24</b><span>archivos Markdown analizados</span></div>
-        <div class="kpi"><b>13/13</b><span>fuentes primarias con respuesta HTTP válida</span></div>
+        <div class="kpi"><b>164</b><span>relative links and anchors checked · 0 errors</span></div>
+        <div class="kpi"><b>139</b><span>tables verified · 0 inconsistencies</span></div>
+        <div class="kpi"><b>24</b><span>Markdown files analysed</span></div>
+        <div class="kpi"><b>13/13</b><span>primary sources returning a valid HTTP response</span></div>
       </div>
 
       <pre><code>$ python tools/check_links.py
 Markdown files scanned : 24
-Relative links checked : 162
+Relative links checked : 164
 External links listed  : 4 (not fetched)
 
 OK: all relative links and anchors resolve.
@@ -791,137 +791,134 @@ $ python tools/check_tables.py
 Tables found: 139 · inconsistencies: 0</code></pre>
 
       <div class="note">
-        <p><strong>Qué valida cada herramienta.</strong> <code>check_links.py</code> resuelve rutas relativas y anclas de
-           encabezado con la misma generación de <em>slug</em> que GitHub (ignora el contenido dentro de bloques de código).
-           <code>check_tables.py</code> detecta tablas con columnas desalineadas, un fallo que GitHub renderiza sin avisar.</p>
-        <p class="small muted">La validación de enlaces externos se hizo de forma manual y fechada (13 URLs, 2026-11-28);
-           su automatización en CI está planificada para el hito 1.7.</p>
+        <p><strong>What each tool validates.</strong> <code>check_links.py</code> resolves relative paths and heading
+           anchors using the same slug generation as GitHub (it ignores content inside code fences).
+           <code>check_tables.py</code> detects misaligned table columns, a defect GitHub renders silently.</p>
+        <p class="small muted">External links were verified manually and dated (13 URLs, 2026-11-28); automating that
+           check in CI is planned for milestone 1.7.</p>
       </div>
     </section>
 
-    <section id="abierto">
+    <section id="open">
       <div class="sec-head">
-        <h2>10 · Preguntas abiertas</h2>
-        <p>Decisiones que bloquean trabajo posterior y que requieren al propietario del proyecto, no a un agente.</p>
+        <h2>10 · Open questions</h2>
+        <p>Decisions that block later work and need the project owner, not an agent.</p>
       </div>
 
       <div class="table-wrap">
         <table>
-          <thead><tr><th>ID</th><th>Pregunta</th><th>Por qué importa</th><th>Propuesta por defecto</th></tr></thead>
+          <thead><tr><th>ID</th><th>Question</th><th>Why it matters</th><th>Proposed default</th></tr></thead>
           <tbody>
             <tr>
               <td class="num">Q1</td>
-              <td><strong>¿Qué licencia aplica al contenido y al código original?</strong></td>
-              <td>Sin licencia, la reutilización es jurídicamente indefinida y contradice la premisa &laquo;abierta&raquo; del proyecto.</td>
-              <td>Código: <code>Apache-2.0</code> · Contenido: <code>CC BY 4.0</code> <span class="chip warn">decisión pendiente</span></td>
+              <td><strong>Which license applies to original content and code?</strong></td>
+              <td>Without a license, reuse is legally undefined and contradicts the project's &ldquo;open&rdquo; premise.</td>
+              <td>Code: <code>Apache-2.0</code> · Content: <code>CC BY 4.0</code> <span class="chip warn">owner decision</span></td>
             </tr>
             <tr>
               <td class="num">Q2</td>
-              <td>¿Un solo repositorio o repositorios por proyecto más adelante?</td>
-              <td>Afecta el coste de CI y el ritmo de release.</td>
-              <td>Monorepositorio hasta Fase 4; revisar en Fase 5.</td>
+              <td>Single repository or one repository per project later?</td>
+              <td>Affects CI cost and release cadence.</td>
+              <td>Monorepo through Phase 4; revisit in Phase 5.</td>
             </tr>
             <tr>
               <td class="num">Q3</td>
-              <td>¿Consola propia en React o extender NASA Open MCT?</td>
-              <td>Open MCT (Apache-2.0) aporta visualización de telemetría probada; React da integración más fina.</td>
-              <td>Consola propia en Fase 2; evaluar Open MCT en Fase 5.</td>
+              <td>Custom React console or extend NASA Open MCT?</td>
+              <td>Open MCT (Apache-2.0) brings proven telemetry visualization; React gives tighter integration.</td>
+              <td>Custom console in Phase 2; evaluate Open MCT in Phase 5.</td>
             </tr>
             <tr>
               <td class="num">Q4</td>
-              <td>¿Fuente de telemetría real y citable para el proyecto 03?</td>
-              <td>Datos solo sintéticos limitan la credibilidad de los resultados.</td>
-              <td>Sintético primero, con taxonomía de fallos documentada.</td>
+              <td>Citable real telemetry source for Project 03?</td>
+              <td>Synthetic-only data limits the credibility of results.</td>
+              <td>Synthetic first, with a documented fault taxonomy.</td>
             </tr>
             <tr>
               <td class="num">Q5</td>
-              <td>¿MkDocs o Docusaurus para el sitio de documentación?</td>
-              <td>Determina el flujo de i18n bilingüe.</td>
-              <td>Aplazar a Fase 5; mantener Markdown portable.</td>
+              <td>MkDocs or Docusaurus for the documentation site?</td>
+              <td>Determines the bilingual i18n workflow.</td>
+              <td>Defer to Phase 5; keep Markdown portable.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section id="siguiente">
+    <section id="next">
       <div class="sec-head">
-        <h2>11 · Próximos pasos sugeridos</h2>
-        <p>En orden de dependencia. Los dos primeros cierran la Fase 1.</p>
+        <h2>11 · Suggested next steps</h2>
+        <p>In dependency order. The first two close Phase 1.</p>
       </div>
 
       <div class="two-col">
         <div>
-          <h3 class="sub">Inmediato</h3>
+          <h3 class="sub">Immediate</h3>
           <ul class="clean">
-            <li>Resolver la licencia (Q1) y añadir <code>LICENSE</code>.</li>
-            <li>Escribir las páginas de disciplina de <code>03-SPACE-ENGINEERING/</code> (hito 1.3).</li>
-            <li>Dossieres de Falcon 9, Falcon Heavy, Starship, Dragon y Starlink citando la guía de usuario (hito 1.4).</li>
-            <li>Configurar CI: enlaces, tablas y bloques de metadatos (hito 1.7).</li>
+            <li>Resolve the license (Q1) and add <code>LICENSE</code>.</li>
+            <li>Write the discipline pages under <code>03-SPACE-ENGINEERING/</code> (milestone 1.3).</li>
+            <li>Vehicle dossiers for Falcon 9, Falcon Heavy, Starship, Dragon and Starlink citing the user guide (milestone 1.4).</li>
+            <li>Configure CI: links, tables and metadata blocks (milestone 1.7).</li>
           </ul>
         </div>
         <div>
-          <h3 class="sub">Después (Fase 2)</h3>
+          <h3 class="sub">Then (Phase 2)</h3>
           <ul class="clean">
-            <li>Registro de datasets y APIs con licencia y cadencia (hito 2.1).</li>
-            <li>Cliente CelesTrak conforme a la política vigente (hito 2.2).</li>
-            <li>Esquemas versionados de telemetría y estado orbital (hito 2.4).</li>
-            <li>MVP del proyecto 01 con stream de 1 kHz (hito 2.5).</li>
+            <li>Dataset and API registry with license and cadence (milestone 2.1).</li>
+            <li>CelesTrak client compliant with the current policy (milestone 2.2).</li>
+            <li>Versioned telemetry and orbital-state schemas (milestone 2.4).</li>
+            <li>Project 01 MVP with a 1 kHz stream (milestone 2.5).</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <section id="english">
+    <section id="spanish">
       <div class="sec-head">
-        <h2>Abstract (English)</h2>
-        <p>Short English summary, since the canonical repository documentation is written in English.</p>
+        <h2>Resumen (Español)</h2>
+        <p>Spanish summary, because the repository is bilingual by policy. The full Spanish page is a mirror of this one.</p>
       </div>
 
       <div class="note">
-        <p><strong>Open Aerospace Engineering</strong> is a public, bilingual knowledge base, open-source
-           laboratory and applied-AI sandbox for aerospace engineering. Starting from an empty repository, this
-           baseline establishes the persistent technical memory (<code>AI_CONTEXT.md</code>), six governance
-           documents that each own a single concern, an 11-directory structure with 54 leaf directories, four
-           fully specified engineering projects, and two Markdown validators.</p>
-        <p>All 13 primary sources and 8 open-source components were verified live on 2026-11-28, and four
-           inherited assumptions were corrected: <code>github.com/SpaceX</code> is a personal account, TLE can no
-           longer represent 6-digit catalog numbers, several NASA API endpoints have migrated, and NASA software
-           is distributed under five release types rather than a single open-source license.</p>
-        <p>Nothing here is an official SpaceX, NASA or ESA product. Simplified models are not
-           flight-representative, and the repository license is still unresolved (Q1).</p>
-        <p class="small muted">Canonical documents: <a href="../AI_CONTEXT.md">AI_CONTEXT.md</a> ·
-           <a href="../ROADMAP.md">ROADMAP.md</a> · <a href="../ARCHITECTURE.md">ARCHITECTURE.md</a> ·
-           <a href="../SOURCES.md">SOURCES.md</a></p>
+        <p><strong>Open Aerospace Engineering</strong> es una base de conocimiento bilingüe, un laboratorio de software
+           de código abierto y un espacio de investigación aplicada en IA para ingeniería aeroespacial. Partiendo de un
+           repositorio vacío, esta línea base establece la memoria técnica del proyecto (<code>AI_CONTEXT.md</code>),
+           seis documentos de gobierno con responsabilidades separadas, una estructura de once directorios con 54
+           subdirectorios, cuatro proyectos de ingeniería completamente especificados y dos validadores de Markdown.</p>
+        <p>Las 13 fuentes primarias y los 8 componentes de código abierto se verificaron el 2026-11-28, y se corrigieron
+           cuatro supuestos heredados: <code>github.com/SpaceX</code> es una cuenta personal, TLE ya no puede
+           representar números de catálogo de seis dígitos, varios endpoints de NASA han migrado y el software de NASA
+           se distribuye bajo cinco tipos de release, no bajo una única licencia abierta.</p>
+        <p>Nada de esto es un producto oficial de SpaceX, NASA o ESA. Los modelos son simplificados y no representan
+           vuelo real; la licencia del repositorio sigue sin definir (Q1).</p>
+        <p class="small muted">Versión completa en español: <a href="index.es.html">docs/index.es.html</a></p>
       </div>
     </section>
 
-    <section id="nota">
+    <section id="about">
       <div class="sec-head">
-        <h2>Nota sobre esta página</h2>
+        <h2>About this page</h2>
       </div>
       <div class="note">
-        <p><strong>Esta página es una instantánea, no la fuente de verdad.</strong> El documento canónico es
-           <a href="../AI_CONTEXT.md">AI_CONTEXT.md</a>; si hay discrepancia, gana el Markdown. Aquí no se
-           duplica contenido técnico: cada sección enlaza al documento que lo posee.</p>
-        <p><strong>Cómo se abre:</strong> es HTML estático sin dependencias ni JavaScript. Se puede abrir con doble
-           clic desde el explorador de archivos (<code>docs\index.html</code>) o visitarse en GitHub Pages si se
-           habilita en el repositorio.</p>
-        <p><strong>Cuándo se actualiza:</strong> al cerrar un hito de fase, al añadir o reverificar fuentes, al
-           cambiar el stack o al resolverse una pregunta abierta. La regeneración automática desde el Markdown es
-           una propuesta para la Fase 5; hasta entonces la actualización es manual y la fecha de verificación del
-           encabezado debe cambiarse en el mismo commit.</p>
-        <p class="small muted">Sin scripts, sin analítica, sin cookies, sin fuentes externas: el archivo se renderiza
-           igual sin conexión.</p>
+        <p><strong>This page is a snapshot, not the source of truth.</strong> The canonical document is
+           <a href="../AI_CONTEXT.md">AI_CONTEXT.md</a>; if the two disagree, the Markdown wins. No technical content is
+           duplicated here — each section links to the document that owns it.</p>
+        <p><strong>How to open it:</strong> static HTML with no dependencies and no JavaScript. Double-click
+           <code>docs\index.html</code> from the file explorer, or serve it through GitHub Pages if enabled. The Spanish
+           mirror is <a href="index.es.html"><code>docs/index.es.html</code></a>.</p>
+        <p><strong>When it is updated:</strong> when a phase milestone closes, when sources are added or re-verified,
+           when the stack changes, or when an open question is resolved. Regenerating it automatically from Markdown is
+           proposed for Phase 5; until then updates are manual and the verification date in the header must change in
+           the same commit.</p>
+        <p class="small muted">No scripts, no analytics, no cookies, no external fonts: the file renders identically offline.</p>
       </div>
     </section>
 
     <footer>
-      <p><strong>Open Aerospace Engineering</strong> · índice generado el 2026-11-28 · commit <code>ce90b2f</code> · rama <code>main</code></p>
-      <p>Proyecto independiente. No está afiliado ni respaldado por SpaceX, NASA, ESA ni JPL. Los nombres y marcas
-         se usan solo con fines identificativos y educativos.</p>
-      <p>Los proyectos de ingeniería son educativos, usan modelos simplificados y no son representativos de vuelo.
-         Licencia del repositorio: pendiente de decisión (Q1).</p>
+      <p><strong>Open Aerospace Engineering</strong> · index generated 2026-11-28 · snapshot of branch <code>main</code></p>
+      <p>Independent project. Not affiliated with, endorsed by or sponsored by SpaceX, NASA, ESA or JPL. Names and marks
+         are used only for identification and educational reference.</p>
+      <p>The engineering projects are educational, use simplified models and are not flight-representative.
+         Repository license: pending decision (Q1).</p>
     </footer>
 
   </main>
