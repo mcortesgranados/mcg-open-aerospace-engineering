@@ -28,6 +28,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - The project README's chart table stopped at 12 rows; charts 13-24 had been implemented and logged but never tabulated. Rows 13-26 are now documented.
 
 ### Added
+- `tools/generate_silent_dossiers.py` and `docs/issues/silent/`: 471 screening dossiers, one per silent repository, plus an index. Each states why the repository is silent, what is particular about it, whether an issue is worth filing, and a paste-ready draft when it is. Buckets: no-license-active 53, licensed-active 79, no-license-dormant 30, licensed-dormant 32, abandoned 277 — only 132 are worth an issue at all, and 277 are explicitly "do not file".
+
+### Fixed
+- Dossiers initially treated GitHub's `Other` license label as "reuse is permitted". `Other` means a licence file exists but could not be classified, so the generator now distinguishes missing / unclassified / named, and the text says the terms must be read.
+
+### Added
 - Contribution legend on the Registry tab: six cards (open, documented, silent, gated, closed, unscanned) with the signal combination, a plain-language definition and the live count, so a chip's meaning is documented in the UI rather than only in the scanner.
 
 ### Fixed

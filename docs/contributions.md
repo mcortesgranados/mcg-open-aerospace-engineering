@@ -119,6 +119,22 @@ significant implementation effort until maintainers confirm that the work is in 
 
 ---
 
+## 3b. Per-repository screening
+
+Every `silent` repository has its own dossier under [`docs/issues/silent/`](issues/silent/README.md) — 471
+files, one per repository, each stating why it is silent, what is particular about it, whether an issue is
+worth filing, and a paste-ready draft when it is.
+
+| Bucket | Repositories | Recommendation |
+| --- | --- | --- |
+| `no-license-active` | 53 | File the **license** issue first — without one, reuse and contributions are both blocked |
+| `licensed-active` | 79 | Offer a `CONTRIBUTING.md` as a PR |
+| `no-license-dormant` | 30 | Only if you intend to use the code |
+| `licensed-dormant` | 32 | Low priority |
+| `abandoned` | 277 | **Do not file** — nothing pushed in over two years |
+
+Only 132 are worth an issue at all, and of those perhaps a dozen are worth *your* time. The rest are
+screening results, not a to-do list.
 ## 4. Rules for using this ledger
 
 1. **Never call a fork "accepted".** Endorsement requires a merged commit; anything else is `fork-only`.

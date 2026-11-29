@@ -1,0 +1,35 @@
+# nasa/MultiDop
+
+> Status `silent` · score 1/4 · C · 43 stars · last push 2020-05-29 12:20:59
+
+- Repository: https://github.com/nasa/MultiDop
+- License: Other
+- Issue tracker: open
+- Guide source: none
+- Screened: 2026-11-29
+
+## Why it is silent
+
+Four probes ran against the default branch: `CONTRIBUTING.md` (plus `.github/` and `docs/` variants), `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, and the GitHub issue flag. None of the three files exists and the README contains no imperative contribution guidance, while the issue tracker is open — hence `silent` rather than `closed`.
+
+## What is particular here
+
+- **License file present but unclassified** (GitHub reports Other). A file exists but its terms could not be identified, so reuse is neither clearly permitted nor clearly forbidden — read it before touching the code.
+- **Issue tracker open**, which is why this is `silent` and not `closed`: there is a channel, just no published process behind it.
+- **Quiet** (2557 days since last push) — expect a slow answer, if any.
+
+## Recommended action
+
+Do not file. Nothing has been pushed in over two years, so a documentation request would land in an unattended tracker. Fork and cite instead.
+
+## Draft issue
+
+None. See the recommendation above.
+
+## What was not checked
+
+- The git tree (so a license living in a subdirectory is invisible here),
+- the pull-request history (whether outside contributors are actually merged),
+- the funding line (whether SPD-41a binds this repository at all).
+
+Treat this as a screening document. Confirm those three points before filing.
