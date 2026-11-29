@@ -10,6 +10,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- Statistics tab: charts 25 (contribution status, log axis so the 3-repository gated bar is readable beside the 513-repository silent one) and 26 (contribution status stacked across the ten elapsed-time bins), plus consolidated table 4 — status × elapsed time with row and column totals that both equal 636. New aggregate endpoints: y_contribution_status, contribution_signals, contribution_by_bucket.
+
+### Fixed
+- The project README's chart table stopped at 12 rows; charts 13-24 had been implemented and logged but never tabulated. Rows 13-26 are now documented.
+
+### Added
 - Contribution legend on the Registry tab: six cards (open, documented, silent, gated, closed, unscanned) with the signal combination, a plain-language definition and the live count, so a chip's meaning is documented in the UI rather than only in the scanner.
 
 ### Fixed

@@ -311,5 +311,57 @@ export function buildExtra(d: AnalyticsExtended) {
     }],
   }
 
-  return { elapsed, byYear, heatmap, ageCurve, bucketLang, licensedMix, scatter, langLicense, ageUnit, descLength, langGauge, funnel }
+  /* 25 - contribution status distribution */
+  const STATUS_COLOURS: Record<string, string> = {
+    open: '#2e7d32',
+    documented: '#1565c0',
+    silent: '#90a4ae',
+    gated: '#f9a825',
+    closed: '#c62828',
+    unscanned: '#e0e0e0',
+  }
+  const ordered = ['open', 'documented', 'silent', 'gated', 'closed']
+  const statusRows = ordered
+    .map((s) => ({ label: s, count: d.by_contribution_status.find((x) => x.label === s)?.count ?? 0 }))
+    .reverse()
+
+  const contribStatus: EChartsOption = {
+    ...base,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, confine: true },
+    grid: { left: 8, right: 56, top: 12, bottom: 24, containLabel: true },
+    // log scale: 'gated' has 3 repositories against 'silent' at 513, and on a linear
+    // axis that bar is a 2 px sliver that reads as zero.
+    xAxis: { type: 'log', min: 1, ...AXIS },
+    yAxis: { type: 'category', data: statusRows.map((r) => r.label), ...AXIS, axisLabel: { ...AXIS.axisLabel, fontSize: 11 } },
+    series: [{
+      type: 'bar',
+      data: statusRows.map((r) => ({ value: r.count, itemStyle: { color: STATUS_COLOURS[r.label], borderRadius: [0, 3, 3, 0] } })),
+      barMaxWidth: 22,
+      label: { show: true, position: 'right', fontSize: 10, color: '#5f6b7a', formatter: '{c}' },
+    }],
+  }
+
+  /* 26 - contribution status across the elapsed-time bins */
+  const contribBucket: EChartsOption = {
+    ...base,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, confine: true },
+    legend: { bottom: 0, itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 10, color: '#5f6b7a' } },
+    grid: { left: 44, right: 14, top: 14, bottom: 78 },
+    xAxis: {
+      type: 'category',
+      data: d.contribution_by_bucket.map((r) => String(r.label)),
+      ...AXIS,
+      axisLabel: { ...AXIS.axisLabel, rotate: 40, fontSize: 9, interval: 0 },
+    },
+    yAxis: { type: 'value', ...AXIS },
+    series: ordered.map((s) => ({
+      name: s,
+      type: 'bar' as const,
+      stack: 'c',
+      barMaxWidth: 34,
+      data: d.contribution_by_bucket.map((r) => Number(r[s] ?? 0)),
+      itemStyle: { color: STATUS_COLOURS[s] },
+    })),
+  }
+  return { elapsed, byYear, heatmap, ageCurve, bucketLang, licensedMix, scatter, langLicense, ageUnit, descLength, langGauge, funnel, contribStatus, contribBucket }
 }

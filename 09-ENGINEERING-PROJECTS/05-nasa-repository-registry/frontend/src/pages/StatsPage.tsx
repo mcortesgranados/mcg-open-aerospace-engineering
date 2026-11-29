@@ -45,7 +45,7 @@ export default function StatsPage() {
     <>
       <p className="snapshot">
         Reference instant <strong>{reference}</strong> · {totals.repositories} repositories · mean age{' '}
-        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 24 charts over 3 consolidated tables
+        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 26 charts over 4 consolidated tables
       </p>
 
       <section className="kpis">
@@ -128,8 +128,50 @@ export default function StatsPage() {
         </Card>
         <Card title="24 · Coverage funnel" hint="All to has language to has license to has both">
           <Chart option={x.funnel} height={300} ariaLabel="Funnel chart of metadata coverage" />
+        </Card>        <Card title="25 · Contribution status" hint="How many repositories an outsider can actually act on — log scale">
+          <Chart option={x.contribStatus} height={280} ariaLabel="Bar chart of contribution status distribution" />
+        </Card>
+        <Card title="26 · Contribution status by age" hint="Stacked across the elapsed-time bins">
+          <Chart option={x.contribBucket} height={330} ariaLabel="Stacked bar chart of contribution status by age bucket" />
         </Card>      </div>
 
+      <h2 className="sub">Consolidated table 4 — contribution status × elapsed time</h2>
+      <div className="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              {data.contribution_by_bucket.map((b) => <th key={String(b.label)} className="right smallTh">{String(b.label)}</th>)}
+              <th className="right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(['open', 'documented', 'silent', 'gated', 'closed'] as const).map((s) => {
+              const total = data.contribution_by_bucket.reduce((sum, b) => sum + Number(b[s] ?? 0), 0)
+              return (
+                <tr key={s}>
+                  <td><span className={`chip status-${s}`}>{s}</span></td>
+                  {data.contribution_by_bucket.map((b) => {
+                    const value = Number(b[s] ?? 0)
+                    return <td key={String(b.label)} className={value ? 'right num' : 'right num zero'}>{value || '·'}</td>
+                  })}
+                  <td className="right num"><strong>{total}</strong></td>
+                </tr>
+              )
+            })}
+            <tr className="total">
+              <td>Total</td>
+              {data.contribution_by_bucket.map((b) => {
+                const rowTotal = ['open', 'documented', 'silent', 'gated', 'closed']
+                  .reduce((sum, s) => sum + Number(b[s] ?? 0), 0)
+                return <td key={String(b.label)} className="right num">{rowTotal}</td>
+              })}
+              <td className="right num">{data.contribution_by_bucket.reduce((sum, b) =>
+                sum + ['open', 'documented', 'silent', 'gated', 'closed'].reduce((s2, s) => s2 + Number(b[s] ?? 0), 0), 0)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2 className="sub">Consolidated table 1 — repositories by elapsed time</h2>
       <div className="tableWrap">
         <table>

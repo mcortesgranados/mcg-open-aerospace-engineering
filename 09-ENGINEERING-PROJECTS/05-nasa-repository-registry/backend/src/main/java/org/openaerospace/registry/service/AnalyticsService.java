@@ -69,6 +69,9 @@ public class AnalyticsService {
         out.put("language_stats", languageStats(rows, reference));
         out.put("desc_length", descLength(rows));
         out.put("coverage_funnel", coverageFunnel(rows));
+        out.put("by_contribution_status", counts(rows, RepositoryRecord::contributionStatus, Integer.MAX_VALUE));
+        out.put("contribution_signals", contributionSignals(rows));
+        out.put("contribution_by_bucket", contributionByBucket(rows, reference));
         return out;
     }
 
@@ -379,6 +382,42 @@ public class AnalyticsService {
         out.add(pair("Has language", lang));
         out.add(pair("Has license", lic));
         out.add(pair("Has both", both));
+        return out;
+    }
+    /** How many repositories publish each element of the contract. */
+    private List<Map<String, Object>> contributionSignals(List<RepositoryRecord> rows) {
+        List<Map<String, Object>> out = new ArrayList<>();
+        out.add(pair("CONTRIBUTING.md", rows.stream().filter(RepositoryRecord::hasContributing).count()));
+        out.add(pair("CODE_OF_CONDUCT.md", rows.stream().filter(RepositoryRecord::hasCodeOfConduct).count()));
+        out.add(pair("GOVERNANCE.md", rows.stream().filter(RepositoryRecord::hasGovernance).count()));
+        out.add(pair("Issues enabled", rows.stream().filter(RepositoryRecord::issuesEnabled).count()));
+        return out;
+    }
+
+    /** Contribution status crossed with the elapsed-time bins. */
+    private List<Map<String, Object>> contributionByBucket(List<RepositoryRecord> rows, LocalDateTime reference) {
+        List<String> statuses = List.of("open", "documented", "silent", "gated", "closed");
+        String[] labels = {"< 1 hour", "1-6 hours", "6-24 hours", "1-3 days", "3-7 days",
+                           "1-4 weeks", "1-6 months", "6-12 months", "1-3 years", "> 3 years"};
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (int b = 0; b < labels.length; b++) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("label", labels[b]);
+            for (String s : statuses) {
+                item.put(s, 0L);
+            }
+            out.add(item);
+        }
+
+        for (RepositoryRecord r : rows) {
+            int bucket = r.lastPushed() == null ? labels.length - 1
+                    : ElapsedTimeAnalytics.binIndex(Duration.between(r.lastPushed(), reference).toMinutes() / 60.0);
+            String status = r.contributionStatus() == null ? "" : r.contributionStatus();
+            if (statuses.contains(status)) {
+                Map<String, Object> item = out.get(bucket);
+                item.put(status, ((Number) item.get(status)).longValue() + 1);
+            }
+        }
         return out;
     }
     private static Map<String, Object> pair(String label, long count) {

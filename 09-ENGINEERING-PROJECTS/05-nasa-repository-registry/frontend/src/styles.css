@@ -239,3 +239,6 @@ td.center .chip { margin: 0 auto; }
 }
 .legendCard p { font-size: 0.86em; color: #37474f; margin: 0; line-height: 1.5; }
 .legendFoot { margin: 12px 0 0; font-size: 0.82em; color: var(--muted); max-width: 100ch; }
+/* Contribution matrix (table 4) */
+th.smallTh { font-size: 0.7em; white-space: normal; max-width: 76px; line-height: 1.25; vertical-align: bottom; }
+td.zero { color: #cfd8dc; }

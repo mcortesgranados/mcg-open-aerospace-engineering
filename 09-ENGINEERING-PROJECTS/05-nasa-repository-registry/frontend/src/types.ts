@@ -140,6 +140,8 @@ export interface LanguageStat {
 
 export type LanguageBucketRow = { label: string } & Record<string, number | string>
 
+export type StatusBucketRow = { label: string } & Record<string, number | string>
+
 export interface AnalyticsExtended extends Analytics {
   elapsed_bins: ElapsedBin[]
   by_year: Counted[]
@@ -149,4 +151,7 @@ export interface AnalyticsExtended extends Analytics {
   language_stats: LanguageStat[]
   desc_length: Counted[]
   coverage_funnel: Counted[]
+  by_contribution_status: Counted[]
+  contribution_signals: Counted[]
+  contribution_by_bucket: StatusBucketRow[]
 }
