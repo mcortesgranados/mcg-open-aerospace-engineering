@@ -35,11 +35,12 @@ public class RegistryController {
             @RequestParam(required = false) String language,
             @RequestParam(required = false) String license,
             @RequestParam(name = "age_unit", required = false) String ageUnit,
+            @RequestParam(name = "contribution_status", required = false) String contributionStatus,
             @RequestParam(defaultValue = "pushed") String sort,
             @RequestParam(defaultValue = "desc") String dir,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "25") int size) {
-        return service.search(q, language, license, ageUnit, sort, dir, page, size);
+        return service.search(q, language, license, ageUnit, contributionStatus, sort, dir, page, size);
     }
 
     /** Consolidated aggregates for the statistics view. */

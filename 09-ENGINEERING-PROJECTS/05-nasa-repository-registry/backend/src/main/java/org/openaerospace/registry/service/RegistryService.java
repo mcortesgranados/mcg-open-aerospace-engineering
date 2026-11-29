@@ -29,7 +29,7 @@ public class RegistryService {
     }
 
     public PageResponse<RepositoryRecord> search(String q, String language, String license,
-                                                 String ageUnit, String sort, String dir,
+                                                 String ageUnit, String contributionStatus, String sort, String dir,
                                                  int page, int size) {
         List<String> where = new ArrayList<>();
         List<Object> params = new ArrayList<>();
@@ -52,6 +52,10 @@ public class RegistryService {
         if (ageUnit != null && !ageUnit.isBlank()) {
             where.add("age_unit = ?");
             params.add(ageUnit);
+        }
+        if (contributionStatus != null && !contributionStatus.isBlank()) {
+            where.add("contribution_status = ?");
+            params.add(contributionStatus);
         }
 
         String column = SORTS.getOrDefault(sort == null ? "pushed" : sort, "last_pushed");
@@ -78,6 +82,7 @@ public class RegistryService {
         out.put("languages", distinct("language"));
         out.put("licenses", distinct("license"));
         out.put("age_units", distinct("age_unit"));
+        out.put("contribution_statuses", distinct("contribution_status"));
         return out;
     }
 
@@ -91,6 +96,9 @@ public class RegistryService {
         out.put("by_language", pairs(repository.groupBy("language", 10)));
         out.put("by_license", pairs(repository.groupBy("license", 10)));
         out.put("by_age_unit", pairs(repository.groupBy("age_unit", 10)));
+        out.put("by_contribution_status", pairs(repository.groupBy("contribution_status", 10)));
+        out.put("contribution_open", repository.countWhere("contribution_status = 'open'"));
+        out.put("contribution_documented", repository.countWhere("contribution_status = 'documented'"));
         return out;
     }
 

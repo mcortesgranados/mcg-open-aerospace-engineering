@@ -37,6 +37,8 @@ FIELDS = [
     "FullName", "RepoName", "Owner", "Language", "License",
     "AgeValue", "AgeUnit", "IsPublic", "URL", "Description",
     "LastPushed", "CapturedOn",
+    # signals used by the contribution scan
+    "IssuesEnabled", "Stars", "Forks",
 ]
 
 
@@ -93,6 +95,9 @@ def main() -> int:
                 "Description": (repo.get("description") or "").strip(),
                 "LastPushed": pushed.strftime("%Y-%m-%d %H:%M:%S"),
                 "CapturedOn": now.strftime("%Y-%m-%d %H:%M:%S"),
+                "IssuesEnabled": "TRUE" if repo.get("has_issues") else "FALSE",
+                "Stars": repo.get("stargazers_count", 0),
+                "Forks": repo.get("forks_count", 0),
             })
         print(f"page {page}: {len(batch)} repositories")
         if len(batch) < 100:

@@ -25,6 +25,24 @@ for reading the data.
 Ignoring both generated files follows the data rule in [`08-DATASETS-AND-APIS/README.md`](../README.md)
 §D4: commit schemas, fixtures and retrieval scripts — never bulk data.
 
+## Contribution contract columns
+
+The last seven columns answer a different question from the rest of the row: not *what* the repository is, but
+*whether an outsider can act on it*. They are filled by a separate scan, because probing 636 repositories
+through the API would exhaust the anonymous rate limit.
+
+```bash
+python tools/export_nasa_repos.py --org nasa --out db/nasa_github_repositories.csv
+python tools/scan_contributions.py          # 3,180 HEAD requests, ~80 s, cached
+pwsh -NoProfile -File tools/build_access_db.ps1   # reads the enriched CSV
+```
+
+Status derivation: `open` = contributing + code of conduct + issues · `documented` = contributing + issues ·
+`silent` = issues only · `gated` = contributing without issues · `closed` = neither.
+
+Result on 2026-11-29: open 12 · documented 95 · silent 513 · gated 3 · closed 13. The shortlist and the
+reasoning are in [`docs/contributions.md`](../../docs/contributions.md).
+
 ## Rebuild
 
 ```bash

@@ -40,7 +40,7 @@ flowchart LR
 | Endpoint | Parameters | Returns |
 | --- | --- | --- |
 | `GET /` | — | HTML landing page: what the service is, the three endpoints, and why `/api/...` is the real surface |
-| `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
+| `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `contribution_status`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
 | `GET /api/filters` | — | distinct `languages`, `licenses`, `age_units` |
 | `GET /api/stats` | — | totals, missing-language / missing-license counts, top-10 groupings |
 | `GET /api/analytics` | — | consolidated aggregates for the Statistics tab: totals with coverage percentages, all languages/licenses/age units, age buckets, 24-month push history, 12 most/least recent, mean age by language, license split per bucket |
@@ -122,6 +122,25 @@ left-anchored text). Language and license values render as coloured chips:
 
 Measured after the change: 44 languages → 44 distinct chips, 0 collisions; centring off by 0.0 px across all 25
 rows; lowest contrast 5.46:1 (AA needs 4.5).
+## 4d. Contribution status
+
+A sixth column, `contribution_status`, answers a different question from the rest of the row: not *what* the
+repository is, but *whether an outsider can act on it*. It is derived by `tools/scan_contributions.py` from
+four probes per repository — `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` (read from
+`raw.githubusercontent.com`, so no API quota is consumed) plus the GitHub `has_issues` flag.
+
+| Status | Contract | Chip |
+| --- | --- | --- |
+| `open` | guide + code of conduct + issues | green |
+| `documented` | guide + issues | blue |
+| `silent` | issues only, no rules | grey |
+| `gated` | guide but issues disabled | amber |
+| `closed` | neither | red |
+
+Distribution over 636 repositories: **open 12 · documented 95 · silent 513 · gated 3 · closed 13**.
+`nasa/fprime` scores 4/4; `nasa/opera-sds-pcm` is `closed`. Shortlist and reasoning:
+[`docs/contributions.md`](../../docs/contributions.md).
+
 ## 5. Run
 
 ```bash
@@ -158,6 +177,9 @@ cd ../frontend && npm install && npm run dev
 | Tables 1, 2 and 3 | elapsed bins, license counts and bucket counts all sum to 636; median bin 1-3 years at 58.3 % cumulative |
 | Resize 1280 → 700 px | grid collapses to one column; canvas backing store follows CSS width (658 px), no overflow, 0 clipped nodes |
 | Tab switch | returning to Registry unmounts the charts (0 canvases), table and filters still work |
+| Contribution column | six columns fit at 1280 px with no clipping; fprime `open`, harmony-casper `documented`, AI4LS `silent` |
+| Filter `open` | 12 rows on a single page; chips open `#e8f5e9`, silent `#eceff1`, closed `#ffebee` (contrast 7.00 / 6.27 / 5.75) |
+| Regression found | a field missing from `/api/filters` blanked the whole page; the API now returns it and the client guards the property |
 
 `Probe.java` exists because the JDBC step is the one that cannot be reasoned about: it isolates whether
 UCanAccess can open the file and what the column names look like, before any Spring code runs.

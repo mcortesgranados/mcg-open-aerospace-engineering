@@ -9,6 +9,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added
+- `tools/scan_contributions.py`: probes all 636 repositories for a contribution contract (CONTRIBUTING.md, CODE_OF_CONDUCT.md, GOVERNANCE.md via raw.githubusercontent, plus has_issues from the API) and derives `contribution_status`: open 12, documented 95, silent 513, gated 3, closed 13. Cached in db/contribution_cache.json, ~80 s for the full scan, no token required.
+- Registry schema: seven new columns — has_contributing, has_code_of_conduct, has_governance, issues_enabled, contribution_score, contribution_status, contribution_checked — plus an index on contribution_status.
+- API: `contribution_status` filter, `by_contribution_status` in /api/stats, and the new fields in every row payload.
+- UI: a Contribution column with colour-coded chips, a filter dropdown, and a KPI card for the 12 open repositories.
+- `docs/contributions.md`: the contribution ledger — field definitions, status vocabulary, the 12-repository shortlist, named counterexamples and the rule that a fork is never described as accepted.
+
+### Fixed
+- `/api/filters` omitted `contribution_statuses` while the client already consumed it, which threw on render and blanked the entire page. The field is returned and the client now guards the property rather than the object.
+
 ### Changed
 - Registry table: Language, License, Updated and Public are centre-aligned; Repository stays left. Language and license values render as coloured chips driven by src/palette.ts: twelve brand hues for the dominant languages, Apache-2.0/MIT/BSD fixed, and every other label assigned from a sorted registry (slot = index % FREE_SLOTS, tone = index / FREE_SLOTS) so no two of the 44 languages can share a chip. Verified: 44/44 distinct, centring delta 0.0 px, worst contrast raised from 4.66:1 to 5.46:1.
 

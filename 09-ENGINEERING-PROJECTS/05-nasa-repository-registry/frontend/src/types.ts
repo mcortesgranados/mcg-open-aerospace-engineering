@@ -14,9 +14,19 @@ export interface Repository {
   description: string | null
   last_pushed: string | null
   captured_on: string | null
+  has_contributing: boolean
+  has_code_of_conduct: boolean
+  has_governance: boolean
+  issues_enabled: boolean
+  contribution_score: number
+  contribution_status: ContributionStatus
+  contribution_checked: string | null
 }
 
 export type AgeUnit = 'minutes' | 'hours' | 'days' | 'weeks' | 'months' | 'years'
+
+/** Whether an outsider can act on the repository, derived by tools/scan_contributions.py. */
+export type ContributionStatus = '' | 'open' | 'documented' | 'silent' | 'gated' | 'closed' | 'unscanned'
 
 export interface Page<T> {
   items: T[]
@@ -39,12 +49,16 @@ export interface Stats {
   by_language: Counted[]
   by_license: Counted[]
   by_age_unit: Counted[]
+  by_contribution_status: Counted[]
+  contribution_open: number
+  contribution_documented: number
 }
 
 export interface Filters {
   languages: string[]
   licenses: string[]
   age_units: AgeUnit[]
+  contribution_statuses: ContributionStatus[]
 }
 
 export type SortKey = 'pushed' | 'name' | 'language' | 'license' | 'owner'

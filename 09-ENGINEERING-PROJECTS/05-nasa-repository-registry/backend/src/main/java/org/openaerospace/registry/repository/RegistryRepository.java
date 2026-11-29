@@ -8,6 +8,7 @@ import org.springframework.stereotype.Repository;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDateTime;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
@@ -25,7 +26,9 @@ public class RegistryRepository {
 
     private static final String SELECT_COLUMNS =
             "repo_id, full_name, repo_name, owner, language, license, "
-          + "age_value, age_unit, is_public, url, description, last_pushed, captured_on";
+          + "age_value, age_unit, is_public, url, description, last_pushed, captured_on, "
+          + "has_contributing, has_code_of_conduct, has_governance, issues_enabled, "
+          + "contribution_score, contribution_status, contribution_checked";
 
     private static final RowMapper<RepositoryRecord> MAPPER = (ResultSet rs, int i) -> new RepositoryRecord(
             rs.getInt("repo_id"),
@@ -40,7 +43,14 @@ public class RegistryRepository {
             rs.getString("url"),
             rs.getString("description"),
             toDateTime(rs.getTimestamp("last_pushed")),
-            toDateTime(rs.getTimestamp("captured_on"))
+            toDateTime(rs.getTimestamp("captured_on")),
+            rs.getBoolean("has_contributing"),
+            rs.getBoolean("has_code_of_conduct"),
+            rs.getBoolean("has_governance"),
+            rs.getBoolean("issues_enabled"),
+            rs.getInt("contribution_score"),
+            rs.getString("contribution_status"),
+            rs.getDate("contribution_checked") == null ? null : rs.getDate("contribution_checked").toLocalDate()
     );
 
     private final JdbcTemplate jdbc;

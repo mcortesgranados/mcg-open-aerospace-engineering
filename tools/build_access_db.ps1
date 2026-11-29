@@ -57,7 +57,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string]$Csv = "db/nasa_github_repositories.csv",
+    [string]$Csv = "db/nasa_github_repositories_enriched.csv",
     [string]$Accdb = "db/nasa_github_repositories.accdb",
     [string]$Table = "nasa_github_repositories"
 )
@@ -91,6 +91,13 @@ $fieldDescriptions = [ordered]@{
     description = "Repository description (may be empty)"
     last_pushed = "Timestamp the age was measured from (UTC)"
     captured_on = "When this snapshot was taken (UTC)"
+    has_contributing   = "Yes when the repository publishes CONTRIBUTING.md"
+    has_code_of_conduct = "Yes when the repository publishes CODE_OF_CONDUCT.md"
+    has_governance     = "Yes when the repository publishes GOVERNANCE.md"
+    issues_enabled     = "Yes when the GitHub issue tracker is open"
+    contribution_score = "0-4: contributing + code of conduct + governance + open issues"
+    contribution_status = "open | documented | silent | gated | closed | unscanned"
+    contribution_checked = "Date the contribution contract was probed"
 }
 
 $app = New-Object -ComObject Access.Application
@@ -134,6 +141,15 @@ try {
     Add-Field "description" $dbMemo $null $false $true  $null $null
     Add-Field "last_pushed" $dbDate $null $false $false $null $null
     Add-Field "captured_on" $dbDate $null $false $false $null $null
+    Add-Field "has_contributing"    $dbBoolean $null $false $false $null $null
+    Add-Field "has_code_of_conduct" $dbBoolean $null $false $false $null $null
+    Add-Field "has_governance"      $dbBoolean $null $false $false $null $null
+    Add-Field "issues_enabled"      $dbBoolean $null $false $false $null $null
+    Add-Field "contribution_score"  $dbLong    $null $false $false ">=0 AND <=4" "contribution_score must be between 0 and 4."
+    Add-Field "contribution_status" $dbText 20 $false $true `
+        "In ('open','documented','silent','gated','closed','unscanned')" `
+        "contribution_status must be open, documented, silent, gated, closed or unscanned."
+    Add-Field "contribution_checked" $dbDate $null $false $false $null $null
 
     $db.TableDefs.Append($td)
     $t = $db.TableDefs.Item($Table)
@@ -160,7 +176,7 @@ try {
     $uniq.Fields.Append($uniq.CreateField("full_name"))
     $t.Indexes.Append($uniq)
 
-    foreach ($spec in @(@("idx_language", "language"), @("idx_age_unit", "age_unit"), @("idx_owner", "owner"))) {
+    foreach ($spec in @(@("idx_language", "language"), @("idx_age_unit", "age_unit"), @("idx_owner", "owner"), @("idx_contribution_status", "contribution_status"))) {
         $ix = $t.CreateIndex($spec[0])
         $ix.Unique = $false
         $ix.Fields.Append($ix.CreateField($spec[1]))
@@ -188,6 +204,13 @@ try {
         $rs.Fields.Item("description").Value = [string]$r.Description
         if ($r.LastPushed) { $rs.Fields.Item("last_pushed").Value = [string]$r.LastPushed }
         if ($r.CapturedOn) { $rs.Fields.Item("captured_on").Value = [string]$r.CapturedOn }
+        $rs.Fields.Item("has_contributing").Value    = if ($r.HasContributing -eq "TRUE") { "True" } else { "False" }
+        $rs.Fields.Item("has_code_of_conduct").Value = if ($r.HasCodeOfConduct -eq "TRUE") { "True" } else { "False" }
+        $rs.Fields.Item("has_governance").Value      = if ($r.HasGovernance -eq "TRUE") { "True" } else { "False" }
+        $rs.Fields.Item("issues_enabled").Value      = if ($r.IssuesEnabled -eq "TRUE") { "True" } else { "False" }
+        if ($r.ContributionScore) { $rs.Fields.Item("contribution_score").Value = [string]$r.ContributionScore }
+        if ($r.ContributionStatus) { $rs.Fields.Item("contribution_status").Value = [string]$r.ContributionStatus }
+        if ($r.ContributionChecked) { $rs.Fields.Item("contribution_checked").Value = [string]$r.ContributionChecked }
         $rs.Update()
         $n++
     }

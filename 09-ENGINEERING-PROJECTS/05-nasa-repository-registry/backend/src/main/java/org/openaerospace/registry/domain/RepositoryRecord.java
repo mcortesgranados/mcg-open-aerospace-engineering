@@ -1,5 +1,6 @@
 package org.openaerospace.registry.domain;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 /**
@@ -8,6 +9,9 @@ import java.time.LocalDateTime;
  * Field names are camelCase in Java and serialised as snake_case (see
  * spring.jackson.property-naming-strategy), so the JSON vocabulary matches the
  * column names in Access and the CSV export exactly.
+ *
+ * The contribution_* fields answer a different question from the rest of the
+ * row: not "what is this repository" but "can an outsider act on it".
  */
 public record RepositoryRecord(
         int repoId,
@@ -22,6 +26,13 @@ public record RepositoryRecord(
         String url,
         String description,
         LocalDateTime lastPushed,
-        LocalDateTime capturedOn
+        LocalDateTime capturedOn,
+        boolean hasContributing,
+        boolean hasCodeOfConduct,
+        boolean hasGovernance,
+        boolean issuesEnabled,
+        int contributionScore,
+        String contributionStatus,
+        LocalDate contributionChecked
 ) {
 }

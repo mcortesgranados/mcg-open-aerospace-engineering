@@ -30,6 +30,7 @@ A public, bilingual (English / Spanish) knowledge base and open-source laborator
 | Check a source, license or verification date | [`SOURCES.md`](SOURCES.md) |
 | See what changed | [`CHANGELOG.md`](CHANGELOG.md) |
 | Work as an AI coding agent | [`AGENTS.md`](AGENTS.md) |
+| See where outside contributions are actually welcome | [`docs/contributions.md`](docs/contributions.md) |
 | See a visual snapshot of current progress | [`docs/index.html`](docs/index.html) — open in a browser, no build step |
 
 ## Repository map

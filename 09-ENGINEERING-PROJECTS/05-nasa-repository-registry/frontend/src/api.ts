@@ -7,6 +7,7 @@ export interface Query {
   language: string
   license: string
   ageUnit: string
+  contributionStatus: string
   sort: SortKey
   dir: 'asc' | 'desc'
   page: number
@@ -33,6 +34,7 @@ export function fetchRepositories(query: Query, signal?: AbortSignal): Promise<P
   if (query.language) params.set('language', query.language)
   if (query.license) params.set('license', query.license)
   if (query.ageUnit) params.set('age_unit', query.ageUnit)
+  if (query.contributionStatus) params.set('contribution_status', query.contributionStatus)
   return getJson<Page<Repository>>(`${BASE}/repositories?${params}`, signal)
 }
 
