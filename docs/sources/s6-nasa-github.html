@@ -185,8 +185,8 @@
   }
 
   /* ---------- Lists, timeline ---------- */
-  ul.clean{margin:8px 0 0;padding-left:18px;color:#37474f;font-size:14px}
-  ul.clean li{margin-bottom:4px}
+  ul.clean,ol.clean{margin:8px 0 0;padding-left:18px;color:#37474f;font-size:14px}
+  ul.clean li,ol.clean li{margin-bottom:4px}
   .timeline{list-style:none;margin:16px 0 0;padding:0 0 0 20px;border-left:2px solid var(--line)}
   .timeline li{position:relative;padding:0 0 18px 20px}
   .timeline li::before{
@@ -263,7 +263,8 @@
       <a href="#checklist">6 · Adoption checklist</a>
       <a href="#rules">7 · Handling rules</a>
       <a href="#limits">8 · Limitations</a>
-      <a href="#log">9 · Verification log</a>
+      <a href="#sequencing">9 · Sequencing decision</a>
+      <a href="#log">10 · Verification log</a>
     </nav>
 
     <div class="meta">
@@ -594,9 +595,101 @@
       </ul>
     </section>
 
+    <section id="sequencing">
+      <div class="sec-head">
+        <h2>9 · Sequencing: why GitHub comes before the Software Catalog</h2>
+        <p>Recorded because the two NASA entry points are routinely treated as interchangeable when planning work.
+           This is an editorial decision of the project, not a property of the source: it says what to do first,
+           not what the source is.</p>
+      </div>
+
+      <div class="callout">
+        <strong>Verdict.</strong> Work the GitHub track first &mdash; this dossier is that work. Then treat the
+        Software Catalog as two layers: index its <em>metadata</em> now, and request its <em>code</em> only when a
+        milestone actually needs one.
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Criterion</th><th>NASA on GitHub</th><th>NASA Software Catalog</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Time to inspect</strong></td>
+              <td>Seconds: clone, read the license file, check activity</td>
+              <td>Request form, Center Software Release Authority review, roughly five business days, then a signed agreement</td>
+            </tr>
+            <tr>
+              <td><strong>Verifiability</strong></td>
+              <td>Every claim is checkable: license file, last push, stars, open issues</td>
+              <td>You cannot verify what you cannot read; you would be documenting the request workflow, not the software</td>
+            </tr>
+            <tr>
+              <td><strong>Fit with Phase 1</strong></td>
+              <td>Feeds the discipline pages and the avionics/simulation material immediately</td>
+              <td>Feeds nothing until there is code to build against (Phase 2 onward)</td>
+            </tr>
+            <tr>
+              <td><strong>Failure mode</strong></td>
+              <td>A repository turns out stale: drop it, cost zero</td>
+              <td>A code turns out U.S.-only or government-purpose: days lost, and nothing derived from it can be published</td>
+            </tr>
+            <tr>
+              <td><strong>Legal exposure</strong></td>
+              <td>Per-repository license, readable before use</td>
+              <td>Release type may restrict redistribution &mdash; material risk for a public repository</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>The asymmetry that decides it.</strong> GitHub failures are cheap and reversible; Catalog
+           failures cost days and can contaminate published content. While the repository is documentation-only
+           and public, that asymmetry should drive the order of work.</p>
+      </div>
+
+      <h3 class="sub">The nuance that changes the answer slightly</h3>
+      <p>The Catalog is two different things, and only one of them is expensive:</p>
+      <ol class="clean">
+        <li><strong>Metadata index</strong> &mdash; which codes exist, which centre produced them, which of the five
+            release types applies. Public, free and verifiable without requesting anything. It belongs in
+            <a href="../../02-NASA/README.md">02-NASA/software-catalog</a> as Phase 1 material.</li>
+        <li><strong>Obtaining a code</strong> &mdash; the request, the agreement, the delivery. This is the part that
+            costs days and carries restrictions, and it belongs in Phase 2, triggered by a concrete need.</li>
+      </ol>
+      <p class="small muted">"Catalog first" would be right if it meant layer 1. It would be wrong if it meant
+         layer 2: you would be signing agreements for software the repository has no code to integrate yet.</p>
+
+      <h3 class="sub">Where each track lands</h3>
+      <pre><code>Phase 1  ->  GitHub: dossier S6 (done) + catalog metadata index (next)
+Phase 2  ->  Catalog code requests, each tied to a named milestone
+Phase 5  ->  Open MCT adoption decision (Q3 in AI_CONTEXT), which needs the
+             GitHub license work already finished - and it is</code></pre>
+      <p class="small muted">Note that Open MCT, the Phase 5 console candidate, comes from GitHub, not from the
+         Catalog. The Catalog's value concentrates in codes that are never published publicly &mdash; aerodynamic,
+         structural and propulsion analysis tools &mdash; which matter more once the discipline pages exist than
+         they do today.</p>
+
+      <h3 class="sub">Next three steps</h3>
+      <ol class="clean">
+        <li>Build the <strong>catalog metadata index</strong>: one page under 02-NASA/software-catalog listing a
+            handful of codes with centre, category and release type, each verified from its public entry. No
+            requests, no agreements.</li>
+        <li>Extend dossiers to <strong>S10 (CelesTrak)</strong> and <strong>S3 (github.com/SpaceX)</strong>, which
+            carry more engineering consequence than the Catalog does.</li>
+        <li>Defer code requests until Project 01 or the discipline pages hit a gap that only a NASA code fills,
+            and record that gap as the justification.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>Scope of this advice.</strong> It is a sequencing judgement resting on the access-cost asymmetry
+        and on the repository being in Phase 1 with no code. If the near-term goal becomes obtaining a specific
+        analysis code, the order flips and the Catalog becomes the critical path.
+      </div>
+    </section>
     <section id="log">
       <div class="sec-head">
-        <h2>9 · Verification log</h2>
+        <h2>10 · Verification log</h2>
         <p>Requests made on 2026-11-28, in the order they were executed.</p>
       </div>
 

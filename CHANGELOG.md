@@ -15,6 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Sidebar and chip contrast raised to WCAG AA (`.warn` text `#a33d00`, micro-labels `#546e7a`).
 
 ### Changed
+- S6 dossier: new section 9, "Sequencing: why GitHub comes before the Software Catalog" — records the prioritisation decision, the access-cost asymmetry, the metadata-versus-code distinction and the next three steps. The verification log is renumbered to section 10.
+- Shared stylesheet: `.clean` list rules now cover ordered lists as well as bulleted ones.
 - Verified-sources register: each of the 13 entries now carries a full-width description row (`colspan="5"`, 450–513 characters) stating what the source is, what it is used for in this repository, and the handling constraint that follows from its class and license.
 - Traceability tints moved from positional (`nth-child`) to semantic group classes (`g-spacex`, `g-nasa-docs`, `g-nasa-data`, `g-community`, `g-esa`, `g-jpl`), so inserting rows no longer shifts the colour mapping.
 - Visual index restyled to a light theme (`docs/index.html`, `docs/index.es.html`): light page background with white content area, blue/green/purple heading hierarchy, blue note cards, amber callouts, bordered tables with per-row colour markers and hover highlight, and a right-aligned grey footer. Applied in both languages with a shared stylesheet block.
