@@ -10,8 +10,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- `09-ENGINEERING-PROJECTS/05-nasa-repository-registry/`: first working code in the repository — Spring Boot 3.5 API over the Access registry (UCanAccess, JdbcTemplate, explicit DataSource) plus a React 19 + TypeScript + Vite client with search, language/license/age filters, sortable columns and pagination. Verified in-browser: 636 rows, 26 pages, `q=flight` → 44, `language=Python` → 170, no console errors, no layout overflow at 1280 px.
+- Registry identifiers renamed to lower case: table `nasa_github_repositories`, columns `repo_id`, `full_name`, `repo_name`, `owner`, `language`, `license`, `age_value`, `age_unit`, `is_public`, `url`, `description`, `last_pushed`, `captured_on`; files `db/nasa_github_repositories.accdb` and `.csv`.
+- `tools/export_nasa_repos.py` gains the matching default output path.
+- `tools/check_tables.py`: escaped pipes (`\|`) inside a cell are no longer counted as column separators.
+- `.gitignore`: `.tools/`, `cp.txt`, `*.err`, `*.accdb`.
+
 - `tools/export_nasa_repos.py`: exports a GitHub organisation's public repositories to CSV, splitting "last updated" into `AgeValue` (integer) and `AgeUnit` (minutes/hours/days/weeks/months/years).
-- `tools/build_access_db.ps1`: builds an MS Access `.accdb` with a `Repositories` table — 13 fields, primary key, unique `FullName` index, three lookup indexes, per-field descriptions and validation rules.
+- `tools/build_access_db.ps1`: builds an MS Access `.accdb` with the `nasa_github_repositories` table — 13 fields, primary key, unique `full_name` index, three lookup indexes, per-field descriptions and validation rules.
 - `08-DATASETS-AND-APIS/datasets/nasa-repositories.md`: dataset record for the registry — schema, rebuild commands, snapshot metrics, limitations.
 - Registry populated with all 636 public `nasa` repositories (2026-11-29): 44 languages, 9 license labels, 108 without language, 261 without license.
 - `docs/sources/s6-nasa-github.html`: first per-source dossier. Expands register entry S6 (NASA on GitHub) into nine sections — at-a-glance record, why the source qualifies, seven individually verified repositories with licenses and activity, the license-detection trap (NOASSERTION vs Apache-2.0 vs NOSA 1.3), the GitHub-versus-Software-Catalog distinction, a six-step adoption checklist, handling rules, limitations and the request-by-request verification log.

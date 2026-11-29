@@ -17,8 +17,8 @@ for reading the data.
 
 | File | Tracked | Purpose |
 | --- | --- | --- |
-| `db/nasa-repositories.accdb` | No (git-ignored) | The registry itself, one table |
-| `db/nasa-repos.csv` | No (git-ignored) | Flat export, UTF-8 with BOM, one row per repository |
+| `db/nasa_github_repositories.accdb` | No (git-ignored) | The registry itself, table `nasa_github_repositories` |
+| `db/nasa_github_repositories.csv` | No (git-ignored) | Flat export, UTF-8 with BOM, one row per repository |
 | `tools/export_nasa_repos.py` | Yes | Fetches the organisation and writes the CSV |
 | `tools/build_access_db.ps1` | Yes | Creates the `.accdb` and loads the CSV |
 
@@ -28,37 +28,37 @@ Ignoring both generated files follows the data rule in [`08-DATASETS-AND-APIS/RE
 ## Rebuild
 
 ```bash
-python tools/export_nasa_repos.py --org nasa --out db/nasa-repos.csv
-pwsh -NoProfile -File tools/build_access_db.ps1 -Csv db/nasa-repos.csv -Accdb db/nasa-repositories.accdb
+python tools/export_nasa_repos.py --org nasa --out db/nasa_github_repositories.csv
+pwsh -NoProfile -File tools/build_access_db.ps1
 ```
 
 Requires Python 3.11+ with no third-party packages, and Microsoft Access 2007 or later. The first
 command makes seven unauthenticated GitHub API calls; with `--token` a personal access token raises the
 rate limit.
 
-## Table `Repositories`
+## Table `nasa_github_repositories`
 
 | Field | Type | Rules | Meaning |
 | --- | --- | --- | --- |
-| `RepoID` | AutoNumber | Primary key | Surrogate key |
-| `FullName` | Short Text (200) | Required, unique | `owner/repo` |
-| `RepoName` | Short Text (100) | Required | Repository name |
-| `Owner` | Short Text (100) | Required, indexed | Organisation or user |
-| `Language` | Short Text (50) | Required, indexed | Primary language, or `Not specified` |
-| `License` | Short Text (120) | Required | License label, or `Not specified` |
-| `AgeValue` | Long Integer | Required, `>0`, indexed with `AgeUnit` | Magnitude of the last update |
-| `AgeUnit` | Short Text (10) | Required, `In ('minutes','hours','days','weeks','months','years')` | Unit that qualifies `AgeValue` |
-| `IsPublic` | Yes/No | Required | Publicly readable |
-| `URL` | Short Text (255) | Required | Canonical repository URL |
-| `Description` | Long Text | Optional | Repository description, may be empty |
-| `LastPushed` | Date/Time | Optional | Absolute timestamp the age was derived from |
-| `CapturedOn` | Date/Time | Optional | When the snapshot was taken |
+| `repo_id` | AutoNumber | Primary key | Surrogate key |
+| `full_name` | Short Text (200) | Required, unique | `owner/repo` |
+| `repo_name` | Short Text (100) | Required | Repository name |
+| `owner` | Short Text (100) | Required, indexed | Organisation or user |
+| `language` | Short Text (50) | Required, indexed | Primary language, or `Not specified` |
+| `license` | Short Text (120) | Required | License label, or `Not specified` |
+| `age_value` | Long Integer | Required, `>0`, indexed with `age_unit` | Magnitude of the last update |
+| `age_unit` | Short Text (10) | Required, `In ('minutes','hours','days','weeks','months','years')` | Unit that qualifies `age_value` |
+| `is_public` | Yes/No | Required | Publicly readable |
+| `url` | Short Text (255) | Required | Canonical repository URL |
+| `description` | Long Text | Optional | Repository description, may be empty |
+| `last_pushed` | Date/Time | Optional | Absolute timestamp the age was derived from |
+| `captured_on` | Date/Time | Optional | When the snapshot was taken |
 
 ### Why the age is two columns
 
 `"2 hours ago"` in a single text column cannot be sorted, filtered or compared. Splitting it gives a
-numeric field for logic (`WHERE AgeValue <= 24 AND AgeUnit = 'hours'`) and a text field that states the
-unit. `LastPushed` keeps the absolute time so the age can be recomputed — the two age columns are a
+numeric field for logic (`WHERE age_value <= 24 AND age_unit = 'hours'`) and a text field that states the
+unit. `last_pushed` keeps the absolute time so the age can be recomputed — the two age columns are a
 snapshot and go stale, the timestamp does not.
 
 ## Snapshot contents — 2026-11-29
@@ -69,15 +69,15 @@ snapshot and go stale, the timestamp does not.
 | Public / private | 636 / 0 — the export requests `type=public` only |
 | Distinct languages | 44 |
 | Distinct licenses | 9 |
-| `Language = 'Not specified'` | 108 |
-| `License = 'Not specified'` | 261 |
+| `language = 'Not specified'` | 108 |
+| `license = 'Not specified'` | 261 |
 | Age distribution | years 316 · days 163 · months 144 · hours 13 |
 
 ## Known limitations
 
 - **It is a snapshot.** Ages are frozen at capture time; re-run the export to refresh. Do not treat
-  `AgeValue` as live.
-- **`License` is GitHub's label, not an SPDX identifier.** `Other` means GitHub could not classify the
+  `age_value` as live.
+- **`license` is GitHub's label, not an SPDX identifier.** `Other` means GitHub could not classify the
   file; `Not specified` means no license file was detected. Both require opening the repository's
   `LICENSE` before any reuse — see the S6 dossier, section 4.
 - **Descriptions are raw GitHub text**, sometimes truncated by the API and sometimes absent.
@@ -90,8 +90,13 @@ snapshot and go stale, the timestamp does not.
    dossiers.
 2. Build a query for stale candidates:
    `SELECT RepoName, LastPushed FROM Repositories WHERE LastPushed < DateAdd('yyyy', -1, Now()) ORDER BY LastPushed;`
-3. Attach a combo box to `AgeUnit` using the validation list already stored in the field description.
+3. Attach a combo box to `age_unit` using the validation list already stored in the field description.
 
+## Viewer
+
+The registry is queryable in a browser through [Project 05](../../09-ENGINEERING-PROJECTS/05-nasa-repository-registry/):
+a Spring Boot API reads the `.accdb` through UCanAccess and a React client renders search, filters, sorting
+and pagination. Start the backend on `:8080` and the Vite dev server on `:5173`.
 ## Sources
 
 GitHub REST API, `GET /orgs/nasa/repos?type=public` — classified `DATA` under register entry

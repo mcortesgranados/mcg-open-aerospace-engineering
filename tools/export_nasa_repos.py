@@ -61,7 +61,7 @@ def split_age(pushed: datetime, now: datetime) -> tuple[int, str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--org", default="nasa")
-    ap.add_argument("--out", default="db/nasa-repos.csv")
+    ap.add_argument("--out", default="db/nasa_github_repositories.csv")
     ap.add_argument("--token", default=None, help="optional GitHub token (raises rate limit)")
     args = ap.parse_args()
 

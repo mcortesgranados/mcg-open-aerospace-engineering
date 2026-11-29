@@ -14,6 +14,7 @@ Four independent, runnable projects that turn the repository's knowledge into wo
 | 02 | [Starlink Constellation Tracker](02-starlink-constellation-tracker/) | Python · FastAPI · SGP4 · Three.js | Orbital data handling, propagation, constellation geometry, 3D visualization | 4 |
 | 03 | [AI Rocket Telemetry Analyzer](03-ai-rocket-telemetry-analyzer/) | Python · PyTorch · scikit-learn · FastAPI · Kafka | Anomaly detection, evaluation discipline, explainability, model serving | 3 |
 | 04 | [Rocket Digital Twin](04-rocket-digital-twin/) | Python · Three.js | Flight dynamics, event detection, digital-twin synchronization, 3D engineering views | 4 |
+| 05 | [NASA Repository Registry](05-nasa-repository-registry/) | Spring Boot · React · UCanAccess | Typed API over the Access registry, dynamic query UI, snapshot semantics | 2 |
 
 ## Shared rules
 

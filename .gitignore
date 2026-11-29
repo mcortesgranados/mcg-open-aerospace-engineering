@@ -77,3 +77,9 @@ _*.py
 
 # Generated local database artifacts (regenerable from tools/)
 db/
+
+# Local toolchain and build by-products
+.tools/
+cp.txt
+*.accdb
+*.err

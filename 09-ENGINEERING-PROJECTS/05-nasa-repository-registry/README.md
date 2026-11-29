@@ -1,0 +1,130 @@
+# Project 05 — NASA Repository Registry
+
+> Status: working prototype · Class: `ORIGINAL` · Phase 2 · Verified: 2026-11-29
+>
+> **Independent educational project. Not an official NASA system.** The data is public GitHub metadata;
+> the opinion about which repositories matter is this repository's own.
+
+A read-only web application over the MS Access registry: Spring Boot serves the `nasa_github_repositories`
+table as JSON, React renders it with search, filters, sorting and pagination.
+
+---
+
+## 1. Purpose
+
+Make the 636-repository snapshot usable without opening Access: find a repository by name, filter by
+language, license or age, sort by last push, and see at a glance how much of the organisation has no
+declared license.
+
+It is also the smallest honest example of the repository's own architecture: a typed API over a real
+database, a typed client, no mock data.
+
+## 2. Architecture
+
+```mermaid
+flowchart LR
+  ACC[(MS Access<br/>nasa_github_repositories.accdb)] -->|UCanAccess JDBC| API[Spring Boot 3.5<br/>JdbcTemplate]
+  API -->|/api/repositories<br/>/api/filters<br/>/api/stats| UI[React 19 + TypeScript<br/>Vite]
+```
+
+| Decision | Reason |
+| --- | --- |
+| **UCanAccess** as the JDBC driver | Pure Java, no ODBC bridge and no Office required on the server; reads `.accdb` directly through Jackcess |
+| **JdbcTemplate**, not JPA | Hibernate has no maintained Access dialect; the API is five SELECTs, so an ORM adds risk without benefit |
+| **Explicit `DataSource` bean** | A stray `SPRING_DATASOURCE_URL` in the environment overrides `application.properties` and silently points the app at another database — see §7 |
+| **Filtering in SQL, paging in Java** | Access SQL has no `LIMIT/OFFSET`; the filtered set is small enough to slice in memory, which keeps the query readable |
+| **snake_case JSON** | The wire format matches the column names and the CSV, so there is one vocabulary across database, API and UI |
+
+## 3. API
+
+| Endpoint | Parameters | Returns |
+| --- | --- | --- |
+| `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
+| `GET /api/filters` | — | distinct `languages`, `licenses`, `age_units` |
+| `GET /api/stats` | — | totals, missing-language / missing-license counts, top-10 groupings |
+
+```bash
+curl "http://localhost:8080/api/repositories?language=Python&sort=name&dir=asc&size=3"
+curl "http://localhost:8080/api/stats"
+```
+
+Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort column cannot carry SQL.
+
+## 4. Layout
+
+```text
+05-nasa-repository-registry/
+├── backend/                          # Spring Boot 3.5, Java 21
+│   ├── pom.xml
+│   ├── Probe.java                    # standalone connectivity probe (see §6)
+│   └── src/main/java/org/openaerospace/registry/
+│       ├── RegistryApplication.java
+│       ├── config/DataSourceConfig.java
+│       ├── config/CorsConfig.java
+│       ├── domain/{RepositoryRecord,PageResponse}.java
+│       ├── repository/RegistryRepository.java
+│       ├── service/RegistryService.java
+│       └── web/RegistryController.java
+└── frontend/                         # React 19 + TypeScript + Vite
+    ├── vite.config.ts                # /api proxied to :8080
+    └── src/{App.tsx,api.ts,types.ts,styles.css}
+```
+
+## 5. Run
+
+```bash
+# 1. build the database (see 08-DATASETS-AND-APIS/datasets/nasa-repositories.md)
+python tools/export_nasa_repos.py --org nasa --out db/nasa_github_repositories.csv
+pwsh -NoProfile -File tools/build_access_db.ps1
+
+# 2. backend  ->  http://localhost:8080
+cd 09-ENGINEERING-PROJECTS/05-nasa-repository-registry/backend
+mvn -q -DskipTests package && java -jar target/nasa-repository-registry-0.1.0.jar
+
+# 3. frontend ->  http://localhost:5173
+cd ../frontend && npm install && npm run dev
+```
+
+`REGISTRY_DB` overrides the database path. The frontend needs no configuration: Vite proxies `/api`.
+
+## 6. Verification performed (2026-11-29)
+
+| Check | Result |
+| --- | --- |
+| `Probe.java` standalone JDBC | `PROBE OK` — 636 rows, `VARCHAR`/`INTEGER`/`BOOLEAN` types, lower-case columns |
+| `/api/stats` | total 636, public 636, missing license 261, missing language 108 |
+| `/api/repositories?size=3` | 636 rows, 212 pages, correct slice |
+| `?language=Python` | 170 rows |
+| `?q=flight` | 44 rows |
+| `?sort=name&dir=asc` | alphabetical, first row `889-Compliance-SAM-Tool-` |
+| Browser (React) | 25 rows/page, 26 pages; search "flight" → 44; Python → 170; sort toggles ▲/▼; Next advances to page 2 |
+| Console | no JS errors, every `/api/*` call 200 |
+| Layout | 1280 px: `scrollWidth == innerWidth`, zero clipped cells |
+
+`Probe.java` exists because the JDBC step is the one that cannot be reasoned about: it isolates whether
+UCanAccess can open the file and what the column names look like, before any Spring code runs.
+
+## 7. Known issues and traps
+
+| Issue | Detail |
+| --- | --- |
+| **Ambient `SPRING_DATASOURCE_URL`** | On the development machine an environment variable pointed at an unrelated MySQL database. Spring's relaxed binding outranks `application.properties`, so the app started with the wrong URL and failed with *"Driver … claims to not accept jdbcUrl"*. Fixed by reading `registry.db.path` in an explicit bean |
+| Connection cost | UCanAccess mirrors the file into an in-memory HSQLDB per connection (~1–2 s), so the pool is capped at 2 |
+| No `LIMIT/OFFSET` | Paging happens in the service; at 636 rows that is instant, but it would not scale to millions |
+| Read-only by convention | Only `SELECT`s are issued; the driver opens the file read-write, so the `.accdb` must not be held open by Access while the service runs |
+| Snapshot semantics | `age_value`/`age_unit` freeze at capture; `last_pushed` does not |
+| StrictMode double fetch | In dev the first requests are aborted and repeated; expected React behaviour, absent in production builds |
+
+## 8. Next steps
+
+1. Add the `Reviewed` / `Notes` columns to the table and expose a PATCH endpoint, so the registry doubles as
+   the review log for the source dossiers.
+2. Replace in-memory paging with a keyset strategy once the table grows, or move the data to PostgreSQL.
+3. Serve the built frontend from Spring Boot (`src/main/resources/static`) to collapse the stack to one port.
+4. Cache `/api/stats` — it changes only when the snapshot is rebuilt.
+
+## 9. Documentation requirements
+
+- Keep this README and the dataset record in sync when the schema changes.
+- Any new field must appear in: the Access generator, the CSV export, `RepositoryRecord`, the UI types and
+  the dataset record. Five places, one change.

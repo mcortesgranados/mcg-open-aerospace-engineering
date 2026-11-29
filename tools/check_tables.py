@@ -8,6 +8,7 @@ Exit code 0 when every table row in a block has the same pipe count.
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +37,8 @@ def main() -> int:
             if in_fence:
                 continue
             if stripped.startswith("|"):
-                pipes = stripped.count("|")
+                # an escaped pipe (\|) is a literal inside a cell, not a separator
+                pipes = len(re.findall(r"(?<!\\)\|", stripped))
                 if prev_pipes is None:
                     tables += 1
                 elif pipes != prev_pipes:

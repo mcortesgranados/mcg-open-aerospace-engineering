@@ -56,6 +56,7 @@ A public, bilingual (English / Spanish) knowledge base and open-source laborator
 | [Starlink Constellation Tracker](09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker/) | Python · FastAPI · Three.js | Orbital propagation, constellation visualization, pass prediction |
 | [AI Rocket Telemetry Analyzer](09-ENGINEERING-PROJECTS/03-ai-rocket-telemetry-analyzer/) | PyTorch · scikit-learn · FastAPI · Kafka | Anomaly detection, predictive analytics, explainability |
 | [Rocket Digital Twin](09-ENGINEERING-PROJECTS/04-rocket-digital-twin/) | Python · Three.js | Flight dynamics, trajectory simulation, 3D engineering visualization |
+| [NASA Repository Registry](09-ENGINEERING-PROJECTS/05-nasa-repository-registry/) | Spring Boot · React · UCanAccess | Query UI over the 636-repository Access registry |
 
 All four are **independent educational and research projects**, not official SpaceX systems, and use simplified models that are not flight-representative.
 

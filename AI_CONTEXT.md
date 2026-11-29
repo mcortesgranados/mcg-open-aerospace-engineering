@@ -173,7 +173,7 @@ A document readable on a website is `OFFICIAL` or `DOCS`, **not** `OSS`. A repos
 | `06-ARTIFICIAL-INTELLIGENCE/` | `ORIGINAL` + `OSS` | ML/DL, CV, predictive analytics, anomaly detection, MLOps for aerospace data. | 3 | Scaffolded |
 | `07-SIMULATION-AND-MODELING/` | `ORIGINAL` | Flight dynamics, digital twins, 3D visualization, CFD/thermal, mission design. | 4 | Scaffolded |
 | `08-DATASETS-AND-APIS/` | `DATA` | Dataset and API registry, ingestion pipelines, licensing and provenance records. | 2 | Scaffolded |
-| `09-ENGINEERING-PROJECTS/` | `ORIGINAL` | Four integrated, runnable engineering projects (see §7). | 2–5 | Scaffolded, specs written |
+| `09-ENGINEERING-PROJECTS/` | `ORIGINAL` | Five runnable engineering projects (see §7); Project 05 has working code. | 2–5 | Scaffolded; 05 implemented |
 | `10-EDUCATION-AND-RESEARCH/` | `ORIGINAL` + `DOCS` | Guides, courses, papers, student projects, bilingual glossary. | 1 | Scaffolded |
 | `11-REFERENCES/` | `DOCS` | Curated reference library: vendor guides, agency documents, standards, bibliography. | 1 | Scaffolded |
 
@@ -251,7 +251,8 @@ open-aerospace-engineering/
 │   ├── 01-aerospace-mission-control/
 │   ├── 02-starlink-constellation-tracker/
 │   ├── 03-ai-rocket-telemetry-analyzer/
-│   └── 04-rocket-digital-twin/
+│   ├── 04-rocket-digital-twin/
+│   └── 05-nasa-repository-registry/
 │
 ├── 10-EDUCATION-AND-RESEARCH/
 │   ├── guides/                    # Step-by-step engineering guides
@@ -482,7 +483,7 @@ All entries below returned HTTP 200 on **2026-11-28** unless noted.
 
 ## 7. Engineering Projects
 
-Four independent, original projects. They share conventions and some infrastructure, but **none of them is an official SpaceX, NASA or ESA system**.
+Five independent, original projects. They share conventions and some infrastructure, but **none of them is an official SpaceX, NASA or ESA system**.
 
 Shared characteristics:
 
@@ -547,7 +548,20 @@ Shared characteristics:
 | **Testing** | Energy and momentum conservation checks; comparison against published analytical cases (e.g., vacuum ballistic) with tolerance; regression tests on trajectory fixtures; determinism tests; numeric property tests (monotonic altitude during ascent phase); visual acceptance checklist. |
 | **Documentation** | Model assumptions and validity regime, equation set with references, parameters table with provenance, tolerance rationale, "not for flight" disclaimer, user guide for the 3D environment. |
 
-### 7.5 Cross-project integration
+### 7.5 Project 05 — NASA Repository Registry
+
+| Aspect | Definition |
+| --- | --- |
+| **Purpose** | Make the MS Access registry of the 636 public `nasa` repositories queryable from a browser: search, filter by language/license/age, sort, paginate, and surface how many repositories have no declared license. |
+| **Architecture** | Access `.accdb` → UCanAccess JDBC → Spring Boot (`JdbcTemplate`, explicit `DataSource`) → typed JSON → React. Filtering happens in SQL; paging happens in the service because Access SQL has no `LIMIT/OFFSET`. |
+| **Technologies** | Java 21, Spring Boot 3.5, Spring JDBC, UCanAccess 5.3, React 19, TypeScript, Vite. |
+| **Data sources** | `db/nasa_github_repositories.accdb`, generated from the GitHub REST API (`DATA`, register entry S6) by `tools/export_nasa_repos.py` + `tools/build_access_db.ps1`. |
+| **Core functional requirements** | FR-1 filter by free text, language, license and age unit; FR-2 whitelisted sort keys; FR-3 pagination with total count; FR-4 distinct-value endpoints for filter controls; FR-5 aggregate stats including missing-license counts; FR-6 explicit failure when the database file is absent. |
+| **Directory structure** | `backend/` (Spring Boot), `frontend/` (React + Vite), `README.md` with endpoint table and verification log. |
+| **Roadmap** | Extend the table with `Reviewed`/`Notes` and a PATCH endpoint so the registry doubles as the review log for source dossiers; then decide whether paging moves to a keyset strategy. |
+| **Testing** | `Probe.java` standalone JDBC probe; endpoint checks with `curl`; browser verification of filtering, sorting and paging. |
+| **Documentation** | Project README, dataset record in `08-DATASETS-AND-APIS/datasets/nasa-repositories.md`, and this entry. |
+### 7.6 Cross-project integration
 
 ```mermaid
 flowchart LR
@@ -902,7 +916,7 @@ Every engineering project README must state: *"Independent educational and resea
 | Top-level directories | 11 created, each with `README.md` index |
 | Leaf directories | 54 created (`.gitkeep` placeholders) |
 | Governance documents | `AI_CONTEXT.md`, `AGENTS.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `SOURCES.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md` |
-| Project specifications | 4 project READMEs with full specs |
+| Project specifications | 5 project READMEs with full specs; Project 05 has running code (Spring Boot + React) |
 | Visual index | `docs/index.html` (English) + `docs/index.es.html` (Spanish mirror) — snapshots of this document; `AI_CONTEXT.md` remains canonical |
 | Source dossiers | `docs/sources/` — per-source detail pages; `s6-nasa-github.html` is the first, expanding `SOURCES.md` S6 |
 | Code | None yet (Phase 1 is documentation-only) |
