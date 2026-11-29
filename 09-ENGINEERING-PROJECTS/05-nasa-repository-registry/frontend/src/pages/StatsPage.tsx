@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import type { EChartsOption } from 'echarts'
 import { fetchAnalytics } from '../api'
 import Chart from '../components/Chart'
-import type { Analytics } from '../types'
+import { buildExtra } from '../charts/extra'
+import type { AnalyticsExtended } from '../types'
 
 const PALETTE = [
   '#1565c0', '#2e7d32', '#7b1fa2', '#ef6c00', '#00838f',
@@ -18,7 +19,7 @@ const AXIS = {
 const short = (s: string, n = 18) => (s.length > n ? `${s.slice(0, n - 1)}…` : s)
 
 export default function StatsPage() {
-  const [data, setData] = useState<Analytics | null>(null)
+  const [data, setData] = useState<AnalyticsExtended | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -32,9 +33,10 @@ export default function StatsPage() {
   }, [])
 
   const o = useMemo(() => (data ? buildOptions(data) : null), [data])
+  const x = useMemo(() => (data ? buildExtra(data) : null), [data])
 
   if (error) return <div className="error">Could not load statistics: {error}</div>
-  if (!data || !o) return <p className="snapshot">Loading consolidated statistics…</p>
+  if (!data || !o || !x) return <p className="snapshot">Loading consolidated statistics…</p>
 
   const { totals } = data
   const reference = data.reference_time.replace('T', ' ').slice(0, 16)
@@ -43,7 +45,7 @@ export default function StatsPage() {
     <>
       <p className="snapshot">
         Reference instant <strong>{reference}</strong> · {totals.repositories} repositories · mean age{' '}
-        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 12 charts over 2 consolidated tables
+        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 24 charts over 3 consolidated tables
       </p>
 
       <section className="kpis">
@@ -91,9 +93,67 @@ export default function StatsPage() {
         <Card title="12 · License coverage gauge" hint="Share of repositories with a label">
           <Chart option={o.gauge} height={300} ariaLabel="Gauge of license coverage" />
         </Card>
-      </div>
+        <Card title="13 · Elapsed time bins" hint="Repositories per N-ago bin, with the cumulative share — table 1">
+          <Chart option={x.elapsed} height={330} ariaLabel="Bar and line chart of repositories by elapsed time" />
+        </Card>
+        <Card title="14 · Pushes by year" hint={`${data.by_year.length} calendar years of activity`}>
+          <Chart option={x.byYear} height={300} ariaLabel="Bar chart of pushes by year" />
+        </Card>
+        <Card title="15 · Month × year heatmap" hint="When the last push happened, by calendar cell">
+          <Chart option={x.heatmap} height={330} ariaLabel="Heatmap of pushes by month and year" />
+        </Card>
+        <Card title="16 · Cumulative age distribution" hint="Share of repositories at most N days old">
+          <Chart option={x.ageCurve} height={300} ariaLabel="Line chart of cumulative age distribution" />
+        </Card>
+        <Card title="17 · Elapsed bins by language" hint="Top 6 languages stacked across the bins">
+          <Chart option={x.bucketLang} height={330} ariaLabel="Stacked bar chart of elapsed bins by language" />
+        </Card>
+        <Card title="18 · License mix among licensed only" hint={`${data.totals.with_license} repositories, excluding Not specified`}>
+          <Chart option={x.licensedMix} height={300} ariaLabel="Doughnut chart of license mix among licensed repositories" />
+        </Card>
+        <Card title="19 · Volume vs mean age" hint="Top 10 languages: repositories against mean days">
+          <Chart option={x.scatter} height={300} ariaLabel="Scatter chart of language volume against mean age" />
+        </Card>
+        <Card title="20 · License coverage per language" hint="100 % stacked, top 10 languages">
+          <Chart option={x.langLicense} height={330} ariaLabel="Stacked bar chart of license coverage per language" />
+        </Card>
+        <Card title="21 · Reported age unit" hint="The age_unit column exactly as stored">
+          <Chart option={x.ageUnit} height={280} ariaLabel="Bar chart of reported age units" />
+        </Card>
+        <Card title="22 · Description length" hint="Empty descriptions highlighted">
+          <Chart option={x.descLength} height={280} ariaLabel="Bar chart of description length distribution" />
+        </Card>
+        <Card title="23 · Language coverage gauge" hint="Share of repositories with a detected language">
+          <Chart option={x.langGauge} height={300} ariaLabel="Gauge of language coverage" />
+        </Card>
+        <Card title="24 · Coverage funnel" hint="All to has language to has license to has both">
+          <Chart option={x.funnel} height={300} ariaLabel="Funnel chart of metadata coverage" />
+        </Card>      </div>
 
-      <h2 className="sub">Consolidated table A — license</h2>
+      <h2 className="sub">Consolidated table 1 — repositories by elapsed time</h2>
+      <div className="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modified</th><th className="right">Repositories</th><th className="right">Share</th>
+              <th className="right">Cumulative</th><th className="right">Licensed</th><th className="right">% licensed</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.elapsed_bins.map((b) => (
+              <tr key={b.label} className={b.median_marker ? 'median' : undefined}>
+                <td>{b.label}{b.median_marker && <span className="chip median">median</span>}</td>
+                <td className="right num">{b.count}</td>
+                <td className="right num">{b.pct.toFixed(1)}%</td>
+                <td className="right num">{b.cumulative_pct.toFixed(1)}%</td>
+                <td className="right num">{b.licensed}</td>
+                <td className="right num">{b.count ? ((b.licensed * 100) / b.count).toFixed(1) : '0.0'}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <h2 className="sub">Consolidated table 2 — license</h2>
       <div className="tableWrap">
         <table>
           <thead>
@@ -115,7 +175,7 @@ export default function StatsPage() {
         </table>
       </div>
 
-      <h2 className="sub">Consolidated table B — age bucket × license</h2>
+      <h2 className="sub">Consolidated table 3 — age bucket × license</h2>
       <div className="tableWrap">
         <table>
           <thead>
@@ -161,7 +221,7 @@ function Card({ title, hint, children }: { title: string; hint: string; children
 }
 
 /** Turns the consolidated payload into twelve ECharts option objects. */
-function buildOptions(d: Analytics) {
+function buildOptions(d: AnalyticsExtended) {
   const base = {
     color: PALETTE,
     textStyle: { fontFamily: "'Segoe UI', Arial, sans-serif", color: '#23272f' },

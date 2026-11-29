@@ -191,3 +191,6 @@ td.num { font-variant-numeric: tabular-nums; color: #455a64; }
   background: linear-gradient(90deg, #1565c0, #2e7d32);
   min-width: 2px;
 }
+/* Elapsed-time table */
+tr.median td { background: #fce4ec; }
+.chip.median { margin-left: 8px; background: #fce4ec; color: #880e4f; font-size: 0.78em; }

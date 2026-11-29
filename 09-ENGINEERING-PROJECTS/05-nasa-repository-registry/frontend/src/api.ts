@@ -1,4 +1,4 @@
-import type { Analytics, Filters, Page, Repository, SortKey, Stats } from './types'
+import type { AnalyticsExtended, Filters, Page, Repository, SortKey, Stats } from './types'
 
 const BASE = '/api'
 
@@ -44,6 +44,6 @@ export function fetchStats(signal?: AbortSignal): Promise<Stats> {
   return getJson<Stats>(`${BASE}/stats`, signal)
 }
 
-export function fetchAnalytics(signal?: AbortSignal): Promise<Analytics> {
-  return getJson<Analytics>(`${BASE}/analytics`, signal)
+export function fetchAnalytics(signal?: AbortSignal): Promise<AnalyticsExtended> {
+  return getJson<AnalyticsExtended>(`${BASE}/analytics`, signal)
 }

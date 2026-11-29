@@ -77,7 +77,7 @@ Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort co
         └── {api.ts,types.ts,styles.css}
 ```
 
-## 4b. Statistics tab (12 charts)
+## 4b. Statistics tab (24 charts, 3 consolidated tables)
 
 `/api/analytics` returns one consolidated payload; the tab renders it without further client-side joins.
 
@@ -96,7 +96,15 @@ Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort co
 | 11 | Language treemap | treemap | `by_language` |
 | 12 | License coverage gauge | gauge | `totals.license_coverage_pct` |
 
-Plus two consolidated tables: **A** — every license label with count, share and a distribution bar; **B** — age bucket × licensed/unlicensed with percentage. Both sum to 636, which is the check that the aggregation did not drop rows.
+Plus three consolidated tables, each pairing with a chart:
+
+| Table | Contents | Pairs with | Check |
+| --- | --- | --- | --- |
+| **1 — elapsed time** | Bins from `< 1 hour` to `> 3 years` with count, share, cumulative share, licensed count and % licensed; the median bin is highlighted | chart 13 | counts sum to 636 |
+| **2 — license** | Every label with count, share and a distribution bar | chart 2 | counts sum to 636 |
+| **3 — age bucket × license** | Licensed / unlicensed / total / % licensed per bucket | chart 10 | totals sum to 636 |
+
+Table 1 is the operational answer to "how many repositories were modified N ago": 41.7 % were last touched more than three years ago, the median repository sits in the 1–3 year bin, and license coverage in the oldest bins is roughly half that of the newest.
 
 ECharts is loaded lazily: the Registry tab ships 223 KB, the Statistics tab pulls a 1.1 MB chunk only when opened.
 ## 5. Run
@@ -131,8 +139,8 @@ cd ../frontend && npm install && npm run dev
 | Layout | 1280 px: `scrollWidth == innerWidth`, zero clipped cells |
 | `GET /` | 200, styled landing page; `/api/nope` still 404 (JSON for clients, whitelabel for browsers) |
 | `/api/analytics` | 636 rows; 375 licensed (59.0%), 528 with language (83.0%), mean age 1095.5 days |
-| Statistics tab | 12 canvases, 0 blank, no ECharts console warnings; 12 again after leaving and re-entering |
-| Tables A and B | license counts and bucket counts both sum to 636 |
+| Statistics tab | 24 cards, 26 canvas elements (the heatmap draws 3 zrender layers), 0 blank, no ECharts warnings |
+| Tables 1, 2 and 3 | elapsed bins, license counts and bucket counts all sum to 636; median bin 1-3 years at 58.3 % cumulative |
 | Resize 1280 → 700 px | grid collapses to one column; canvas backing store follows CSS width (658 px), no overflow, 0 clipped nodes |
 | Tab switch | returning to Registry unmounts the charts (0 canvases), table and filters still work |
 

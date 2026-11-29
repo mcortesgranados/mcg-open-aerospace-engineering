@@ -61,6 +61,14 @@ public class AnalyticsService {
         out.put("oldest", extremes(rows, reference, false));
         out.put("mean_age_days_by_language", meanAgeByLanguage(rows, reference));
         out.put("license_by_age_bucket", licenseByBucket(rows, reference));
+        out.put("elapsed_bins", ElapsedTimeAnalytics.bins(rows, reference));
+        out.put("by_year", byYear(rows));
+        out.put("heatmap", heatmap(rows));
+        out.put("age_curve", ageCurve(rows, reference));
+        out.put("language_by_bucket", languageByBucket(rows, reference));
+        out.put("language_stats", languageStats(rows, reference));
+        out.put("desc_length", descLength(rows));
+        out.put("coverage_funnel", coverageFunnel(rows));
         return out;
     }
 
@@ -205,6 +213,174 @@ public class AnalyticsService {
         return 5;
     }
 
+    /** Repositories per calendar year of last push, oldest first. */
+    private List<Map<String, Object>> byYear(List<RepositoryRecord> rows) {
+        Map<Integer, Long> byYear = new TreeMap<>();
+        rows.stream()
+                .map(RepositoryRecord::lastPushed)
+                .filter(java.util.Objects::nonNull)
+                .forEach(p -> byYear.merge(p.getYear(), 1L, Long::sum));
+
+        List<Map<String, Object>> out = new ArrayList<>();
+        byYear.forEach((y, c) -> out.add(pair(String.valueOf(y), c)));
+        return out;
+    }
+
+    /** Push counts as year x month grid for a calendar heatmap. */
+    private Map<String, Object> heatmap(List<RepositoryRecord> rows) {
+        Map<Integer, long[]> grid = new TreeMap<>();
+        rows.stream()
+                .map(RepositoryRecord::lastPushed)
+                .filter(java.util.Objects::nonNull)
+                .forEach(p -> grid.computeIfAbsent(p.getYear(), y -> new long[12])[p.getMonthValue() - 1]++);
+
+        List<String> years = new ArrayList<>();
+        List<List<Integer>> data = new ArrayList<>();
+        int rowIndex = 0;
+        for (Map.Entry<Integer, long[]> e : grid.entrySet()) {
+            years.add(String.valueOf(e.getKey()));
+            for (int m = 0; m < 12; m++) {
+                data.add(List.of(m, rowIndex, (int) e.getValue()[m]));
+            }
+            rowIndex++;
+        }
+
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("years", years);
+        out.put("months", List.of("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"));
+        out.put("data", data);
+        return out;
+    }
+
+    /** Share of repositories no older than a given number of days. */
+    private List<Map<String, Object>> ageCurve(List<RepositoryRecord> rows, LocalDateTime reference) {
+        double[] ages = rows.stream()
+                .map(RepositoryRecord::lastPushed)
+                .filter(java.util.Objects::nonNull)
+                .mapToDouble(p -> Duration.between(p, reference).toMinutes() / 1440.0)
+                .sorted()
+                .toArray();
+
+        int[] thresholds = {0, 1, 2, 3, 7, 14, 21, 30, 60, 90, 180, 270, 365, 548, 730, 1095, 1460, 1825, 2555, 3650};
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (int t : thresholds) {
+            long atMost = 0;
+            for (double a : ages) {
+                if (a <= t) {
+                    atMost++;
+                } else {
+                    break;
+                }
+            }
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("days", t);
+            item.put("pct", pct(atMost, ages.length));
+            out.add(item);
+        }
+        return out;
+    }
+
+    /** Elapsed-time bin x top languages, for a stacked bar. */
+    private List<Map<String, Object>> languageByBucket(List<RepositoryRecord> rows, LocalDateTime reference) {
+        List<String> top = counts(rows, RepositoryRecord::language, 7).stream()
+                .map(m -> String.valueOf(m.get("label")))
+                .filter(l -> !"Not specified".equals(l))
+                .limit(6)
+                .toList();
+
+        long[][] grid = new long[10][top.size()];
+        long[] other = new long[10];
+        for (RepositoryRecord r : rows) {
+            int bucket = r.lastPushed() == null ? 9
+                    : ElapsedTimeAnalytics.binIndex(Duration.between(r.lastPushed(), reference).toMinutes() / 60.0);
+            int idx = top.indexOf(r.language());
+            if (idx >= 0) {
+                grid[bucket][idx]++;
+            } else {
+                other[bucket]++;
+            }
+        }
+
+        List<String> labels = ElapsedTimeAnalytics.labels();
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (int b = 0; b < labels.size(); b++) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("label", labels.get(b));
+            for (int l = 0; l < top.size(); l++) {
+                item.put(top.get(l), grid[b][l]);
+            }
+            item.put("Other", other[b]);
+            out.add(item);
+        }
+        return out;
+    }
+
+    /** Per-language count, mean age and license coverage for the top 10 languages. */
+    private List<Map<String, Object>> languageStats(List<RepositoryRecord> rows, LocalDateTime reference) {
+        return rows.stream()
+                .filter(r -> !"Not specified".equals(r.language()))
+                .collect(Collectors.groupingBy(RepositoryRecord::language))
+                .entrySet().stream()
+                .filter(e -> e.getValue().size() >= 5)
+                .sorted((a, b) -> Integer.compare(b.getValue().size(), a.getValue().size()))
+                .limit(10)
+                .map(e -> {
+                    List<RepositoryRecord> group = e.getValue();
+                    double meanDays = group.stream()
+                            .map(RepositoryRecord::lastPushed)
+                            .filter(java.util.Objects::nonNull)
+                            .mapToDouble(p -> Duration.between(p, reference).toMinutes() / 1440.0)
+                            .average().orElse(0);
+                    long licensed = group.stream()
+                            .filter(r -> !"Not specified".equals(r.license())).count();
+                    Map<String, Object> item = new LinkedHashMap<>();
+                    item.put("label", e.getKey());
+                    item.put("count", group.size());
+                    item.put("mean_days", Math.round(meanDays));
+                    item.put("licensed", licensed);
+                    item.put("licensed_pct", pct(licensed, group.size()));
+                    return item;
+                })
+                .toList();
+    }
+
+    /** Description length distribution; 0 means the description is empty. */
+    private List<Map<String, Object>> descLength(List<RepositoryRecord> rows) {
+        String[] labels = {"empty", "1-50", "51-100", "101-200", "201-400", "> 400"};
+        long[] counts = new long[labels.length];
+        for (RepositoryRecord r : rows) {
+            int len = r.description() == null ? 0 : r.description().trim().length();
+            if (len == 0) counts[0]++;
+            else if (len <= 50) counts[1]++;
+            else if (len <= 100) counts[2]++;
+            else if (len <= 200) counts[3]++;
+            else if (len <= 400) counts[4]++;
+            else counts[5]++;
+        }
+        List<Map<String, Object>> out = new ArrayList<>();
+        for (int i = 0; i < labels.length; i++) {
+            out.add(pair(labels[i], counts[i]));
+        }
+        return out;
+    }
+
+    /** total -> has language -> has license -> has both. */
+    private List<Map<String, Object>> coverageFunnel(List<RepositoryRecord> rows) {
+        long total = rows.size();
+        long lang = rows.stream().filter(r -> !"Not specified".equals(r.language())).count();
+        long lic = rows.stream().filter(r -> !"Not specified".equals(r.license())).count();
+        long both = rows.stream()
+                .filter(r -> !"Not specified".equals(r.language()) && !"Not specified".equals(r.license()))
+                .count();
+
+        List<Map<String, Object>> out = new ArrayList<>();
+        out.add(pair("All repositories", total));
+        out.add(pair("Has language", lang));
+        out.add(pair("Has license", lic));
+        out.add(pair("Has both", both));
+        return out;
+    }
     private static Map<String, Object> pair(String label, long count) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("label", label);

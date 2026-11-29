@@ -93,3 +93,46 @@ export interface Analytics {
   mean_age_days_by_language: MeanAge[]
   license_by_age_bucket: BucketSplit[]
 }
+
+/* ---------- extended aggregates (charts 13-24 and table 1) ---------- */
+
+export interface ElapsedBin {
+  label: string
+  count: number
+  pct: number
+  cumulative_pct: number
+  licensed: number
+  median_marker: boolean
+}
+
+export interface Heatmap {
+  years: string[]
+  months: string[]
+  data: [number, number, number][]
+}
+
+export interface AgeCurvePoint {
+  days: number
+  pct: number
+}
+
+export interface LanguageStat {
+  label: string
+  count: number
+  mean_days: number
+  licensed: number
+  licensed_pct: number
+}
+
+export type LanguageBucketRow = { label: string } & Record<string, number | string>
+
+export interface AnalyticsExtended extends Analytics {
+  elapsed_bins: ElapsedBin[]
+  by_year: Counted[]
+  heatmap: Heatmap
+  age_curve: AgeCurvePoint[]
+  language_by_bucket: LanguageBucketRow[]
+  language_stats: LanguageStat[]
+  desc_length: Counted[]
+  coverage_funnel: Counted[]
+}
