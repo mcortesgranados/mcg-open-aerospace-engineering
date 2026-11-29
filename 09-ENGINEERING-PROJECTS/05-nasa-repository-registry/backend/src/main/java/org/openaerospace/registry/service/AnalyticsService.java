@@ -72,6 +72,7 @@ public class AnalyticsService {
         out.put("by_contribution_status", counts(rows, RepositoryRecord::contributionStatus, Integer.MAX_VALUE));
         out.put("contribution_signals", contributionSignals(rows));
         out.put("contribution_by_bucket", contributionByBucket(rows, reference));
+        out.put("contribution_by_language", contributionByLanguage(rows));
         return out;
     }
 
@@ -383,6 +384,60 @@ public class AnalyticsService {
         out.add(pair("Has license", lic));
         out.add(pair("Has both", both));
         return out;
+    }
+    /**
+     * Contribution status crossed with language.
+     *
+     * Ten top languages are too many for a table beside three extra columns, so the
+     * top eight carry their own column and everything else folds into "Other";
+     * "Not specified" stays separate because it is a metadata gap, not a language.
+     */
+    private Map<String, Object> contributionByLanguage(List<RepositoryRecord> rows) {
+        List<String> top = counts(rows, RepositoryRecord::language, 30).stream()
+                .map(m -> String.valueOf(m.get("label")))
+                .filter(l -> !"Not specified".equals(l))
+                .limit(8)
+                .toList();
+
+        List<String> statuses = List.of("open", "documented", "silent", "gated", "closed", "unscanned");
+        List<Map<String, Object>> out = new ArrayList<>();
+
+        for (String status : statuses) {
+            Map<String, Object> item = new LinkedHashMap<>();
+            item.put("label", status);
+            long total = 0;
+            for (String lang : top) {
+                item.put(lang, 0L);
+            }
+            item.put("Not specified", 0L);
+            item.put("Other", 0L);
+
+            for (RepositoryRecord r : rows) {
+                if (!status.equals(r.contributionStatus())) {
+                    continue;
+                }
+                total++;
+                String lang = r.language();
+                if (top.contains(lang)) {
+                    item.put(lang, ((Number) item.get(lang)).longValue() + 1);
+                } else if ("Not specified".equals(lang)) {
+                    item.put("Not specified", ((Number) item.get("Not specified")).longValue() + 1);
+                } else {
+                    item.put("Other", ((Number) item.get("Other")).longValue() + 1);
+                }
+            }
+            item.put("total", total);
+            out.add(item);
+        }
+
+        List<String> columns = new ArrayList<>(top);
+        columns.add("Not specified");
+        columns.add("Other");
+
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("languages", columns);
+        payload.put("rows", out);
+        return payload;
     }
     /** How many repositories publish each element of the contract. */
     private List<Map<String, Object>> contributionSignals(List<RepositoryRecord> rows) {

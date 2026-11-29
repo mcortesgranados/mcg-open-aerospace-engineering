@@ -10,6 +10,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [Unreleased]
 
 ### Added
+- Statistics tab: chart 27 (contribution status by language, stacked, scrollable legend, series coloured with the same hue as the registry chips) and consolidated table 5 (status x top-8 languages plus Not specified and Other, with row and column totals). New aggregate contribution_by_language. The cross-tab shows the shape of the contract: open is 6 of 12 Jupyter Notebook, documented is dominated by Python (27) and C (22), and closed carries 5 repositories with no language at all.
+
+### Fixed
+- Successive inserts had left the consolidated tables in the order 5, 4, 1, 2, 3. They are now emitted 1-5 (verified by document position, not just heading text).
+
+### Added
 - Statistics tab: charts 25 (contribution status, log axis so the 3-repository gated bar is readable beside the 513-repository silent one) and 26 (contribution status stacked across the ten elapsed-time bins), plus consolidated table 4 — status × elapsed time with row and column totals that both equal 636. New aggregate endpoints: y_contribution_status, contribution_signals, contribution_by_bucket.
 
 ### Fixed

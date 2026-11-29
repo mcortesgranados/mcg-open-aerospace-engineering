@@ -77,7 +77,7 @@ Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort co
         └── {api.ts,types.ts,styles.css}
 ```
 
-## 4b. Statistics tab (26 charts, 4 consolidated tables)
+## 4b. Statistics tab (27 charts, 5 consolidated tables)
 
 `/api/analytics` returns one consolidated payload; the tab renders it without further client-side joins.
 
@@ -109,8 +109,9 @@ Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort co
 | 24 | Coverage funnel | funnel | `coverage_funnel` |
 | 25 | Contribution status, **log axis** | horizontal bar | `by_contribution_status` |
 | 26 | Contribution status by elapsed bin | stacked bar | `contribution_by_bucket` |
+| 27 | Contribution status by language | stacked bar, scrollable legend | `contribution_by_language` |
 
-Plus four consolidated tables, each pairing with a chart:
+Plus five consolidated tables, each pairing with a chart:
 
 | Table | Contents | Pairs with | Check |
 | --- | --- | --- | --- |
@@ -118,6 +119,7 @@ Plus four consolidated tables, each pairing with a chart:
 | **2 — license** | Every label with count, share and a distribution bar | chart 2 | counts sum to 636 |
 | **3 — age bucket × license** | Licensed / unlicensed / total / % licensed per bucket | chart 10 | totals sum to 636 |
 | **4 — contribution × elapsed time** | Status rows against the ten elapsed bins, with row and column totals | chart 26 | every row and the grand total equal 636 |
+| **5 — contribution × language** | Status rows against the top eight languages plus Not specified and Other | chart 27 | rows and the grand total equal 636 |
 
 Table 1 is the operational answer to "how many repositories were modified N ago": 41.7 % were last touched more than three years ago, the median repository sits in the 1–3 year bin, and license coverage in the oldest bins is roughly half that of the newest.
 

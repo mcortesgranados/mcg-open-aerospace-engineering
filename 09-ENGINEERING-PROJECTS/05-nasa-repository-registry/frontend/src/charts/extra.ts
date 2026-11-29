@@ -1,4 +1,5 @@
 import type { EChartsOption } from 'echarts'
+import { languageChip } from '../palette'
 import type { AnalyticsExtended } from '../types'
 
 const PALETTE = [
@@ -341,6 +342,35 @@ export function buildExtra(d: AnalyticsExtended) {
     }],
   }
 
+  /* 27 - contribution status by language, stacked */
+  const langCols = d.contribution_by_language.languages
+  const statusOrder = ['closed', 'gated', 'silent', 'documented', 'open']
+  const langRows = statusOrder
+    .map((s) => d.contribution_by_language.rows.find((r) => r.label === s))
+    .filter((r): r is NonNullable<typeof r> => Boolean(r))
+
+  const contribLang: EChartsOption = {
+    ...base,
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, confine: true },
+    legend: { type: 'scroll', bottom: 0, itemWidth: 10, itemHeight: 10, textStyle: { fontSize: 10, color: '#5f6b7a' } },
+    grid: { left: 8, right: 24, top: 12, bottom: 56, containLabel: true },
+    xAxis: { type: 'value', ...AXIS },
+    yAxis: {
+      type: 'category',
+      data: langRows.map((r) => String(r.label)),
+      ...AXIS,
+      axisLabel: { ...AXIS.axisLabel, fontSize: 11 },
+    },
+    series: langCols.map((lang) => ({
+      name: lang,
+      type: 'bar' as const,
+      stack: 'lang',
+      barMaxWidth: 26,
+      data: langRows.map((r) => Number(r[lang] ?? 0)),
+      // same hue as the chip in the registry table, so colour means one thing across tabs
+      itemStyle: { color: languageChip(lang).color as string },
+    })),
+  }
   /* 26 - contribution status across the elapsed-time bins */
   const contribBucket: EChartsOption = {
     ...base,
@@ -363,5 +393,5 @@ export function buildExtra(d: AnalyticsExtended) {
       itemStyle: { color: STATUS_COLOURS[s] },
     })),
   }
-  return { elapsed, byYear, heatmap, ageCurve, bucketLang, licensedMix, scatter, langLicense, ageUnit, descLength, langGauge, funnel, contribStatus, contribBucket }
+  return { elapsed, byYear, heatmap, ageCurve, bucketLang, licensedMix, scatter, langLicense, ageUnit, descLength, langGauge, funnel, contribStatus, contribBucket, contribLang }
 }

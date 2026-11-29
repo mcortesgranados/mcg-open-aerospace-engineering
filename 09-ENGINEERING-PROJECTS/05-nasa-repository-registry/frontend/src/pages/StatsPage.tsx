@@ -3,6 +3,7 @@ import type { EChartsOption } from 'echarts'
 import { fetchAnalytics } from '../api'
 import Chart from '../components/Chart'
 import { buildExtra } from '../charts/extra'
+import { registerLanguages } from '../palette'
 import type { AnalyticsExtended } from '../types'
 
 const PALETTE = [
@@ -25,7 +26,10 @@ export default function StatsPage() {
   useEffect(() => {
     const controller = new AbortController()
     fetchAnalytics(controller.signal)
-      .then(setData)
+      .then((d) => {
+        registerLanguages(d.by_language.map((l) => l.label))
+        setData(d)
+      })
       .catch((e: unknown) => {
         if ((e as Error).name !== 'AbortError') setError(String((e as Error).message))
       })
@@ -45,7 +49,7 @@ export default function StatsPage() {
     <>
       <p className="snapshot">
         Reference instant <strong>{reference}</strong> · {totals.repositories} repositories · mean age{' '}
-        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 26 charts over 4 consolidated tables
+        <strong>{totals.mean_age_days.toLocaleString()} days</strong> · 27 charts over 5 consolidated tables
       </p>
 
       <section className="kpis">
@@ -133,45 +137,10 @@ export default function StatsPage() {
         </Card>
         <Card title="26 · Contribution status by age" hint="Stacked across the elapsed-time bins">
           <Chart option={x.contribBucket} height={330} ariaLabel="Stacked bar chart of contribution status by age bucket" />
+        </Card>        <Card title="27 · Contribution status by language" hint="Stacked; the top eight languages carry their own colour, the rest fold into Other">
+          <Chart option={x.contribLang} height={300} ariaLabel="Stacked bar chart of contribution status by language" />
         </Card>      </div>
 
-      <h2 className="sub">Consolidated table 4 — contribution status × elapsed time</h2>
-      <div className="tableWrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Status</th>
-              {data.contribution_by_bucket.map((b) => <th key={String(b.label)} className="right smallTh">{String(b.label)}</th>)}
-              <th className="right">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {(['open', 'documented', 'silent', 'gated', 'closed'] as const).map((s) => {
-              const total = data.contribution_by_bucket.reduce((sum, b) => sum + Number(b[s] ?? 0), 0)
-              return (
-                <tr key={s}>
-                  <td><span className={`chip status-${s}`}>{s}</span></td>
-                  {data.contribution_by_bucket.map((b) => {
-                    const value = Number(b[s] ?? 0)
-                    return <td key={String(b.label)} className={value ? 'right num' : 'right num zero'}>{value || '·'}</td>
-                  })}
-                  <td className="right num"><strong>{total}</strong></td>
-                </tr>
-              )
-            })}
-            <tr className="total">
-              <td>Total</td>
-              {data.contribution_by_bucket.map((b) => {
-                const rowTotal = ['open', 'documented', 'silent', 'gated', 'closed']
-                  .reduce((sum, s) => sum + Number(b[s] ?? 0), 0)
-                return <td key={String(b.label)} className="right num">{rowTotal}</td>
-              })}
-              <td className="right num">{data.contribution_by_bucket.reduce((sum, b) =>
-                sum + ['open', 'documented', 'silent', 'gated', 'closed'].reduce((s2, s) => s2 + Number(b[s] ?? 0), 0), 0)}</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
       <h2 className="sub">Consolidated table 1 — repositories by elapsed time</h2>
       <div className="tableWrap">
         <table>
@@ -243,6 +212,82 @@ export default function StatsPage() {
         </table>
       </div>
 
+      <h2 className="sub">Consolidated table 4 — contribution status × elapsed time</h2>
+      <div className="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              {data.contribution_by_bucket.map((b) => <th key={String(b.label)} className="right smallTh">{String(b.label)}</th>)}
+              <th className="right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(['open', 'documented', 'silent', 'gated', 'closed'] as const).map((s) => {
+              const total = data.contribution_by_bucket.reduce((sum, b) => sum + Number(b[s] ?? 0), 0)
+              return (
+                <tr key={s}>
+                  <td><span className={`chip status-${s}`}>{s}</span></td>
+                  {data.contribution_by_bucket.map((b) => {
+                    const value = Number(b[s] ?? 0)
+                    return <td key={String(b.label)} className={value ? 'right num' : 'right num zero'}>{value || '·'}</td>
+                  })}
+                  <td className="right num"><strong>{total}</strong></td>
+                </tr>
+              )
+            })}
+            <tr className="total">
+              <td>Total</td>
+              {data.contribution_by_bucket.map((b) => {
+                const rowTotal = ['open', 'documented', 'silent', 'gated', 'closed']
+                  .reduce((sum, s) => sum + Number(b[s] ?? 0), 0)
+                return <td key={String(b.label)} className="right num">{rowTotal}</td>
+              })}
+              <td className="right num">{data.contribution_by_bucket.reduce((sum, b) =>
+                sum + ['open', 'documented', 'silent', 'gated', 'closed'].reduce((s2, s) => s2 + Number(b[s] ?? 0), 0), 0)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h2 className="sub">Consolidated table 5 — contribution status × language</h2>
+      <div className="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Status</th>
+              {data.contribution_by_language.languages.map((lang) => (
+                <th key={lang} className="right smallTh">{lang === 'Not specified' ? 'n/s' : lang}</th>
+              ))}
+              <th className="right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.contribution_by_language.rows
+              .filter((r) => r.total > 0)
+              .map((r) => (
+                <tr key={r.label}>
+                  <td><span className={`chip status-${r.label}`}>{r.label}</span></td>
+                  {data.contribution_by_language.languages.map((lang) => {
+                    const value = Number(r[lang] ?? 0)
+                    return <td key={lang} className={value ? 'right num' : 'right num zero'}>{value || '·'}</td>
+                  })}
+                  <td className="right num"><strong>{r.total}</strong></td>
+                </tr>
+              ))}
+            <tr className="total">
+              <td>Total</td>
+              {data.contribution_by_language.languages.map((lang) => (
+                <td key={lang} className="right num">
+                  {data.contribution_by_language.rows.reduce((sum, r) => sum + Number(r[lang] ?? 0), 0)}
+                </td>
+              ))}
+              <td className="right num">
+                {data.contribution_by_language.rows.reduce((sum, r) => sum + r.total, 0)}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <p className="note">
         Ages are measured from <code>last_pushed</code> to the snapshot instant, not to “now”, so the figures do not
         drift between reloads. Buckets: &lt;1 day, 1–7, 8–30, 31–90, 91–365, &gt;1 year. “Not specified” is GitHub’s
