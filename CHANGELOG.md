@@ -1,0 +1,58 @@
+# CHANGELOG.md
+
+All notable changes to this repository are recorded here.
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning will follow [Semantic Versioning](https://semver.org/) once code releases begin.
+
+> This file records **what changed and when**. It does not plan future work ([`ROADMAP.md`](ROADMAP.md)) and does not restate architecture ([`AI_CONTEXT.md`](AI_CONTEXT.md)).
+
+---
+
+## [Unreleased]
+
+### Planned
+- Phase 1 content: discipline overview pages, vehicle dossiers, glossary expansion.
+- `tools/check_structure.py`, markdownlint configuration, link-check CI workflow.
+- Repository license decision (blocks external reuse claims).
+
+---
+
+## [0.1.0] — 2026-11-28
+
+### Added — Foundation
+
+- `AI_CONTEXT.md`: foundational context — vision, scope, information classification, repository architecture (11 top-level directories, 54 leaf directories), technology stack with per-technology roles, verified reference sources, four engineering project specifications, five-phase roadmap summary, documentation and language policy, 16 permanent AI development rules, context-file ownership map, workflow conventions, quality gates, risk and legal boundaries, open questions.
+- `AGENTS.md`: executable operating instructions for AI coding agents — pre-flight checks, hard constraints, standard workflows, validation commands, required report format, escalation rules, anti-patterns.
+- `ROADMAP.md`: five phases with 30 milestones, measurable exit criteria, dependency graph, cross-cutting workstreams, risk gates.
+- `ARCHITECTURE.md`: component responsibilities, context diagram, three versioned integration contracts (telemetry frame, orbital state, alert event), storage layout, ingestion pipeline, deployment topology, non-functional requirements, ADR index, extension points.
+- `SOURCES.md`: full records for 13 primary sources and 8 open-source components with class, license/terms, technical relevance, verification method and date; verification log; correction log; evaluation criteria; re-verification cadence; attribution snippets.
+- `CONTRIBUTING.md`: contribution paths, data and source rules, code and documentation standards, commit conventions, 10-point review checklist, licensing caveat.
+- `README.md`: bilingual public entry point with navigational map, project table, status and disclaimers.
+- `CHANGELOG.md`: this file.
+- `.gitignore`: Python, Java, Node, environment, data and IDE exclusions.
+- `tools/check_links.py`: validates relative links and heading anchors across all Markdown files (GitHub-compatible slug generation).
+- `tools/check_tables.py`: validates pipe-count consistency within Markdown tables.
+- `10-EDUCATION-AND-RESEARCH/glossary/README.md`: bilingual EN/ES glossary (93 terms across propulsion, orbital mechanics, flight mechanics, avionics, communications, reliability and data/AI), marked normative for repository terminology.
+
+### Added — Repository structure
+
+- 11 top-level directories (`01-SPACEX` … `11-REFERENCES`), each with an index `README.md`.
+- 54 leaf directories covering vehicles, agencies, engineering disciplines, satellites, open-source software, AI subfields, simulation areas, data engineering, four engineering projects, education, and references.
+
+### Added — Engineering project specifications
+
+- `09-ENGINEERING-PROJECTS/01-aerospace-mission-control/README.md`
+- `09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker/README.md`
+- `09-ENGINEERING-PROJECTS/03-ai-rocket-telemetry-analyzer/README.md`
+- `09-ENGINEERING-PROJECTS/04-rocket-digital-twin/README.md`
+
+### Corrected — Source verification
+
+- **C1:** `github.com/SpaceX` reclassified. Verified to be a personal GitHub user account with 26 unrelated repositories, not a SpaceX organization. Removed from the official source list.
+- **C2:** TLE confirmed unusable as an internal orbital data model — 5-digit catalog numbers were exhausted on 2026-07-11, and 6-digit objects cannot be published in TLE. Ingestion uses CelesTrak CSV/JSON GP formats.
+- **C3:** NASA API surface changes recorded — APOD migrated 2026-09-10 (legacy archived 2026-12-01), Earth API archived in favor of Earthdata GIBS, Mars Rover API archived.
+- **C4:** NASA software release types documented; "NASA software is open source" is inaccurate and was removed as an assumption.
+
+### Notes
+
+- No executable code yet: Phase 1 is documentation and structure only.
+- No repository license selected; reuse rights are not granted until resolved.
