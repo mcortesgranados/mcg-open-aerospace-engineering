@@ -2,7 +2,7 @@
 
 > **Repository:** `open-aerospace-engineering` (`mcortesgranados/mcg-open-aerospace-engineering`)
 > **Document role:** Single source of truth and persistent development memory for humans and AI coding agents.
-> **Status:** Baseline v1.0 — established 2026-11-28.
+> **Status:** Baseline v1.5 — established 2026-11-28, last revised 2026-11-29.
 > **Language:** English (primary). Spanish summary in [Appendix A](#appendix-a--resumen-en-español).
 > **Read this file completely before modifying the repository.**
 
@@ -191,6 +191,25 @@ open-aerospace-engineering/
 ├── README.md                      # Public entry point (bilingual)
 ├── .gitignore
 │
+├── docs/                          # Derived, human-facing documentation — never the source of truth
+│   ├── index.html                 # English visual project index (a snapshot of this document)
+│   ├── index.es.html              # Spanish mirror of the same snapshot
+│   ├── contributions.md           # Contribution-contract ledger: method, counts, status semantics
+│   ├── sources/                   # Per-source dossiers expanding SOURCES.md (s6-nasa-github.html, …)
+│   └── issues/silent/             # README index + 471 per-repository screening dossiers
+│
+├── tools/                         # Validation and generation scripts; all run from the repo root
+│   ├── check_links.py             # Internal link validation
+│   ├── check_tables.py            # Markdown table shape validation
+│   ├── export_nasa_repos.py       # GitHub REST → CSV snapshot of the nasa org
+│   ├── build_access_db.ps1        # CSV → nasa_github_repositories.accdb
+│   ├── scan_contributions.py      # Contribution-contract scan (cached, raw.githubusercontent probes)
+│   └── generate_silent_dossiers.py # One dossier per repository classified silent
+│
+├── db/                            # Generated registry artifacts — git-ignored, regenerable
+│   ├── nasa_github_repositories.accdb
+│   └── nasa_github_repositories_enriched.csv
+│
 ├── 01-SPACEX/
 │   ├── falcon-9/                  # Vehicle overview, stages, reuse, payload integration
 │   ├── falcon-heavy/              # Tri-core configuration, performance envelope, missions
@@ -252,7 +271,9 @@ open-aerospace-engineering/
 │   ├── 02-starlink-constellation-tracker/
 │   ├── 03-ai-rocket-telemetry-analyzer/
 │   ├── 04-rocket-digital-twin/
-│   └── 05-nasa-repository-registry/
+│   └── 05-nasa-repository-registry/   # Only project with running code (see §7.5)
+│       ├── backend/                   # Spring Boot 3.5 + JdbcTemplate + UCanAccess
+│       └── frontend/                  # React 19 + TypeScript + Vite + ECharts
 │
 ├── 10-EDUCATION-AND-RESEARCH/
 │   ├── guides/                    # Step-by-step engineering guides
@@ -351,8 +372,27 @@ Each content README should open with a status block:
 | **TypeScript** | ADOPTED | Type safety for all frontend code; required for shared API types. | Typed telemetry events, orbital state vectors, unit-safe quantities. |
 | **JavaScript** | ADOPTED (limited) | Only for prototypes, notebooks-adjacent demos and build tooling. | Quick visual experiments. |
 | **Three.js** | ADOPTED | WebGL rendering for vehicle models, trajectory ribbons and 3D digital-twin views. | Rocket Digital Twin, Starlink tracker 3D mode. |
+| **Vite** | ADOPTED | Dev server and build; `tsc --noEmit` is the type gate. | Every frontend. |
+| **ECharts** | ADOPTED | Analytical charting where a chart must carry axes, log scales and tooltips. | Statistics tab of Project 05; telemetry overlays later. |
 
 **Rule:** no frontend ships without TypeScript types derived from the service's OpenAPI schema. Numeric domains (angles, rates, units) are encoded in the type layer, not in comments.
+
+> **Known deviation.** Project 05 has no OpenAPI document; `frontend/src/types.ts` is maintained by hand against the controller and drifts silently when a field is added. The backend was updated with `contribution_status`, `recent_days` and `guide_source` without a contract test catching a mismatch — it was caught by reading the code. Treat hand-written `types.ts` as debt: adding a field means updating three places (record, controller signature, TypeScript type) with nothing enforcing the link.
+
+### 5.3.1 Frontend conventions established in Project 05
+
+These are operational rules distilled from real defects, not preferences. A new dashboard should follow them.
+
+| Concern | Rule | Origin |
+| --- | --- | --- |
+| **Chart bundle** | Import ECharts lazily, per page, not at app root. The registry table must never pay for the chart bundle. | Loading ECharts eagerly made the table tab wait on a ~1 MB bundle it never used. |
+| **Colour assignment** | Never hash a label to a colour. Register values in sorted order and assign stable slots; give each slot a distinct tone. | Hashing produced collisions — OCaml and TypeScript rendered identically, others were indistinguishable. |
+| **Chip palettes** | Language and licence chips are separate palettes with their own tone ladders; status chips are a fixed semantic set (see §7.5). | Reusing one palette made a licence look like a language. |
+| **KPI scoping** | Every figure in a KPI strip must describe the same population, and the label must say which one. A page-scoped count beside window-scoped counts is a defect even when each number is correct. | The Recent tab showed "4 open" (visible page) next to "209 repositories" (whole window). |
+| **Table alignment** | Text identifiers (repository, name, description) are left-aligned; all categorical and numeric columns are centred. | Mixed alignment made the eye rescan every row. |
+| **Column width** | Full-width text where the column is the widest — do not cap a description at a "readable" `ch` width when the cell already has room. | Two rounds of narrowing and re-widening; the cap was the wrong instinct. |
+| **Tab navigation** | Tabs are component state, not routes, until a deep link is actually required. | Avoids a router dependency for three views. |
+| **Empty and error states** | Every fetch renders three states: loading, error with the message, and empty. No spinner-only or blank-on-failure paths. | A missing backend field produced a blank white page instead of an error. |
 
 ### 5.4 Artificial Intelligence
 
@@ -385,8 +425,20 @@ Each content README should open with a status block:
 | **PostgreSQL** | ADOPTED | System of record: missions, vehicles, satellites, users, alert rules, provenance records. | Strong relational integrity for engineering metadata. |
 | **TimescaleDB** | ADOPTED | Time-series hypertables for telemetry and orbital states (PostgreSQL extension). | SQL + time bucketing + compression without a second query language. |
 | **MongoDB** | CANDIDATE | Document store for heterogeneous payloads: raw API responses, document metadata, model cards. | Schema-flexible snapshots of external sources. |
+| **MS Access (`.accdb`)** | ADOPTED (registry only) | Local, single-file registry for the 636-repository NASA inventory: one table, sixteen columns, no server. Read through UCanAccess JDBC. | Not an aerospace store — a convenience for a desktop-owned dataset small enough for one file. |
+| **SQLite / CSV** | ADOPTED (interchange) | The enriched CSV is the portable form of the Access table; every analysis script reads it rather than opening the database. | Lets Python tooling work without a Windows COM or JDBC dependency. |
 
 **Rule:** exactly one system of record per entity. Time-series data lives in TimescaleDB; raw external snapshots live in object storage or MongoDB; PostgreSQL holds referential metadata. No dual writes without a documented consistency strategy.
+
+**Access-specific rules** (each learned from a failure, see §7.5):
+
+- Access has **no dependable Hibernate dialect** — use `JdbcTemplate`, not JPA.
+- Access SQL has **no `LIMIT/OFFSET`** — paging is applied in the service layer, after the query.
+- Supply the `DataSource` **explicitly**. An ambient `SPRING_DATASOURCE_URL` in the environment silently redirected the app to an unrelated MySQL instance while every log line looked healthy.
+- `AllowZeroLength` is a **text-only** property; applying it to numeric or Boolean fields fails at creation time.
+- A field's description can only be set **after** the field is appended to the table.
+- Name every table and column in **lower_case_with_underscores**, matching the CSV, so no layer has to translate.
+- The `.accdb` and the CSV are **git-ignored regenerable artifacts**, never committed.
 
 ### 5.7 Cloud
 
@@ -550,17 +602,85 @@ Shared characteristics:
 
 ### 7.5 Project 05 — NASA Repository Registry
 
+**Status: implemented and running.** The only project in this repository with code. It is a read-only analytical front end over a captured dataset, not a service with write paths.
+
 | Aspect | Definition |
 | --- | --- |
-| **Purpose** | Make the MS Access registry of the 636 public `nasa` repositories queryable from a browser: search, filter by language/license/age, sort, paginate, and surface how many repositories have no declared license. |
-| **Architecture** | Access `.accdb` → UCanAccess JDBC → Spring Boot (`JdbcTemplate`, explicit `DataSource`) → typed JSON → React. Filtering happens in SQL; paging happens in the service because Access SQL has no `LIMIT/OFFSET`. |
-| **Technologies** | Java 21, Spring Boot 3.5, Spring JDBC, UCanAccess 5.3, React 19, TypeScript, Vite. |
-| **Data sources** | `db/nasa_github_repositories.accdb`, generated from the GitHub REST API (`DATA`, register entry S6) by `tools/export_nasa_repos.py` + `tools/build_access_db.ps1`. |
-| **Core functional requirements** | FR-1 filter by free text, language, license and age unit; FR-2 whitelisted sort keys; FR-3 pagination with total count; FR-4 distinct-value endpoints for filter controls; FR-5 aggregate stats including missing-license counts; FR-6 explicit failure when the database file is absent; FR-7 a statistics view of 27 charts and five consolidated tables rendered from a single consolidated aggregate endpoint, including the contribution contract and its language cross-tab. |
-| **Directory structure** | `backend/` (Spring Boot), `frontend/` (React + Vite), `README.md` with endpoint table and verification log. |
-| **Roadmap** | Extend the table with `Reviewed`/`Notes` and a PATCH endpoint so the registry doubles as the review log for source dossiers; then decide whether paging moves to a keyset strategy. |
-| **Testing** | `Probe.java` standalone JDBC probe; endpoint checks with `curl`; browser verification of filtering, sorting and paging. |
-| **Documentation** | Project README, dataset record in `08-DATASETS-AND-APIS/datasets/nasa-repositories.md`, and this entry. |
+| **Purpose** | Make the MS Access registry of the 636 public `nasa` repositories queryable from a browser: search, filter by language/licence/age, sort, paginate — and answer the questions the inventory was built to answer (what is licensed, what is alive, what accepts contributions). |
+| **Architecture** | Access `.accdb` → UCanAccess JDBC → Spring Boot (`JdbcTemplate`, explicit `DataSource`) → typed JSON → React. Filtering happens in SQL; paging and the recency window happen in the service, because Access SQL has no `LIMIT/OFFSET` and age is stored as magnitude + unit rather than as a date. |
+| **Technologies** | Java 21, Spring Boot 3.5, Spring JDBC, UCanAccess 5.3, React 19, TypeScript, Vite, ECharts 6. |
+| **Data sources** | `db/nasa_github_repositories.accdb`, generated from the GitHub REST API (`DATA`, register entry S6) by `tools/export_nasa_repos.py` + `tools/build_access_db.ps1`; contribution fields added by `tools/scan_contributions.py`. Snapshot instant recorded in `captured_on` — all age arithmetic is relative to it, never to wall-clock now. |
+| **Endpoints** | `GET /api/repositories` (filters `q`, `language`, `license`, `age_unit`, `contribution_status`, `recent_days`, `sort`, `dir`, `page`, `size`), `GET /api/filters`, `GET /api/stats`, `GET /api/analytics`, plus a styled HTML landing page at `/`. |
+| **Core functional requirements** | FR-1 filter by free text, language, licence, age unit and contribution status; FR-2 whitelisted sort keys; FR-3 pagination with total count; FR-4 distinct-value endpoints driving the filters; FR-5 aggregate stats including missing-licence counts; FR-6 explicit failure when the database file is absent; FR-7 a statistics view of **27 charts and 5 consolidated tables** from one `/api/analytics` payload; FR-8 a contribution-contract analysis with a language cross-tab; FR-9 recency views over the capture. |
+| **Tabs** | **Registry** — 636 rows, 50 per page, click-to-sort, chips for language/licence/contribution, status legend beneath the table. **Recent (4 months)** — 209 repositories pushed within 122 days of the snapshot, newest first. **Statistics** — 27 ECharts charts, 5 cross-tab tables, lazy-loaded bundle. |
+| **Directory structure** | `backend/` (`config/`, `domain/`, `repository/`, `service/`, `web/`), `frontend/` (`pages/`, `components/`, `charts/`, `api.ts`, `types.ts`, `palette.ts`), `README.md` owning the endpoint table and verification log. |
+| **Testing** | `Probe.java` standalone JDBC probe; endpoint checks via HTTP; browser verification of filtering, sorting, paging, KPI values and chart counts. There is **no automated test suite and no CI** — every verification in this project has so far been manual and recorded in the README. |
+| **Known debt** | Hand-written `types.ts` (§5.3); paging is offset-based over 636 rows, which is fine at this size and wrong at 10⁵; the analytics service recomputes every aggregate per request instead of caching; no OpenAPI document, so no contract test. |
+| **Roadmap** | Add `Reviewed`/`Notes` columns with a PATCH endpoint so the registry doubles as the review log for the source dossiers; add an automated test suite once a second consumer exists; keep paging offset-based while the dataset is fixed. |
+| **Documentation** | Project README (endpoint table, verification log, Recent-tab rationale), the dataset record in `08-DATASETS-AND-APIS/datasets/nasa-repositories.md`, the contribution ledger `docs/contributions.md`, and this entry. |
+
+#### 7.5.1 The contribution-status model (interpretation rules)
+
+The scan answers one narrow, mechanical question: *does this repository publish contribution guidance, and is its issue tracker open?* Nothing more. The six labels are derived as follows and must never be quoted as a judgement of intent.
+
+| Status | Derivation | Count | Meaning — and what it does **not** mean |
+| --- | --- | --- | --- |
+| `open` | guide **and** code of conduct **and** issues enabled | 14 | Documented route plus community norms. |
+| `documented` | guide **and** issues enabled, no code of conduct | 135 | Documented route, no conduct policy. |
+| `silent` | **no guide found**, issues enabled | 471 | No contribution instructions in the locations inspected. **Not** proof that maintainers refuse contributions, that the project is abandoned, or that a policy is breached. |
+| `gated` | guide present, **issues disabled** | 3 | A route is documented but the tracker is closed — contact must go through the documented channel. |
+| `closed` | no guide **and** issues disabled | 13 | No public route found at all. |
+| `unscanned` | scan has not run for this row | 0 | Unknown, by construction. |
+
+Locations inspected: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, the issue-tracker flag, and — after a correction — `README.md` as a fallback. The fallback matters: 42 repositories carried contribution instructions only in their README and were misclassified `silent` by the first pass, so a guide in `README.md` is recorded as `guide_source = README.md`, not discarded.
+
+**Permanent rules for anyone extending this analysis:**
+
+1. **`silent` is this project's screening label, not a status the repository claims.** Say "classified silent by our scan", never "is a silent repository".
+2. **Never file issues in bulk.** 471 dossiers exist to prevent that: most recommend *no contact*, because a dormant project does not need a contribution guide.
+3. **Licence before process.** For an active repository with no licence, the missing licence is the substantive issue; a `CONTRIBUTING.md` request is secondary.
+4. **Do not describe GitHub's "Other" as permissive.** It is unclassified. 226 repositories sit there, 261 more report no licence at all — together 487 of 636, which is the single most important finding in the dataset.
+5. **No individual issue without inspecting that repository first.** Screening data is not evidence of anything repository-specific; each dossier states what was and was not checked.
+6. **Aggregate observations go to the policy channel**, not to individual maintainers: `HQ-SMD-SPD41@mail.nasa.gov` or the public discussion in `nasa/smd-open-science-guidelines`. NASA OIG is not an appropriate channel for a documentation gap.
+
+Per-repository output lives in `docs/issues/silent/` (README index + 471 dossiers, grouped `no-license-active` 53 / `licensed-active` 79 / `no-license-dormant` 30 / `licensed-dormant` 32 / `abandoned` 277); the ledger `docs/contributions.md` owns method and counts. Regenerate with `tools/scan_contributions.py` then `tools/generate_silent_dossiers.py`.
+
+#### 7.5.2 Frontend module map
+
+Twelve modules, one page per tab, no router, no state library. Data flows one way: page → `api.ts` → backend.
+
+| Module | Lines | Responsibility |
+| --- | --- | --- |
+| `App.tsx` | 55 | Tab state and the header; mounts exactly one page at a time (a tab switch unmounts, so each page refetches). |
+| `api.ts` | 46 | The only place `fetch` is called. Builds query strings, passes an `AbortSignal`, throws on non-2xx. |
+| `types.ts` | 141 | `Repository`, `Page<T>`, `Filters`, `Analytics`, `AnalyticsExtended` — **hand-written**, see §5.3. |
+| `palette.ts` | 150 | `registerLanguages()` (sorted stable slots), `languageChip()`, `licenseChip()`, `shortLicense()`. The single source of colour. |
+| `components/Chart.tsx` | 36 | ECharts wrapper: `option` in, resizing and `aria-label` handled once. Never import `echarts` outside this file and `charts/extra.ts`. |
+| `charts/extra.ts` | 376 | Builders for charts 13–27, kept out of the page so `StatsPage` stays readable. |
+| `pages/RegistryPage.tsx` | 245 | Table, filter controls, sort headers, paging, contribution legend. |
+| `pages/RecentPage.tsx` | 120 | The 122-day window: rows plus four KPIs. |
+| `pages/StatsPage.tsx` | 478 | 27 chart cards and 5 consolidated tables from one `/api/analytics` payload. |
+| `styles.css`, `main.tsx`, `index.html` | — | Global styles, entry point, shell. |
+
+The stylesheet is plain CSS with utility classes (`center`, `nowrap`, `chip`, `kpi`, `tableWrap`, `pager`). There is no CSS framework and no CSS-in-JS; adding one would be a separate decision, not a drive-by change.
+
+#### 7.5.3 Statistics tab — what the 27 charts actually answer
+
+The per-chart inventory is in the project README; this is the grouping, so an agent asked to "add a chart" knows which family it belongs to and which endpoint key feeds it.
+
+| Family | Charts | Question it answers |
+| --- | --- | --- |
+| Volume and coverage | 1–4, 11, 23, 24 | How much is there, and what fraction has a language or a licence? (funnel + gauges + treemap) |
+| Recency | 5–8, 13, 14, 15, 16 | What is alive, when was it last touched, and how is that activity distributed over time? (buckets, monthly/yearly series, month×year heatmap, cumulative curve) |
+| Licence | 2, 3, 10, 18, 20 | Is licensing improving or stalled, and does it correlate with age or language? |
+| Language | 4, 9, 11, 17, 19, 23 | Which languages dominate, how old are they, how many repositories each carries? (log-scaled volume vs mean age) |
+| Contribution | 25, 26, 27 | Which statuses dominate, how do they distribute across age and language? (chart 25 uses a **log axis** so `gated` = 3 stays visible beside `silent` = 471) |
+| Data quality | 21, 22 | Are the captured fields trustworthy? Age-unit mix, description-length spread |
+
+Five consolidated tables pair with the charts: elapsed time, licence, age bucket × licence, contribution × elapsed time, contribution × language. **Every table and chart total must reconcile to 636** — `check_tables.py` validates shape, and each matrix is checked by hand for row/column sums after any change. Two rules came out of building it:
+
+- A linear axis on a category with two orders of magnitude of spread hides its minority categories; use a log axis or a paired table.
+- Five tables inserted in the wrong DOM order (5, 4, 1, 2, 3) rendered plausibly enough that only a numbered title exposed it. Number every element in the title, then verify the sequence.
 ### 7.6 Cross-project integration
 
 ```mermaid
@@ -807,12 +927,12 @@ A task is done when: content exists in the correct location, conforms to convent
 | Gate | Check | Tooling (planned/current) |
 | --- | --- | --- |
 | G1 Structure | Paths conform to §4.2/§4.5; no orphan directories | Script in `05-OPEN-SOURCE-SOFTWARE/tooling-and-devops/` (Phase 1) |
-| G2 Links | No broken relative links or anchors; external links respond | `lychee` or equivalent link checker in CI |
-| G3 Markdown | Consistent headings, tables, code fences, no trailing whitespace | `markdownlint` |
+| G2 Links | No broken relative links or anchors; external links respond | `tools/check_links.py` (internal, run manually today); external check deferred to CI |
+| G3 Markdown | Consistent headings, tables, code fences, no trailing whitespace | `tools/check_tables.py` (table shape, 160 tables); `markdownlint` still absent |
 | G4 Metadata | Every content page has a status/class/verified block | Lint script |
 | G5 Sources | Every cited URL appears in `SOURCES.md` with a date | Cross-reference script |
 | G6 License | New dependencies have SPDX identifiers; copyleft flagged | Manual review + dependency report |
-| G7 Code | Tests pass; lint clean; example runs | Per-project CI |
+| G7 Code | Tests pass; lint clean; example runs | Project 05: `mvn -q package` + `tsc --noEmit` + `vite build`, run by hand. **No test suite exists** — G7 is not actually enforced for project 05 |
 | G8 Secrets | No credentials committed | Secret scan |
 | G9 Language | EN canonical present; ES mirror consistent or flagged | Manual review |
 
@@ -908,22 +1028,26 @@ Every engineering project README must state: *"Independent educational and resea
 
 ## 16. Repository State Snapshot
 
-`[VERIFIED: 2026-11-28]`
+`[VERIFIED: 2026-11-29]` — measured from the working tree, not recalled.
 
 | Item | State |
 | --- | --- |
-| Git history | Repository initialized; baseline documentation commit created |
-| Top-level directories | 11 created, each with `README.md` index |
-| Leaf directories | 54 created (`.gitkeep` placeholders) |
+| Git history | 25 commits on `main`, first `ce90b2f` (2026-11-29); 595 tracked files |
+| Top-level directories | 11 created, each with a `README.md` index |
 | Governance documents | `AI_CONTEXT.md`, `AGENTS.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `SOURCES.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md` |
-| Project specifications | 5 project READMEs with full specs; Project 05 has running code (Spring Boot + React) |
-| Visual index | `docs/index.html` (English) + `docs/index.es.html` (Spanish mirror) — snapshots of this document; `AI_CONTEXT.md` remains canonical |
-| Source dossiers | `docs/sources/` — per-source detail pages; `s6-nasa-github.html` is the first, expanding `SOURCES.md` S6 |
-| Code | None yet (Phase 1 is documentation-only) |
-| Verified sources | 13 primary + 8 open-source components recorded in `SOURCES.md` |
-| Continuous integration | Not configured yet (Phase 2) |
-| License | Not selected (Q1) |
-| Next action | Phase 1 content: discipline overview pages, glossary expansion, source re-verification cadence |
+| Project specifications | 5 project READMEs with full specs; **only Project 05 has code** |
+| Code | Project 05 only: Spring Boot backend (~10 classes) + React/TypeScript frontend (12 modules, 3 pages) |
+| Visual index | `docs/index.html` (English) + `docs/index.es.html` (Spanish mirror) — snapshots of this document; `AI_CONTEXT.md` remains canonical and wins on conflict |
+| Source dossiers | `docs/sources/s6-nasa-github.html` — the only dossier so far, expanding `SOURCES.md` S6 |
+| Repository dossiers | `docs/issues/silent/` — 1 index + 471 per-repository screening dossiers |
+| Registry dataset | 636 rows × 25 columns; 44 distinct languages; 487 with no usable licence (261 unspecified + 226 "Other") |
+| Contribution scan | open 14 · documented 135 · silent 471 · gated 3 · closed 13 · unscanned 0 |
+| Analytics | 27 ECharts charts, 5 consolidated cross-tab tables, all totals reconciling to 636 |
+| Validation tooling | `check_links.py` (internal links), `check_tables.py` (160 Markdown tables), 4 generation scripts |
+| Automated tests | **None.** No unit tests, no integration tests, no CI. All verification is manual and recorded in the project README |
+| Continuous integration | Not configured (Phase 2) |
+| License | Not selected (Q1) — still blocking external reuse of this repository's own content |
+| Next action | Project 05 debt (§7.5) or Phase 1 content: discipline overview pages, glossary expansion, source re-verification cadence |
 
 ---
 
@@ -939,7 +1063,7 @@ Every engineering project README must state: *"Independent educational and resea
 
 **Tecnologías.** Java 17+ y Spring Boot, Python y FastAPI; React, TypeScript y Three.js; PyTorch, Hugging Face, aprendizaje automático y detección de anomalías; Kafka, Spark; PostgreSQL, TimescaleDB, MongoDB; AWS, Azure, GCP; Orekit, OpenRocket, CesiumJS.
 
-**Proyectos.** (1) Control de Misión Aeroespacial (Spring Boot, React, Kafka, PostgreSQL); (2) Rastreador de la Constelación Starlink (Python, datos orbitales públicos, visualización 3D); (3) Analizador de Telemetría con IA (detección de anomalías y analítica predictiva); (4) Gemelo Digital de Cohete (física, trayectorias, visualización). Son proyectos educativos independientes, **no** sistemas oficiales de SpaceX.
+**Proyectos.** (1) Control de Misión Aeroespacial (Spring Boot, React, Kafka, PostgreSQL); (2) Rastreador de la Constelación Starlink (Python, datos orbitales públicos, visualización 3D); (3) Analizador de Telemetría con IA (detección de anomalías y analítica predictiva); (4) Gemelo Digital de Cohete (física, trayectorias, visualización); (5) Registro de Repositorios NASA — el único con código en ejecución: base MS Access de 636 repositorios consultada por un backend Spring Boot y un frontend React/TypeScript con tres pestañas (Registro, Recientes 4 meses, Estadísticas con 27 gráficos ECharts y 5 tablas consolidadas). Son proyectos educativos independientes, **no** sistemas oficiales de SpaceX ni de la NASA.
 
 **Fases.** 1) Base de conocimiento · 2) Ingeniería de datos · 3) IA aeroespacial · 4) Laboratorio de simulación · 5) Plataforma aeroespacial.
 
@@ -967,7 +1091,13 @@ Minimum validation before reporting completion:
 python tools/check_links.py
 python tools/check_tables.py
 
-# per-project (when code exists)
+# project 05 — the only project with code today
+cd 09-ENGINEERING-PROJECTS/05-nasa-repository-registry/backend
+mvn -q -DskipTests package && java -jar target/*.jar      # :8080
+cd ../frontend && npm ci && npx tsc --noEmit && npx vite  # :5173
+curl -s "localhost:8080/api/repositories?recent_days=122&size=1" | head -c 200
+
+# per-project (when they gain code)
 cd 09-ENGINEERING-PROJECTS/01-aerospace-mission-control && ./mvnw -q test
 cd 09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker && pytest -q
 ```
@@ -981,5 +1111,10 @@ cd 09-ENGINEERING-PROJECTS/02-starlink-constellation-tracker && pytest -q
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0 | 2026-11-28 | Initial foundational context: vision, classification, architecture, stack, verified sources (including the `github.com/SpaceX` correction), four project specs, roadmap, language policy, AI rules, risks, open questions. |
+| 1.1 | 2026-11-29 | Visual documentation layer (`docs/index.html` + Spanish mirror, S6 source dossier), light theme, per-source description rows. |
+| 1.2 | 2026-11-29 | Registry dataset: 636-repository MS Access inventory, `nasa_github_repositories` table, generation tooling. |
+| 1.3 | 2026-11-29 | Project 05 becomes real code: Spring Boot + UCanAccess backend, React frontend, 27-chart statistics tab, MS Access rules in §5.6, frontend conventions in §5.3.1. |
+| 1.4 | 2026-11-29 | Contribution-status model (§7.5.1): scan method, six-status derivation, interpretation rules, 42-repository README-fallback correction, 471 per-repository dossiers, contribution analytics. |
+| 1.5 | 2026-11-29 | Recent-window tab (four months, 122 days from the snapshot), `recent_days` parameter, KPI-scoping rule, analytics inventory (§7.5.2), state snapshot refreshed to measured values. |
 
 **Maintenance contract:** this document is updated in the same pull request as the change it describes. A stale `AI_CONTEXT.md` is treated as a defect, not a backlog item.

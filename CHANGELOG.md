@@ -1,3 +1,5 @@
+### Changed
+- `AI_CONTEXT.md` revised to v1.5: Project 05 documented as implemented (three tabs, 27 charts, endpoints, module map), the contribution-status model and its six interpretation rules (§7.5.1), MS Access operational rules (§5.6), frontend conventions distilled from real defects (§5.3.1), analytics grouping (§7.5.3), directory tree with `docs/`, `tools/` and `db/`, and a measured state snapshot (25 commits, 595 files, 487/636 without a usable licence, no automated tests). Appendix B now carries the Project 05 run commands.
 # CHANGELOG.md
 
 All notable changes to this repository are recorded here.
@@ -8,6 +10,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ---
 
 ## [Unreleased]
+
+### Changed
+- `AI_CONTEXT.md` revised to v1.5: Project 05 documented as implemented (three tabs, 27 charts, endpoints, module map), the contribution-status model and its six interpretation rules (§7.5.1), MS Access operational rules (§5.6), frontend conventions distilled from real defects (§5.3.1), analytics grouping (§7.5.3), directory tree with `docs/`, `tools/` and `db/`, and a measured state snapshot (25 commits, 595 files, 487/636 without a usable licence, no automated tests). Appendix B now carries the Project 05 run commands.
 
 ### Fixed
 - Contribution scan under-reported: it probed only CONTRIBUTING.md, CODE_OF_CONDUCT.md and GOVERNANCE.md, so 42 repositories that document contributions in their README were labelled `silent`. A 40-repository sample showed 15 % of them mention contributions there (nasa/astrobee, nasa/XPlaneConnect, nasa/apod-api, nasa/stitchee). The scanner now reads README.md when CONTRIBUTING.md is absent and records the location in a new `guide_source` column. Recomputed: open 12 → 14, documented 95 → 135, silent 513 → 471; guide found in CONTRIBUTING.md 110, README.md 42, nowhere 484.
