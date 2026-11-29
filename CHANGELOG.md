@@ -1,5 +1,3 @@
-### Changed
-- `AI_CONTEXT.md` revised to v1.5: Project 05 documented as implemented (three tabs, 27 charts, endpoints, module map), the contribution-status model and its six interpretation rules (§7.5.1), MS Access operational rules (§5.6), frontend conventions distilled from real defects (§5.3.1), analytics grouping (§7.5.3), directory tree with `docs/`, `tools/` and `db/`, and a measured state snapshot (25 commits, 595 files, 487/636 without a usable licence, no automated tests). Appendix B now carries the Project 05 run commands.
 # CHANGELOG.md
 
 All notable changes to this repository are recorded here.
