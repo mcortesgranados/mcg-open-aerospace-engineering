@@ -33,9 +33,10 @@ code {
 }
 
 .shell {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 22px 20px 40px;
+  /* full-bleed: no centring margin, minimal gutter */
+  max-width: none;
+  margin: 0;
+  padding: 4px 6px 24px;
   background: var(--panel);
   min-height: 100vh;
 }
@@ -123,7 +124,7 @@ td a:hover { text-decoration: underline; }
 .note { margin-top: 18px; color: var(--muted); font-size: 0.86em; max-width: 90ch; }
 
 @media (max-width: 720px) {
-  .shell { padding: 16px 12px 32px; }
+  .shell { padding: 4px 6px 20px; }
   h1 { font-size: 24px; }
   .controls .search { flex-basis: 100%; }
 }
