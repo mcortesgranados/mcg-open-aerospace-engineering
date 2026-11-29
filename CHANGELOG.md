@@ -28,6 +28,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - The project README's chart table stopped at 12 rows; charts 13-24 had been implemented and logged but never tabulated. Rows 13-26 are now documented.
 
 ### Added
+- `recent_days` filter on `GET /api/repositories` (Java-side age conversion, since age is stored as a magnitude plus a unit) and a third tab, "Recent (4 months)": 209 of 636 repositories pushed within 122 days of the snapshot, newest first, 50 per page, with window-scoped KPIs (209 · 33 % · 10 open in the window · 122 days).
+
+### Fixed
+- The Recent tab's "open to contributions" KPI was computed from the visible page, so it changed as you paged while its neighbours described the whole window. It now issues its own request with the same `recent_days` filter and reads the total — verified constant at 10 across pages 1 and 2.
+
+### Added
 - `tools/generate_silent_dossiers.py` and `docs/issues/silent/`: 471 screening dossiers, one per silent repository, plus an index. Each states why the repository is silent, what is particular about it, whether an issue is worth filing, and a paste-ready draft when it is. Buckets: no-license-active 53, licensed-active 79, no-license-dormant 30, licensed-dormant 32, abandoned 277 — only 132 are worth an issue at all, and 277 are explicitly "do not file".
 
 ### Fixed

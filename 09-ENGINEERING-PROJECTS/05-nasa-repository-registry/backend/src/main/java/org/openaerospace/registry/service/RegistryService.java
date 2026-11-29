@@ -29,7 +29,8 @@ public class RegistryService {
     }
 
     public PageResponse<RepositoryRecord> search(String q, String language, String license,
-                                                 String ageUnit, String contributionStatus, String sort, String dir,
+                                                 String ageUnit, String contributionStatus, Integer recentDays,
+                                                 String sort, String dir,
                                                  int page, int size) {
         List<String> where = new ArrayList<>();
         List<Object> params = new ArrayList<>();
@@ -68,6 +69,13 @@ public class RegistryService {
 
         List<RepositoryRecord> rows = repository.find(String.join(" AND ", where), params, orderBy);
 
+        // Age is stored as a magnitude plus a unit, so "within N days" is not a SQL
+        // predicate; it is applied here, where the conversion is explicit.
+        if (recentDays != null && recentDays > 0) {
+            int limit = recentDays;
+            rows = rows.stream().filter(r -> ageInDays(r) <= limit).toList();
+        }
+
         int safeSize = Math.max(1, Math.min(size, 200));
         int safePage = Math.max(0, page);
         long total = rows.size();
@@ -75,6 +83,20 @@ public class RegistryService {
         int to = Math.min(from + safeSize, rows.size());
 
         return PageResponse.of(rows.subList(from, to), safePage, safeSize, total);
+    }
+
+    /** Age converted to days; unknown units fall out of any recent window. */
+    private static double ageInDays(RepositoryRecord r) {
+        double value = r.ageValue();
+        return switch (r.ageUnit() == null ? "" : r.ageUnit()) {
+            case "minutes" -> value / 1440.0;
+            case "hours" -> value / 24.0;
+            case "days" -> value;
+            case "weeks" -> value * 7;
+            case "months" -> value * 30.44;
+            case "years" -> value * 365.25;
+            default -> Double.MAX_VALUE;
+        };
     }
 
     public Map<String, Object> filters() {

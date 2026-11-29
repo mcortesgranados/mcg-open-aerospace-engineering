@@ -40,7 +40,7 @@ flowchart LR
 | Endpoint | Parameters | Returns |
 | --- | --- | --- |
 | `GET /` | — | HTML landing page: what the service is, the three endpoints, and why `/api/...` is the real surface |
-| `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `contribution_status`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
+| `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `contribution_status`, `recent_days`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
 | `GET /api/filters` | — | distinct `languages`, `licenses`, `age_units` |
 | `GET /api/stats` | — | totals, missing-language / missing-license counts, top-10 groupings |
 | `GET /api/analytics` | — | consolidated aggregates for the Statistics tab: totals with coverage percentages, all languages/licenses/age units, age buckets, 24-month push history, 12 most/least recent, mean age by language, license split per bucket |
@@ -159,6 +159,25 @@ The same definitions are published in the app, below the table, as six cards wit
 chip never depends on reading the source of the scanner.
 `nasa/fprime` scores 4/4; `nasa/opera-sds-pcm` is `closed`. Shortlist and reasoning:
 [`docs/contributions.md`](../../docs/contributions.md).
+
+## 4e. Recent tab — four months
+
+A third tab lists every repository pushed within **122 days** of the snapshot (four months at 30.44 days
+each): **209 of 636**, newest first, 50 per page.
+
+| Metric | Value |
+| --- | --- |
+| In the window | 209 (32.9 % of the capture) |
+| Pushed in the last 30 days | 125 |
+| Open to contributions in the same window | 10 |
+
+The window is measured against `captured_on`, not against today. The registry is a fixed capture of
+`last_pushed`, so a rolling window would quietly empty itself as real time passed with no new data; the tab
+states the snapshot date next to the window instead.
+
+The KPI strip mixes two scopes on purpose and says so: 209 / 33 % / 122 days describe the window, while the
+"open to contributions" figure is fetched separately with the same `recent_days` filter — an earlier version
+counted only the visible page and changed value as you paged.
 
 ## 5. Run
 

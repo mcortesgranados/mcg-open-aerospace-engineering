@@ -1,10 +1,11 @@
 import { lazy, Suspense, useState } from 'react'
+import RecentPage from './pages/RecentPage'
 import RegistryPage from './pages/RegistryPage'
 // ECharts is ~1 MB; loading it only when the Statistics tab opens keeps the
 // registry view fast on a cold start.
 const StatsPage = lazy(() => import('./pages/StatsPage'))
 
-type Tab = 'registry' | 'stats'
+type Tab = 'registry' | 'recent' | 'stats'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('registry')
@@ -31,6 +32,14 @@ export default function App() {
           </button>
           <button
             role="tab"
+            aria-selected={tab === 'recent'}
+            className={tab === 'recent' ? 'tab active' : 'tab'}
+            onClick={() => setTab('recent')}
+          >
+            Recent (4 months)
+          </button>
+          <button
+            role="tab"
             aria-selected={tab === 'stats'}
             className={tab === 'stats' ? 'tab active' : 'tab'}
             onClick={() => setTab('stats')}
@@ -41,7 +50,9 @@ export default function App() {
       </header>
 
       <Suspense fallback={<p className="snapshot">Loading charts…</p>}>
-        {tab === 'registry' ? <RegistryPage /> : <StatsPage />}
+        {tab === 'registry' && <RegistryPage />}
+        {tab === 'recent' && <RecentPage />}
+        {tab === 'stats' && <StatsPage />}
       </Suspense>
     </div>
   )
