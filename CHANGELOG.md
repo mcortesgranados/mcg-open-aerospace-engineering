@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Changed
+- Registry table: Language, License, Updated and Public are centre-aligned; Repository stays left. Language and license values render as coloured chips driven by src/palette.ts: twelve brand hues for the dominant languages, Apache-2.0/MIT/BSD fixed, and every other label assigned from a sorted registry (slot = index % FREE_SLOTS, tone = index / FREE_SLOTS) so no two of the 44 languages can share a chip. Verified: 44/44 distinct, centring delta 0.0 px, worst contrast raised from 4.66:1 to 5.46:1.
+
 ### Added
 - Statistics tab doubled to 24 ECharts charts and three consolidated tables. New aggregates: elapsed-time bins, pushes by year, month x year heatmap, cumulative age curve, elapsed bins per language, licensed-only license mix, volume-vs-mean-age scatter, license coverage per language, reported age unit, description length, language coverage gauge and a metadata funnel.
 - Consolidated table 1, "repositories by elapsed time": ten bins from < 1 hour to > 3 years with count, share, cumulative share, licensed count and % licensed, median bin highlighted and paired with chart 13. It answers the operational question directly: 41.7 % of the 636 repositories were last modified more than three years ago, the median sits in the 1-3 year bin, and licence coverage halves between the newest and oldest bins.

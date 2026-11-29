@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { fetchFilters, fetchRepositories, fetchStats } from '../api'
+import { languageChip, licenseChip, registerLanguages, shortLicense } from '../palette'
 import type { AgeUnit, Filters, Page, Repository, SortKey, Stats } from '../types'
 
 const PAGE_SIZES = [10, 25, 50, 100]
@@ -38,6 +39,7 @@ export default function RegistryPage() {
       .then(([f, s]) => {
         setFilters(f)
         setStats(s)
+        registerLanguages(f.languages)
       })
       .catch((e: unknown) => {
         if ((e as Error).name !== 'AbortError') setError(String((e as Error).message))
@@ -133,10 +135,10 @@ export default function RegistryPage() {
           <thead>
             <tr>
               <th className="sortable" onClick={() => toggleSort('name')}>Repository{arrow('name')}</th>
-              <th className="sortable" onClick={() => toggleSort('language')}>Language{arrow('language')}</th>
-              <th className="sortable" onClick={() => toggleSort('license')}>License{arrow('license')}</th>
-              <th className="sortable nowrap" onClick={() => toggleSort('pushed')}>Updated{arrow('pushed')}</th>
-              <th className="nowrap">Public</th>
+              <th className="sortable center" onClick={() => toggleSort('language')}>Language{arrow('language')}</th>
+              <th className="sortable center" onClick={() => toggleSort('license')}>License{arrow('license')}</th>
+              <th className="sortable nowrap center" onClick={() => toggleSort('pushed')}>Updated{arrow('pushed')}</th>
+              <th className="nowrap center">Public</th>
             </tr>
           </thead>
           <tbody>
@@ -146,18 +148,14 @@ export default function RegistryPage() {
                   <a href={r.url} target="_blank" rel="noreferrer">{r.repo_name}</a>
                   {r.description && <div className="desc">{r.description}</div>}
                 </td>
-                <td><span className="chip">{r.language}</span></td>
-                <td>
-                  <span className={r.license === 'Not specified' ? 'chip warn' : 'chip'}>
-                    {r.license === 'Apache License 2.0' ? 'Apache-2.0' : r.license === 'MIT License' ? 'MIT' : r.license}
-                  </span>
-                </td>
-                <td className="nowrap age">{r.age_value} {r.age_unit}</td>
-                <td className="nowrap">{r.is_public ? 'Yes' : 'No'}</td>
+                <td className="center"><span className="chip" style={languageChip(r.language)}>{r.language}</span></td>
+                <td className="center"><span className="chip" style={licenseChip(r.license)}>{shortLicense(r.license)}</span></td>
+                <td className="nowrap age center">{r.age_value} {r.age_unit}</td>
+                <td className="nowrap center">{r.is_public ? 'Yes' : 'No'}</td>
               </tr>
             ))}
             {page && page.items.length === 0 && (
-              <tr><td colSpan={5} className="empty">No repositories match these filters.</td></tr>
+              <tr><td colSpan={5} className="empty center">No repositories match these filters.</td></tr>
             )}
           </tbody>
         </table>

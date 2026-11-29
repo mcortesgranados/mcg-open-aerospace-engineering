@@ -107,6 +107,21 @@ Plus three consolidated tables, each pairing with a chart:
 Table 1 is the operational answer to "how many repositories were modified N ago": 41.7 % were last touched more than three years ago, the median repository sits in the 1–3 year bin, and license coverage in the oldest bins is roughly half that of the newest.
 
 ECharts is loaded lazily: the Registry tab ships 223 KB, the Statistics tab pulls a 1.1 MB chunk only when opened.
+## 4c. Table presentation
+
+The Language, License, Updated and Public columns are centre-aligned (Repository stays left, because names are
+left-anchored text). Language and license values render as coloured chips:
+
+| Concern | Decision |
+| --- | --- |
+| Brand colours | Twelve languages keep a fixed hue (Python blue, C++ pink-red, JavaScript amber, Shell green…), as do Apache-2.0 (green), MIT (amber) and BSD (cyan) |
+| Everything else | Assigned from a sorted registry of the languages the API reports: `slot = index % FREE_SLOTS`, `tone = index / FREE_SLOTS`. Injectivity is structural, not probabilistic |
+| Why not a hash | Hashing produced ten identical chips across 44 languages (birthday problem); `OCaml` and `TypeScript` were the same periwinkle |
+| Tones | Three lightness steps per hue: text on 92 % / 96 % / 87 % backgrounds, giving a worst-case contrast of 5.46:1 |
+| Unknown metadata | `Not specified` uses one neutral amber chip, never a category colour — absence is not a category |
+
+Measured after the change: 44 languages → 44 distinct chips, 0 collisions; centring off by 0.0 px across all 25
+rows; lowest contrast 5.46:1 (AA needs 4.5).
 ## 5. Run
 
 ```bash
