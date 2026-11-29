@@ -128,3 +128,66 @@ td a:hover { text-decoration: underline; }
   h1 { font-size: 24px; }
   .controls .search { flex-basis: 100%; }
 }
+
+/* ---------- Tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.tab {
+  font: inherit;
+  font-weight: 600;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px 6px 0 0;
+}
+.tab:hover { color: var(--blue); background: #f4f9ff; }
+.tab.active {
+  color: var(--blue);
+  border-bottom-color: var(--blue);
+  background: #fff;
+}
+.tab:focus-visible { outline: 2px solid #64b5f6; outline-offset: -2px; }
+
+.snapshot { margin: 10px 0 0; color: var(--muted); font-size: 0.88em; }
+
+/* ---------- Charts ---------- */
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.chartCard {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px 8px;
+  background: var(--panel);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+}
+.chartCard h3 { margin: 0; color: var(--purple); font-size: 14px; }
+.chartCard .hint { margin: 2px 0 6px; color: var(--muted); font-size: 0.82em; }
+
+h2.sub {
+  color: var(--green);
+  font-size: 15px;
+  margin: 22px 0 8px;
+  letter-spacing: 0.01em;
+}
+
+td.right, th.right { text-align: right; }
+td.num { font-variant-numeric: tabular-nums; color: #455a64; }
+.bar {
+  display: block;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #1565c0, #2e7d32);
+  min-width: 2px;
+}

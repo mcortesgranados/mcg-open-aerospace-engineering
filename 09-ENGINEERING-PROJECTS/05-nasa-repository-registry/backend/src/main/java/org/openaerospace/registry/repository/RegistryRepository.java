@@ -57,6 +57,11 @@ public class RegistryRepository {
         return jdbc.query(sql, MAPPER, params.toArray());
     }
 
+    /** Every row, unfiltered. Used by the analytics aggregation. */
+    public List<RepositoryRecord> findAll() {
+        return jdbc.query("SELECT " + SELECT_COLUMNS + " FROM " + TABLE, MAPPER);
+    }
+
     /** Total rows in the table, ignoring filters. */
     public long countAll() {
         Long n = jdbc.queryForObject("SELECT COUNT(*) FROM " + TABLE, Long.class);

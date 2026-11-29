@@ -43,6 +43,7 @@ flowchart LR
 | `GET /api/repositories` | `q`, `language`, `license`, `age_unit`, `sort` (`pushed`\|`name`\|`language`\|`license`\|`owner`), `dir` (`asc`\|`desc`), `page`, `size` (≤200) | `{ items[], page, size, total, total_pages }` |
 | `GET /api/filters` | — | distinct `languages`, `licenses`, `age_units` |
 | `GET /api/stats` | — | totals, missing-language / missing-license counts, top-10 groupings |
+| `GET /api/analytics` | — | consolidated aggregates for the Statistics tab: totals with coverage percentages, all languages/licenses/age units, age buckets, 24-month push history, 12 most/least recent, mean age by language, license split per bucket |
 
 ```bash
 curl "http://localhost:8080/api/repositories?language=Python&sort=name&dir=asc&size=3"
@@ -65,12 +66,39 @@ Sort keys are whitelisted (unknown values fall back to `pushed`), so the sort co
 │       ├── domain/{RepositoryRecord,PageResponse}.java
 │       ├── repository/RegistryRepository.java
 │       ├── service/RegistryService.java
-│       └── web/RegistryController.java
+│       ├── service/AnalyticsService.java
+│       └── web/{RegistryController,LandingController}.java
 └── frontend/                         # React 19 + TypeScript + Vite
     ├── vite.config.ts                # /api proxied to :8080
-    └── src/{App.tsx,api.ts,types.ts,styles.css}
+    └── src/
+        ├── App.tsx                 # tab shell (Registry | Statistics)
+        ├── pages/{RegistryPage,StatsPage}.tsx
+        ├── components/Chart.tsx    # ECharts wrapper (init/resize/dispose)
+        └── {api.ts,types.ts,styles.css}
 ```
 
+## 4b. Statistics tab (12 charts)
+
+`/api/analytics` returns one consolidated payload; the tab renders it without further client-side joins.
+
+| # | Chart | Type | Source field |
+| --- | --- | --- | --- |
+| 1 | Language distribution (top 15 of 46) | vertical bar | `by_language` |
+| 2 | License distribution (9 labels) | doughnut | `by_license` |
+| 3 | License coverage | doughnut | `totals.with_license` |
+| 4 | Language coverage | doughnut | `totals.with_language` |
+| 5 | Age buckets (6 bins) | bar with labels | `age_buckets` |
+| 6 | Pushes per month, 24 months | area line | `pushes_by_month` |
+| 7 | Most recently pushed (12) | horizontal bar | `recent` |
+| 8 | Least recently pushed (12) | horizontal bar | `oldest` |
+| 9 | Mean age by language (≥5 repos) | horizontal bar | `mean_age_days_by_language` |
+| 10 | License status per age bucket | stacked bar | `license_by_age_bucket` |
+| 11 | Language treemap | treemap | `by_language` |
+| 12 | License coverage gauge | gauge | `totals.license_coverage_pct` |
+
+Plus two consolidated tables: **A** — every license label with count, share and a distribution bar; **B** — age bucket × licensed/unlicensed with percentage. Both sum to 636, which is the check that the aggregation did not drop rows.
+
+ECharts is loaded lazily: the Registry tab ships 223 KB, the Statistics tab pulls a 1.1 MB chunk only when opened.
 ## 5. Run
 
 ```bash
@@ -102,6 +130,11 @@ cd ../frontend && npm install && npm run dev
 | Console | no JS errors, every `/api/*` call 200 |
 | Layout | 1280 px: `scrollWidth == innerWidth`, zero clipped cells |
 | `GET /` | 200, styled landing page; `/api/nope` still 404 (JSON for clients, whitelabel for browsers) |
+| `/api/analytics` | 636 rows; 375 licensed (59.0%), 528 with language (83.0%), mean age 1095.5 days |
+| Statistics tab | 12 canvases, 0 blank, no ECharts console warnings; 12 again after leaving and re-entering |
+| Tables A and B | license counts and bucket counts both sum to 636 |
+| Resize 1280 → 700 px | grid collapses to one column; canvas backing store follows CSS width (658 px), no overflow, 0 clipped nodes |
+| Tab switch | returning to Registry unmounts the charts (0 canvases), table and filters still work |
 
 `Probe.java` exists because the JDBC step is the one that cannot be reasoned about: it isolates whether
 UCanAccess can open the file and what the column names look like, before any Spring code runs.

@@ -2,6 +2,7 @@ package org.openaerospace.registry.web;
 
 import org.openaerospace.registry.domain.PageResponse;
 import org.openaerospace.registry.domain.RepositoryRecord;
+import org.openaerospace.registry.service.AnalyticsService;
 import org.openaerospace.registry.service.RegistryService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,9 +16,11 @@ import java.util.Map;
 public class RegistryController {
 
     private final RegistryService service;
+    private final AnalyticsService analytics;
 
-    public RegistryController(RegistryService service) {
+    public RegistryController(RegistryService service, AnalyticsService analytics) {
         this.service = service;
+        this.analytics = analytics;
     }
 
     /**
@@ -37,6 +40,12 @@ public class RegistryController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "25") int size) {
         return service.search(q, language, license, ageUnit, sort, dir, page, size);
+    }
+
+    /** Consolidated aggregates for the statistics view. */
+    @GetMapping("/analytics")
+    public Map<String, Object> analytics() {
+        return analytics.analytics();
     }
 
     @GetMapping("/filters")
