@@ -9,6 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Added
+- `docs/sources/s6-nasa-github.html`: first per-source dossier. Expands register entry S6 (NASA on GitHub) into nine sections — at-a-glance record, why the source qualifies, seven individually verified repositories with licenses and activity, the license-detection trap (NOASSERTION vs Apache-2.0 vs NOSA 1.3), the GitHub-versus-Software-Catalog distinction, a six-step adoption checklist, handling rules, limitations and the request-by-request verification log.
+- Index sources table: S6 links to its dossier and carries a `dossier` chip.
+- Sidebar and chip contrast raised to WCAG AA (`.warn` text `#a33d00`, micro-labels `#546e7a`).
+
 ### Changed
 - Verified-sources register: each of the 13 entries now carries a full-width description row (`colspan="5"`, 450–513 characters) stating what the source is, what it is used for in this repository, and the handling constraint that follows from its class and license.
 - Traceability tints moved from positional (`nth-child`) to semantic group classes (`g-spacex`, `g-nasa-docs`, `g-nasa-data`, `g-community`, `g-esa`, `g-jpl`), so inserting rows no longer shifts the colour mapping.

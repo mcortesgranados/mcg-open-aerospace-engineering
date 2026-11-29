@@ -904,6 +904,7 @@ Every engineering project README must state: *"Independent educational and resea
 | Governance documents | `AI_CONTEXT.md`, `AGENTS.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `SOURCES.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `README.md` |
 | Project specifications | 4 project READMEs with full specs |
 | Visual index | `docs/index.html` (English) + `docs/index.es.html` (Spanish mirror) — snapshots of this document; `AI_CONTEXT.md` remains canonical |
+| Source dossiers | `docs/sources/` — per-source detail pages; `s6-nasa-github.html` is the first, expanding `SOURCES.md` S6 |
 | Code | None yet (Phase 1 is documentation-only) |
 | Verified sources | 13 primary + 8 open-source components recorded in `SOURCES.md` |
 | Continuous integration | Not configured yet (Phase 2) |

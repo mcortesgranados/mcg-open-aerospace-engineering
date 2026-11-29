@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S6 · NASA on GitHub — source dossier</title>
+<meta name="description" content="Detailed dossier for source S6 of Open Aerospace Engineering: the NASA GitHub organisation, its licensing model, verified repositories, and the rules for adopting code from it.">
+<style>
+  :root{
+    --bg:#fafbfc; --panel:#fff; --line:#e0e0e0; --line-soft:#eceff1; --text:#23272f;
+    --muted:#5f6b7a; --blue:#1565c0; --blue-dark:#0d47a1; --green:#2e7d32;
+    --purple:#7b1fa2; --orange:#ef6c00; --note-bg:#e3f2fd; --note-line:#1976d2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.6;
+  }
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid #64b5f6;outline-offset:2px;border-radius:3px}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+  aside{
+    position:sticky;top:0;align-self:start;height:100vh;overflow-y:auto;
+    padding:22px 16px 28px;background:var(--panel);border-right:1px solid var(--line);
+  }
+  main{max-width:none;min-width:0;margin:0;padding:16px 20px 48px;background:var(--panel)}
+
+  /* ---------- Sidebar ---------- */
+  .brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+  .brand strong{display:block;color:var(--blue);font-size:14.5px;line-height:1.3;font-weight:700}
+  .brand small{color:#546e7a;font-size:11.5px;letter-spacing:.03em}
+  aside nav{margin-top:20px;display:flex;flex-direction:column;gap:1px}
+  aside nav span.navlabel{
+    padding:0 10px 8px;color:#546e7a;font-size:10.5px;font-weight:700;
+    letter-spacing:.12em;text-transform:uppercase;
+  }
+  aside nav a{
+    padding:6px 10px;border-radius:5px;border-left:3px solid transparent;
+    color:#37474f;font-size:13.5px;
+  }
+  aside nav a:hover{background:var(--note-bg);color:var(--blue-dark);border-left-color:var(--blue);text-decoration:none}
+  aside .meta{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:#546e7a;font-size:11.5px;line-height:1.8}
+  aside .meta code{font-size:11px}
+
+  /* ---------- Typography ---------- */
+  h1{color:var(--blue);font-size:clamp(28px,3.6vw,38px);line-height:1.18;letter-spacing:-.01em;margin:10px 0 12px}
+  h2{color:var(--green);font-size:21px;line-height:1.3;margin:32px 0 8px}
+  h3{color:var(--purple);font-size:16px;line-height:1.35;margin:24px 0 6px}
+  h4{color:#6a1b9a;font-size:12.5px;margin:14px 0 6px;letter-spacing:.06em;text-transform:uppercase}
+  p{margin:0 0 10px}
+  .eyebrow{color:var(--blue);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .lead{max-width:78ch;color:#37474f;font-size:17px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  .right{text-align:right}
+  .nowrap{white-space:nowrap}
+  section{padding:26px 0;border-top:1px solid var(--line-soft)}
+  section:first-of-type{border-top:0;padding-top:8px}
+  .sec-head{margin-bottom:14px}
+  .sec-head p{max-width:92ch;color:var(--muted);font-size:14.5px;margin:0}
+  h3.sub{color:var(--purple);font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin:18px 0 6px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    margin:14px 0 6px;padding:26px 28px 22px;border:1px solid #c5d8ec;border-radius:10px;
+    background:linear-gradient(135deg,#f8fbff,#f7fcf8);box-shadow:0 6px 18px rgba(21,101,192,.08);
+  }
+  .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+  .orbit{flex:0 0 96px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+
+  /* ---------- Tags / chips ---------- */
+  .chip{
+    display:inline-block;padding:3px 8px;border-radius:4px;border:0;
+    background:var(--note-bg);color:var(--blue);font-size:.82em;font-weight:600;
+    line-height:1.6;white-space:nowrap;
+  }
+  .ok{background:#e8f5e9;color:#1b5e20}
+  .warn{background:#fff8e1;color:#a33d00}
+  .info{background:var(--note-bg);color:var(--blue-dark)}
+  .neutral{background:#eceff1;color:#455a64}
+  a.chip:hover{text-decoration:none;filter:brightness(.96)}
+  .langlink{padding:4px 10px}
+
+  /* ---------- KPI grid ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:20px}
+  .kpi{
+    padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    box-shadow:0 3px 8px rgba(0,0,0,.04);
+  }
+  .kpi b{display:block;color:var(--blue);font-size:24px;line-height:1.15;letter-spacing:-.01em}
+  .kpi span{display:block;margin-top:2px;color:var(--muted);font-size:11.5px}
+
+  /* ---------- Notes and callouts ---------- */
+  .note{
+    margin:18px 0;padding:16px 20px;border-left:4px solid var(--note-line);
+    border-radius:7px;background:var(--note-bg);
+  }
+  .note ul{list-style:disc inside;margin:0;padding-left:1.2em}
+  .note li{margin-bottom:3px;line-height:1.35}
+  .note p{margin:0 0 6px;line-height:1.5}
+  .note p:last-child{margin-bottom:0}
+  .callout{
+    margin:18px 0;padding:12px 18px;border-left:4px solid #fbc02d;
+    border-radius:5px;background:#fffde7;
+  }
+  .callout strong{color:#8d6e00}
+
+  /* ---------- Tables ---------- */
+  .table-wrap{max-width:100%;overflow-x:auto;border:1px solid #ccc;border-radius:8px;background:var(--panel)}
+  table{width:100%;border-collapse:collapse;font-size:.93em}
+  th{
+    padding:6px;border:1px solid #ccc;background:#f6f8fa;
+    color:var(--blue);font-size:.86em;font-weight:700;text-align:left;white-space:nowrap;
+  }
+  td{padding:6px;border:1px solid #ccc;vertical-align:top}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;color:#455a64}
+
+  /* Shared table interaction: coloured row marker plus full-row hover */
+  table tbody tr{transition:background .15s ease,box-shadow .15s ease}
+  table tbody tr td:first-child::before{content:'🔹 '}
+  table tbody tr:nth-child(4n+1) td:first-child{background:#e8f5e9;border-left:5px solid var(--green)}
+  table tbody tr:nth-child(4n+2) td:first-child{background:var(--note-bg);border-left:5px solid var(--blue)}
+  table tbody tr:nth-child(4n+3) td:first-child{background:#fff3e0;border-left:5px solid var(--orange)}
+  table tbody tr:nth-child(4n) td:first-child{background:#f3e5f5;border-left:5px solid var(--purple)}
+  table tbody tr:hover td,table tbody tr:focus-within td{background:#dff3ff !important}
+  table tbody tr:hover,table tbody tr:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+
+  /* Traceability variant (used by the verified-sources register) */
+  .traceability{border:2px solid #90caf9;border-radius:9px;padding:6px;background:linear-gradient(135deg,#f8fbff,#f7fcf8)}
+  .traceability th,.traceability td{padding:10px}
+  .traceability th{background:linear-gradient(135deg,var(--blue),var(--green));border-color:var(--blue-dark);color:#fff}
+  .traceability tbody tr{transition:background .15s ease,box-shadow .15s ease}
+  .traceability tbody tr:hover td,.traceability tbody tr:focus-within td{background:#dff3ff !important}
+  .traceability tbody tr:hover,.traceability tbody tr:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+  .traceability .req-id::before{content:none}
+  .traceability .req-id{
+    white-space:nowrap;text-align:center;font-weight:900;color:var(--blue-dark);
+    background:var(--note-bg);border-radius:5px;
+  }
+
+  /* Group tints keyed to source families (explicit classes, so inserted rows keep the mapping) */
+  .traceability tbody tr.g-spacex td{background:#eef8ff}
+  .traceability tbody tr.g-spacex .req-id{color:#1b5e20;background:#dcedc8;border-left:5px solid var(--green)}
+  .traceability tbody tr.g-nasa-docs td{background:#f3f0ff}
+  .traceability tbody tr.g-nasa-docs .req-id{color:#4527a0;background:#e8eaf6;border-left:5px solid #5e35b1}
+  .traceability tbody tr.g-nasa-data td{background:#fff5e6}
+  .traceability tbody tr.g-nasa-data .req-id{color:#e65100;background:#fff3e0;border-left:5px solid var(--orange)}
+  .traceability tbody tr.g-community td{background:#fffde7}
+  .traceability tbody tr.g-community .req-id{color:#795548;background:#fff8e1;border-left:5px solid #f9a825}
+  .traceability tbody tr.g-esa td{background:#e0f7fa}
+  .traceability tbody tr.g-esa .req-id{color:#006064;background:#e0f7fa;border-left:5px solid #00838f}
+  .traceability tbody tr.g-jpl td{background:#fce4ec}
+  .traceability tbody tr.g-jpl .req-id{color:#880e4f;background:#fce4ec;border-left:5px solid #c2185b}
+
+  /* Description row: one colspan cell under each register entry */
+  .traceability tbody tr.desc td,
+  .traceability tbody tr.desc td:first-child{
+    padding:9px 14px 11px;border-left:0;border-top:0;background:#fbfdff;
+    color:#455a64;font-size:.9em;line-height:1.55;
+  }
+  .traceability tbody tr.desc td::before{content:none}
+  .traceability tbody tr.desc strong{color:var(--blue-dark)}
+  .traceability tbody tr.desc em{color:#546e7a}
+
+  /* ---------- Cards, grids ---------- */
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;min-width:0}
+  .grid2 > *,.two-col > *{min-width:0}
+  .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+  .card{
+    padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    box-shadow:0 3px 8px rgba(0,0,0,.04);
+  }
+  .card h3{margin-top:6px}
+  .card p{color:#37474f;font-size:14px;margin:6px 0 0}
+  .card .path{color:#546e7a;font-family:Consolas,'Courier New',monospace;font-size:12px}
+  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .stack span{
+    padding:3px 8px;border-radius:4px;background:var(--note-bg);color:var(--blue);
+    font-size:.8em;font-weight:600;
+  }
+
+  /* ---------- Lists, timeline ---------- */
+  ul.clean{margin:8px 0 0;padding-left:18px;color:#37474f;font-size:14px}
+  ul.clean li{margin-bottom:4px}
+  .timeline{list-style:none;margin:16px 0 0;padding:0 0 0 20px;border-left:2px solid var(--line)}
+  .timeline li{position:relative;padding:0 0 18px 20px}
+  .timeline li::before{
+    content:"";position:absolute;left:-7px;top:6px;width:10px;height:10px;
+    border:2px solid #fff;border-radius:50%;background:#c8d6e5;
+  }
+  .timeline li.active::before{background:var(--blue);box-shadow:0 0 0 3px rgba(21,101,192,.18)}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline .when{color:#90a4ae;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+  .timeline p{color:#37474f;font-size:13.5px;margin:6px 0 0}
+
+  /* ---------- Code ---------- */
+  pre{
+    margin:0;padding:14px;border:1px solid var(--line-soft);border-radius:8px;
+    background:#f6f8fa;overflow:auto;font-size:.92em;line-height:1.7;color:#263238;
+  }
+  pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+  code{
+    padding:1px 5px;border:1px solid #e6e9ed;border-radius:3px;background:#f3f5f7;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.9em;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line-soft);color:#888;font-size:1em;text-align:right}
+  footer p{margin:0 0 4px;line-height:1.5}
+  footer code{font-size:.94em}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 14px}
+    aside nav{flex-direction:row;flex-wrap:wrap;gap:2px}
+    aside nav span.navlabel{display:none}
+    aside .meta{margin-top:12px;padding-top:10px}
+    main{padding:12px 12px 40px}
+    .hero{padding:20px}
+    .orbit{display:none}
+    .traceability th,.traceability td{padding:6px}
+  }
+  @media print{
+    aside{display:none}
+    .layout{grid-template-columns:1fr}
+    body{background:#fff}
+    main{padding:0}
+    .hero,.card,.note,.callout,.kpi,.table-wrap{box-shadow:none}
+    a{color:#000;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside>
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="#1565c0" stroke-width="1.4" opacity=".55"/>
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" fill="none" stroke="#2e7d32" stroke-width="1.2"
+                 transform="rotate(-28 16 16)" opacity=".8"/>
+        <circle cx="16" cy="16" r="4.2" fill="#ffffff" stroke="#1565c0" stroke-width="1.6"/>
+        <circle cx="28" cy="11" r="1.9" fill="#ef6c00"/>
+      </svg>
+      <div>
+        <strong>Source dossier<br>S6 · NASA on GitHub</strong>
+        <small>Open Aerospace Engineering</small>
+      </div>
+    </div>
+
+    <nav aria-label="Sections">
+      <span class="navlabel">Contents</span>
+      <a href="#glance">1 · At a glance</a>
+      <a href="#why">2 · Why it is in the register</a>
+      <a href="#families">3 · Verified repositories</a>
+      <a href="#license-trap">4 · The license trap</a>
+      <a href="#two-systems">5 · GitHub vs Software Catalog</a>
+      <a href="#checklist">6 · Adoption checklist</a>
+      <a href="#rules">7 · Handling rules</a>
+      <a href="#limits">8 · Limitations</a>
+      <a href="#log">9 · Verification log</a>
+    </nav>
+
+    <div class="meta">
+      <div>Register entry <code>S6</code></div>
+      <div>Class <code>OSS (varies)</code></div>
+      <div>Verified 2026-11-28</div>
+      <div style="margin-top:10px">
+        <a class="chip info langlink" href="../index.html#sources">&larr; Back to project index</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+
+    <header class="hero">
+      <div class="hero-top">
+        <div style="min-width:0">
+          <div class="eyebrow">Source dossier · register entry S6</div>
+          <h1>NASA on GitHub</h1>
+          <p class="lead">
+            The organisation <code>github.com/nasa</code> is the self-service route to source code written by a
+            US federal agency. It is the most useful source in this register and the easiest one to misuse,
+            because it presents hundreds of repositories under one brand but grants <strong>zero</strong>
+            organisation-wide rights. This page records what was verified, what the licenses actually say, and
+            how code from it may enter this repository.
+          </p>
+        </div>
+      </div>
+
+      <div class="badges">
+        <span class="chip info">OSS (varies per repository)</span>
+        <span class="chip ok">Verified 2026-11-28 · HTTP 200</span>
+        <span class="chip neutral">636 public repositories</span>
+        <span class="chip warn">No organisation-wide license</span>
+      </div>
+    </header>
+
+    <section id="glance">
+      <div class="sec-head">
+        <h2>1 · At a glance</h2>
+        <p>Everything on this page derives from two requests made on 2026-11-28: an HTTP request to the
+           organisation page and a call to the GitHub REST API. No claim below rests on prior knowledge alone.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Field</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Name</strong></td><td>NASA on GitHub</td></tr>
+            <tr><td><strong>Operator</strong></td><td>National Aeronautics and Space Administration (US federal agency)</td></tr>
+            <tr><td><strong>Class in this repository</strong></td><td>OSS &mdash; qualified per repository, never per organisation</td></tr>
+            <tr><td><strong>URL</strong></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
+            <tr><td><strong>Access</strong></td><td>Public read and clone; no account, key or agreement required</td></tr>
+            <tr><td><strong>Public repositories</strong></td><td>636, as reported by the API at verification time</td></tr>
+            <tr><td><strong>License model</strong></td><td>Declared per repository; both Apache-2.0 and the NASA Open Source Agreement 1.3 appear</td></tr>
+            <tr><td><strong>Verified</strong></td><td>2026-11-28 &mdash; <code>github.com/nasa</code> HTTP 200, <code>/orgs/nasa</code> HTTP 200</td></tr>
+            <tr><td><strong>Consumed by</strong></td><td><a href="../../05-OPEN-SOURCE-SOFTWARE/README.md">05-OPEN-SOURCE-SOFTWARE/catalog</a>,
+                <a href="../../02-NASA/README.md">02-NASA/software-catalog</a>, Project 01 console evaluation</td></tr>
+            <tr><td><strong>Full record</strong></td><td><a href="../../SOURCES.md">SOURCES.md</a> &sect;2 (S6) and &sect;3 (component licenses)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>What this source is not.</strong> It is not a data service, an API for mission data, or a
+           catalogue of approved software. Those are separate systems: <a href="https://api.nasa.gov/">api.nasa.gov</a>
+           for data and <a href="https://software.nasa.gov/">software.nasa.gov</a> for the controlled catalogue.
+           Treating the GitHub organisation as any of them leads to wrong conclusions about both licensing and
+           availability.</p>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="sec-head">
+        <h2>2 · Why it is in the register</h2>
+        <p>A source earns a register entry only if it satisfies the five criteria in
+           <a href="../../SOURCES.md">SOURCES.md</a> &sect;5: identifiable owner, traceable URL, declared terms,
+           technical substance, verifiable status. NASA on GitHub passes all five &mdash; with the caveat that
+           "declared terms" resolves at repository level, not organisation level.</p>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 class="sub">What it gives this project</h3>
+          <ul class="clean">
+            <li>Reference implementations of flight software, simulation and mission-control systems that
+                would otherwise be undocumented in public.</li>
+            <li>Readable source for concepts this repository explains: telemetry handling, command sequencing,
+                runtime monitoring, simulation harnesses.</li>
+            <li>A UI foundation candidate (Open MCT) for the Phase 5 operations console.</li>
+            <li>Worked examples of NASA engineering practice that complement the NTRS literature.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">What it does not give</h3>
+          <ul class="clean">
+            <li>Any guarantee of maintenance, support or API stability.</li>
+            <li>A single license that can be assumed for the whole organisation.</li>
+            <li>Flight-qualified status &mdash; a public repository is not a certification.</li>
+            <li>Endorsement of this project. Nothing here is an official NASA product.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section id="families">
+      <div class="sec-head">
+        <h2>3 · Verified repositories</h2>
+        <p>Seven repositories were queried individually through the GitHub API on 2026-11-28 and their license
+           files read where the detected identifier was ambiguous. These are the ones with a defensible use in
+           this project; the remaining repositories in the organisation were not reviewed and carry no
+           endorsement here.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Repository</th><th>What it is</th><th>License</th><th class="right">Stars</th><th class="nowrap">Last push</th><th>Use here</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://github.com/nasa/openmct">nasa/openmct</a></td>
+              <td>Web-based mission control framework for telemetry visualisation and commanding</td>
+              <td>Apache-2.0 <span class="chip warn">badge says NOASSERTION</span></td>
+              <td class="num right">13,234</td>
+              <td class="nowrap">2026-11-26</td>
+              <td>Phase 5 console candidate; reference for time-series and telemetry UI patterns</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/fprime">nasa/fprime</a></td>
+              <td>F&prime; &mdash; flight software and embedded systems framework, component-based</td>
+              <td>Apache-2.0</td>
+              <td class="num right">11,905</td>
+              <td class="nowrap">2026-11-28</td>
+              <td>Architecture reference for avionics and flight-software decomposition</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/cFS">nasa/cFS</a></td>
+              <td>Core Flight System &mdash; reusable flight software with an application/module structure</td>
+              <td>Apache-2.0</td>
+              <td class="num right">1,597</td>
+              <td class="nowrap">2026-11-29</td>
+              <td>Canonical small-satellite flight software layout; study material for 03-SPACE-ENGINEERING</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/trick">nasa/trick</a></td>
+              <td>Trick simulation environment for building simulations and associated utilities</td>
+              <td>NASA Open Source Agreement 1.3 <span class="chip warn">badge says NOASSERTION</span></td>
+              <td class="num right">186</td>
+              <td class="nowrap">2026-11-20</td>
+              <td>Comparison point for the Project 04 physics core and its test harness</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/ogma">nasa/ogma</a></td>
+              <td>Generator of runtime monitors for flight and robotics applications</td>
+              <td>Apache-2.0</td>
+              <td class="num right">594</td>
+              <td class="nowrap">2026-11-22</td>
+              <td>Directly relevant to alert-rule design and runtime monitoring in Project 01</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/apod-api">nasa/apod-api</a></td>
+              <td>Astronomy Picture of the Day API service implementation</td>
+              <td>Apache-2.0</td>
+              <td class="num right">1,102</td>
+              <td class="nowrap">2026-10-06</td>
+              <td>Worked example of consuming a NASA API, useful given the 2026 APOD endpoint migration</td>
+            </tr>
+            <tr>
+              <td><a href="https://github.com/nasa/astrobee">nasa/astrobee</a></td>
+              <td>Astrobee free-flying robot software for the International Space Station</td>
+              <td>Apache-2.0</td>
+              <td class="num right">1,440</td>
+              <td class="nowrap">2025-12-02</td>
+              <td>Flight robotics reference; slower cadence, so treat as archival reading rather than a dependency</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted">Star counts and push dates are point-in-time signals captured at verification; they
+         are not maintenance guarantees. A repository that has not been pushed in twelve months is recorded as
+         reference material, not adopted as a dependency.</p>
+    </section>
+
+    <section id="license-trap">
+      <div class="sec-head">
+        <h2>4 · The license trap</h2>
+        <p>GitHub's license badge is a heuristic, and it fails in exactly the cases that matter most here. Two of
+           the seven repositories above report <code>NOASSERTION</code> while their license files state a clear,
+           usable license. Recording the badge as fact would either block legitimate reuse or, worse, imply
+           permissions that do not exist.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Repository</th><th>GitHub reports</th><th>License file says</th><th>Cause of the mismatch</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>nasa/openmct</td>
+              <td><code>NOASSERTION</code> ("Other")</td>
+              <td>Apache-2.0 &mdash; stated verbatim in <code>LICENSE.md</code></td>
+              <td>The file is named <code>LICENSE.md</code> and opens with a copyright block before the Apache text,
+                  which defeats detection</td>
+            </tr>
+            <tr>
+              <td>nasa/trick</td>
+              <td><code>NOASSERTION</code> ("Other")</td>
+              <td>NASA Open Source Agreement 1.3 &mdash; title line of <code>LICENSE</code></td>
+              <td>NOSA 1.3 is a NASA-specific agreement, not an OSI-approved license, so there is no SPDX
+                  identifier for it</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <strong>Rule adopted.</strong> The license is taken from the license file, never from the badge, the
+        README or the repository description. Where the file names an agreement with no SPDX identifier
+        (NOSA 1.3), the identifier is recorded as <code>LicenseRef-NASA-NOSA-1.3</code> and the obligations are
+        read in full before any use.
+      </div>
+
+      <div class="note">
+        <p><strong>Why NOSA matters practically.</strong> Apache-2.0 and NOSA 1.3 are not interchangeable.
+           Apache-2.0 is OSI-approved and compatible with most of the stack this repository uses; NOSA 1.3 is a
+           government agreement whose conditions on redistribution and endorsement differ. Mixing code from the
+           two into one module without reading both is the kind of licensing error that is cheap to avoid now and
+           expensive to unwind later.</p>
+      </div>
+    </section>
+
+    <section id="two-systems">
+      <div class="sec-head">
+        <h2>5 · GitHub is not the Software Catalog</h2>
+        <p>NASA distributes software through two independent systems that are frequently conflated. They differ in
+           access route, legal instrument and what you are allowed to do with the result.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Aspect</th><th>GitHub organisation</th><th>NASA Software Catalog</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Access route</strong></td><td>Public clone or download, immediately</td><td>Request form, routed to the Center Software Release Authority</td></tr>
+            <tr><td><strong>Authentication</strong></td><td>None</td><td>Account plus agreement signature</td></tr>
+            <tr><td><strong>Legal instrument</strong></td><td>The repository's own license file</td><td>Software Usage Agreement under one of five release types</td></tr>
+            <tr><td><strong>Granularity</strong></td><td>Per repository</td><td>Per software code</td></tr>
+            <tr><td><strong>Restrictions</strong></td><td>Whatever the license says</td><td>May be U.S.-only, government-purpose-only, or licensing-only</td></tr>
+            <tr><td><strong>Typical latency</strong></td><td>Seconds</td><td>About five business days for review, then delivery</td></tr>
+            <tr><td><strong>Best for</strong></td><td>Frameworks, tools and reference implementations</td><td>Specific NASA codes that are not published on GitHub</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="small muted">Consequence for this repository: a code found on GitHub is classified <code>OSS</code>
+         on the strength of its license file; a code found only in the Catalog is classified <code>DOCS</code> or
+         <code>OFFICIAL</code> until its release type is known, and only "Open Source Release" maps to
+         <code>OSS</code>.</p>
+    </section>
+    <section id="checklist">
+      <div class="sec-head">
+        <h2>6 · Adoption checklist</h2>
+        <p>Before any NASA repository enters this project &mdash; as a dependency, a vendored component or even a
+           cited source of design ideas &mdash; these six checks are recorded in the adopter's README or in
+           <a href="../../SOURCES.md">SOURCES.md</a>.</p>
+      </div>
+
+      <ol class="clean">
+        <li><strong>Open the license file.</strong> Record the SPDX identifier from the text, not from the badge.
+            If the text names an agreement without an identifier, record <code>LicenseRef-…</code> and read it fully.</li>
+        <li><strong>Check the attribution obligation.</strong> Apache-2.0 requires the NOTICE file and attribution
+            to travel with redistribution; NOSA 1.3 has its own conditions. Note which applies.</li>
+        <li><strong>Check activity.</strong> Last push, release cadence and open-issue hygiene. A dormant repository
+            is reading material, not a dependency.</li>
+        <li><strong>Check the dependency tree.</strong> A permissive top-level license does not sanitise a
+            copyleft transitive dependency.</li>
+        <li><strong>Pin and isolate.</strong> Use a tagged release or commit hash; do not track a moving default
+            branch in anything reproducible.</li>
+        <li><strong>Record the decision.</strong> Add the entry to the catalog under
+            <a href="../../05-OPEN-SOURCE-SOFTWARE/README.md">05-OPEN-SOURCE-SOFTWARE/catalog</a> with
+            adopt / evaluate / avoid, the reason and the verification date.</li>
+      </ol>
+    </section>
+
+    <section id="rules">
+      <div class="sec-head">
+        <h2>7 · Handling rules for this repository</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Application to this source</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Cite, do not mirror</strong></td><td>Link to the repository and, where relevant, to a
+                specific file or tag. Do not copy source trees into this repository.</td></tr>
+            <tr><td><strong>Class per repository</strong></td><td>Every mention records the license of that
+                repository; an unqualified "NASA code is open source" statement is prohibited.</td></tr>
+            <tr><td><strong>No endorsement claim</strong></td><td>Using a NASA repository does not make this an
+                official NASA project, and the repository README never implies otherwise.</td></tr>
+            <tr><td><strong>Attribution travels</strong></td><td>If code is reused, the NOTICE file and attribution
+                text are carried into the consuming module.</td></tr>
+            <tr><td><strong>Separate the two systems</strong></td><td>Catalog release types and GitHub licenses are
+                recorded in different fields; a Catalog "U.S. Release Only" code is never labelled OSS.</td></tr>
+            <tr><td><strong>Date the snapshot</strong></td><td>Counts and push dates carry the verification date,
+                because the organisation changes continuously.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limits">
+      <div class="sec-head">
+        <h2>8 · Limitations and known gaps</h2>
+      </div>
+
+      <ul class="clean">
+        <li><strong>636 is a snapshot.</strong> The repository count moves; it was accurate at verification and is
+            not maintained as a live figure.</li>
+        <li><strong>Seven of 636 reviewed.</strong> The table in &sect;3 covers the repositories with a plausible
+            use here. The rest were not inspected and are not implied to be suitable.</li>
+        <li><strong>No license inventory.</strong> A full audit of every repository's license has not been done and
+            is not planned; licenses are checked at adoption time.</li>
+        <li><strong>Stale candidates exist.</strong> Some repositories show long gaps between pushes (Astrobee:
+            December 2025). Absence of activity is a risk signal, not a disqualifier for reading.</li>
+        <li><strong>One repository could not be classified.</strong> <code>nasa/MLMCPy</code> returned 404 from the
+            license endpoint, so no license could be confirmed; it is excluded from the register until checked.</li>
+        <li><strong>Public code is not flight-qualified.</strong> Nothing here certifies any repository for
+            operational use, and this project never makes that claim.</li>
+      </ul>
+    </section>
+
+    <section id="log">
+      <div class="sec-head">
+        <h2>9 · Verification log</h2>
+        <p>Requests made on 2026-11-28, in the order they were executed.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Request</th><th>Result</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>HEAD https://github.com/nasa</code></td><td>200</td><td>Register status (S6)</td></tr>
+            <tr><td><code>GET https://api.github.com/orgs/nasa</code></td><td>200 &middot; <code>public_repos: 636</code></td><td>Organisation exists, repository count</td></tr>
+            <tr><td><code>GET /repos/nasa/openmct</code> and <code>/license</code></td><td>200 &middot; NOASSERTION &middot; Apache-2.0 in <code>LICENSE.md</code></td><td>License trap example 1</td></tr>
+            <tr><td><code>GET /repos/nasa/trick</code> and <code>/license</code></td><td>200 &middot; NOASSERTION &middot; NOSA 1.3 title line</td><td>License trap example 2</td></tr>
+            <tr><td>Metadata for fprime, cFS, ogma, apod-api, astrobee</td><td>200 each &middot; Apache-2.0</td><td>&sect;3 repository inventory</td></tr>
+            <tr><td><code>GET /repos/nasa/MLMCPy/license</code></td><td>404</td><td>Excluded from the register (&sect;8)</td></tr>
+            <tr><td>Candidate names <code>nasa/esa-spex</code>, <code>nasa/nasa-3d-tiles</code></td><td>404 &mdash; do not exist under those names</td><td>Guarded against citing non-existent repositories</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>Maintenance.</strong> This dossier is re-verified when the register entry S6 is re-verified
+           (quarterly, or immediately if the organisation page changes). The verification date in the header and in
+           <a href="../../SOURCES.md">SOURCES.md</a> must be updated in the same commit; a dossier with an old date
+           is treated as a defect.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p><strong>Open Aerospace Engineering</strong> &middot; source dossier S6 &middot; verified 2026-11-28</p>
+      <p>Independent project. Not affiliated with, endorsed by or sponsored by NASA. Repository names and marks
+         belong to their owners and are used for identification and educational reference only.</p>
+      <p>License statements describe the upstream repositories, not this page. This repository's own license is
+         pending decision (Q1).</p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

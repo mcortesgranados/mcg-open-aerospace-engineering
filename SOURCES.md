@@ -113,6 +113,7 @@
 | License / terms | Mixed. Examples verified: `nasa/openmct` → Apache-2.0 (per `LICENSE.md`, GitHub reports "NOASSERTION"). Always open the license file. |
 | Handling | Record the SPDX identifier per repository before use; do not assume a NASA-wide license. |
 | Verification | `[VERIFIED: 2026-11-28]` — HTTP 200; API confirms 636 repos |
+| Detail page | [`docs/sources/s6-nasa-github.html`](docs/sources/s6-nasa-github.html) — repository inventory, license analysis, adoption checklist |
 
 ### S7 — NASA Software Catalog
 

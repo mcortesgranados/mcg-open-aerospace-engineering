@@ -32,10 +32,10 @@
   /* ---------- Sidebar ---------- */
   .brand{display:flex;gap:10px;align-items:center;margin-bottom:6px}
   .brand strong{display:block;color:var(--blue);font-size:14.5px;line-height:1.3;font-weight:700}
-  .brand small{color:#78909c;font-size:11.5px;letter-spacing:.03em}
+  .brand small{color:#546e7a;font-size:11.5px;letter-spacing:.03em}
   aside nav{margin-top:20px;display:flex;flex-direction:column;gap:1px}
   aside nav span.navlabel{
-    padding:0 10px 8px;color:#90a4ae;font-size:10.5px;font-weight:700;
+    padding:0 10px 8px;color:#546e7a;font-size:10.5px;font-weight:700;
     letter-spacing:.12em;text-transform:uppercase;
   }
   aside nav a{
@@ -43,7 +43,7 @@
     color:#37474f;font-size:13.5px;
   }
   aside nav a:hover{background:var(--note-bg);color:var(--blue-dark);border-left-color:var(--blue);text-decoration:none}
-  aside .meta{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:#78909c;font-size:11.5px;line-height:1.8}
+  aside .meta{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);color:#546e7a;font-size:11.5px;line-height:1.8}
   aside .meta code{font-size:11px}
 
   /* ---------- Typography ---------- */
@@ -57,6 +57,7 @@
   .muted{color:var(--muted)}
   .small{font-size:13px}
   .right{text-align:right}
+  .nowrap{white-space:nowrap}
   section{padding:26px 0;border-top:1px solid var(--line-soft)}
   section:first-of-type{border-top:0;padding-top:8px}
   .sec-head{margin-bottom:14px}
@@ -79,7 +80,7 @@
     line-height:1.6;white-space:nowrap;
   }
   .ok{background:#e8f5e9;color:#1b5e20}
-  .warn{background:#fff8e1;color:#e65100}
+  .warn{background:#fff8e1;color:#a33d00}
   .info{background:var(--note-bg);color:var(--blue-dark)}
   .neutral{background:#eceff1;color:#455a64}
   a.chip:hover{text-decoration:none;filter:brightness(.96)}
@@ -720,7 +721,8 @@ Tracker (02) --orbital states--> Mission Control --> React dashboards</code></pr
         <h2>6 · Verified sources</h2>
         <p>Every URL was requested on <strong>2026-11-28</strong> with redirects enabled and a browser user agent;
            the observed HTTP status is recorded. Full detail (description, relevance, available documentation,
-           license, method) is in <a href="../SOURCES.md">SOURCES.md</a>.</p>
+           license, method) is in <a href="../SOURCES.md">SOURCES.md</a>. The NASA on GitHub entry (S6) also has a
+           dedicated dossier: <a href="sources/s6-nasa-github.html">docs/sources/s6-nasa-github.html</a>.</p>
       </div>
 
       <div class="table-wrap traceability"><table><thead><tr><th>ID</th><th>Source</th><th>Class</th><th>Status</th><th>Link</th></tr></thead>
@@ -735,7 +737,7 @@ Tracker (02) --orbital states--> Mission Control --> React dashboards</code></pr
             <tr class="desc"><td colspan="5">Customer-facing engineering document and the authoritative public reference for vehicle-level statements about Falcon 9 and Falcon Heavy: payload interfaces, mechanical and thermal environments, fairing envelope, payload mass and volume accommodations, and the mission integration flow. Published as a PDF, edition dated 2025-05-09. No redistribution license is stated, so it is cited and summarized only; tables are not reproduced wholesale and the file is never mirrored in this repository.</td></tr>
             <tr class="g-spacex"><td class="num req-id">S5</td><td>Rideshare Payload User&rsquo;s Guide (PDF)</td><td><span class="chip neutral">DOCS</span></td><td><span class="chip ok">200</span></td><td><a href="https://storage.googleapis.com/rideshare-static/Rideshare_Payload_Users_Guide.pdf">storage.googleapis.com</a></td></tr>
             <tr class="desc"><td colspan="5">Companion document for the smallsat rideshare program, describing plate configurations (quarter, half, full and full XL volume, with an included mass tier per port), payload accommodations, spacecraft data package requirements and launch-site processing. Discovered through the official rideshare page, which links it directly. Public PDF with no stated redistribution license: cite it, reference the relevant section, and never redistribute the file or reproduce its tables verbatim.</td></tr>
-            <tr class="g-nasa-docs"><td class="num req-id">S6</td><td>NASA on GitHub (636 repositories)</td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
+            <tr class="g-nasa-docs"><td class="num req-id">S6</td><td><a href="sources/s6-nasa-github.html">NASA on GitHub (636 repositories)</a> <span class="chip info">dossier</span></td><td><span class="chip info">OSS (varies)</span></td><td><span class="chip ok">200</span></td><td><a href="https://github.com/nasa">github.com/nasa</a></td></tr>
             <tr class="desc"><td colspan="5">Official NASA organization hosting public repositories for flight software, engineering tools, data clients and visualization frameworks. The organization page reported 636 public repositories at verification time. Licenses vary per repository and are frequently misdetected by tooling &mdash; nasa/openmct, for example, is Apache-2.0 according to its LICENSE.md while GitHub reports NOASSERTION. Always open the license file and record the SPDX identifier before adopting any code.</td></tr>
             <tr class="g-nasa-docs"><td class="num req-id">S7</td><td>NASA Software Catalog</td><td><span class="chip neutral">OFFICIAL</span></td><td><span class="chip ok">200</span></td><td><a href="https://software.nasa.gov/">software.nasa.gov</a></td></tr>
             <tr class="desc"><td colspan="5">Catalog of NASA-developed software available at no cost, organized by center and technical category. Access is governed by release type rather than by a single license: General Public, Open Source, U.S. Release Only, U.S. and Foreign, and U.S. Government Purpose. Requests route to the responsible Center Software Release Authority, typically within five business days, and certain codes are available for licensing only. Only &ldquo;Open Source Release&rdquo; maps to the OSS class used in this repository.</td></tr>
