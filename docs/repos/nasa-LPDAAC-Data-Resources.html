@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nasa/LPDAAC-Data-Resources — repository dossier</title>
+<meta name="description" content="Basic information and the README of nasa/LPDAAC-Data-Resources, transcribed verbatim from GitHub on 30 November 2026.">
+<style>
+  :root{
+    --bg:#fafbfc; --panel:#fff; --line:#e0e0e0; --line-soft:#eef1f4; --text:#23272f;
+    --muted:#5f6b7a; --blue:#1565c0; --blue-dark:#0d47a1; --green:#2e7d32;
+    --purple:#7b1fa2; --note-bg:#e3f2fd; --note-line:#1976d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:1.6}
+  .page{margin:0;padding:6px}
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding:8px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:8px}
+  .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0}
+  .topbar .meta{margin:0;color:var(--muted);font-size:12.5px}
+  .topbar a{color:var(--blue);text-decoration:none;border-bottom:1px solid #cfe0f5}
+  main{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:12px 16px 18px}
+  h1{color:var(--blue);font-size:clamp(23px,2.4vw,29px);line-height:1.18;margin:2px 0 6px;letter-spacing:-.01em}
+  h1 .owner{color:var(--muted);font-weight:400}
+  p.lede{margin:0 0 12px;max-width:1100px}
+  h2{color:var(--green);font-size:19px;margin:26px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line-soft)}
+  h3{color:var(--purple);font-size:15px;margin:16px 0 6px}
+  a{color:var(--blue)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 16px}
+  .chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:700;
+    letter-spacing:.02em;border:1px solid transparent;white-space:nowrap}
+  .chip.open{background:#e6f4ea;color:#1b5e20;border-color:#c8e6c9}
+  .chip.documented{background:#e3f0fd;color:#0d47a1;border-color:#c6d9f7}
+  .chip.silent{background:#eef1f4;color:#55606d;border-color:#dde2e8}
+  .chip.plain{background:#f2f5f8;color:#3b4552;border-color:#e0e5eb}
+  .chip.A{background:#e6f4ea;color:#1b5e20;border-color:#c8e6c9}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;margin:6px 0 4px}
+  .fact{border-bottom:1px solid var(--line-soft);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
+  .fact dt{color:var(--muted);font-size:13px;margin:0}
+  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .links{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+  .links li{margin:0}
+  .readme{border-top:1px solid var(--line);margin-top:6px}
+  .readme img{max-width:100%;height:auto}
+  .readme table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 14px;
+    display:block;overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+  .readme th{padding:5px 8px;background:#f2f5f8;color:var(--blue);font-size:11px;font-weight:700;
+    text-align:left;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid #d7dde3;white-space:nowrap}
+  .readme td{padding:5px 8px;border-top:1px solid var(--line-soft);vertical-align:top}
+  .readme tbody tr:nth-child(even){background:#fcfdfe}
+  .readme ul,.readme ol{padding-left:22px;margin:0 0 12px}
+  .readme li{margin:0 0 5px}
+  .readme code{padding:1px 4px;border:1px solid #e6e9ed;border-radius:3px;background:#f3f5f7;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.88em}
+  .readme pre{background:#1e242c;color:#e8eef5;padding:12px 14px;border-radius:5px;overflow-x:auto}
+  .readme pre code{background:transparent;border:0;color:inherit;padding:0}
+  .readme blockquote{margin:14px 0;padding:10px 14px;border-left:4px solid var(--note-line);background:var(--note-bg)}
+  details.raw{border:1px solid var(--line);border-radius:4px;margin:14px 0 6px;background:#fbfcfd}
+  details.raw summary{cursor:pointer;padding:8px 12px;font-weight:600;font-size:13px;color:var(--blue)}
+  details.raw pre{margin:0;border-radius:0 0 4px 4px;background:#1e242c;color:#e8eef5;padding:12px 14px;
+    overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:12px;line-height:1.5}
+  .note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  footer.foot{padding:10px 4px 2px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  footer.foot a{color:var(--blue);text-decoration:none}
+  @media (max-width:640px){.page{padding:3px}main{padding:10px 9px 14px}.fact{flex-direction:column;gap:2px}.fact dd{text-align:left}}
+  @media print{body{background:#fff}.page{padding:0}main{border:0;padding:0}details.raw{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <p class="eyebrow">Open Aerospace Engineering · repository dossier</p>
+    <p class="meta">
+      captured 30 November 2026 ·
+      README at commit <code>1a2ef3997984</code> (2026-03-17) ·
+      <a href="../contribution-targets.html">back to the ranking</a>
+    </p>
+  </div>
+
+  <main>
+    <h1><span class="owner">nasa/</span>LPDAAC-Data-Resources</h1>
+    <p class="lede">This repository is a place to find data user resources that demonstrate how to use LP DAAC tools, services, and data.</p>
+
+    <div class="chips">
+      <span class="chip open">open</span><span class="chip plain">Apache-2.0</span><span class="chip plain">Jupyter Notebook</span><span class="chip plain">81 stars</span><span class="chip plain">39 forks</span>
+    </div>
+
+    <h2>Basic information</h2>
+    <dl class="facts">
+          <div class="fact"><dt>Owner</dt><dd>nasa</dd></div>
+          <div class="fact"><dt>Repository</dt><dd>LPDAAC-Data-Resources</dd></div>
+          <div class="fact"><dt>Description</dt><dd>This repository is a place to find data user resources that demonstrate how to use LP DAAC tools, services, and data.</dd></div>
+          <div class="fact"><dt>Language</dt><dd>Jupyter Notebook</dd></div>
+          <div class="fact"><dt>Licence</dt><dd>Apache-2.0 — Apache License 2.0</dd></div>
+          <div class="fact"><dt>Created</dt><dd>2022-12-30</dd></div>
+          <div class="fact"><dt>Last push</dt><dd>2026-11-27 14:33 UTC</dd></div>
+          <div class="fact"><dt>Stars</dt><dd>81</dd></div>
+          <div class="fact"><dt>Forks</dt><dd>39</dd></div>
+          <div class="fact"><dt>Watchers</dt><dd>13</dd></div>
+          <div class="fact"><dt>Open issues</dt><dd>2</dd></div>
+          <div class="fact"><dt>Default branch</dt><dd>main</dd></div>
+          <div class="fact"><dt>Size</dt><dd>32,695 KB</dd></div>
+          <div class="fact"><dt>Archived</dt><dd>no</dd></div>
+          <div class="fact"><dt>Topics</dt><dd>lpdaac</dd></div>
+          <div class="fact"><dt>Homepage</dt><dd>https://www.earthdata.nasa.gov/centers/lp-daac</dd></div>
+          <div class="fact"><dt>Contribution status</dt><dd>open</dd></div>
+          <div class="fact"><dt>Contribution guide</dt><dd>CONTRIBUTING.md</dd></div>
+          <div class="fact"><dt>Issue tracker</dt><dd>open</dd></div>
+          <div class="fact"><dt>Captured in registry</dt><dd>2026-11-29</dd></div>
+    </dl>
+
+    <ul class="links">
+      <li><a href="https://github.com/nasa/LPDAAC-Data-Resources" target="_blank" rel="noopener">Repository on GitHub</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/issues" target="_blank" rel="noopener">Issue tracker</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/README.md" target="_blank" rel="noopener">README source</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">CODE_OF_CONDUCT.md</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md</a></li><li><a href="https://www.earthdata.nasa.gov/centers/lp-daac" target="_blank" rel="noopener">Project homepage</a></li>
+    </ul>
+
+    <h2>README</h2>
+    <p class="note">
+      Transcribed from <code>README.md</code> at commit <code>1a2ef3997984</code>.
+      Every source line was checked against the rendered text before this page was written:
+      <strong>30 of 30 lines present</strong>.
+    </p>
+        <p class="note">Transcription note: 12 repository-relative paths (image img/lpdaac-logo-black.png, link /guides/NASA_LPDAAC_Data_Access_Guide.md, link /guides/bulk_download_using_curl.md, link /guides/bulk_download_using_wget.md…) were rewritten to absolute URLs so images and links resolve outside GitHub. Nothing else was changed.</p>        <p class="note">Block spacing: 1 table header needed a blank line added before it to parse as a table. No text was altered.</p>
+    <div class="readme">
+<h1>NASA Land Processes Distributed Active Archive Center (LP DAAC) Data Resources</h1>
+<p><img src="https://raw.githubusercontent.com/nasa/LPDAAC-Data-Resources/main/img/lpdaac-logo-black.png" width="50%" height="50%">  </p>
+<p>This repository is a place to find data user resources that demonstrate how to use <a href="https://www.earthdata.nasa.gov/centers/lp-daac">LP DAAC</a> tools, services, and data.</p>
+<p>Content include in this repository are listed below.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Type</th>
+<th>Summary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/guides/NASA_LPDAAC_Data_Access_Guide.md">LP DAAC Data Access Guide</a></strong></td>
+<td>Markdown</td>
+<td>Provides an overview of available data access methods and services that can be used to find and access LP DAAC data</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/tutorials/data_discovery_CMR_API_requests.ipynb">data_discovery_CMR_API_requests.ipynb</a></strong></td>
+<td>Jupyter Notebook</td>
+<td>Demonstrates how to search for Earthdata data collections and granules using CMR API and <code>Request</code> Python package</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/tutorials/earthaccess_introduction.ipynb">earthaccess_introduction.ipynb</a></strong></td>
+<td>Jupyter Notebook</td>
+<td>Demonstrates how to search for Earthdata data collections and granules using CMR API and <code>earthaccess</code> Python package</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/tutorials/finding_data_cmr-stac_api.ipynb">finding_data_cmr-stac_api.ipynb</a></strong></td>
+<td>Jupyter Notebook</td>
+<td>Demonstrates how to search for Earthdata data collections and granules using CMR-STAC API and <code>pystac_client</code> Python package</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/tutorials/Data_Discovery_CMR_API_Bulk_Query.ipynb">Data_Discovery_CMR_API_Bulk_Query.ipynb</a></strong></td>
+<td>Jupyter Notebook</td>
+<td>Demonstrates how to search and extract data URLs for an entire collection using Python's <code>asyncio</code> package</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/tutorials/glance_access.ipynb">glance_access.ipynb</a></strong></td>
+<td>Jupyter Notebook</td>
+<td>Demonstrates how to search for process and visualize GLanCE30 Land Cover Data using Python</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/guides/create_netrc_file.md">create_netrc_file.md</a></strong></td>
+<td>Markdown</td>
+<td>Demonstrates how to create a .netrc file in your home directory</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/guides/bulk_download_using_curl.md">bulk_download_using_curl.md</a></strong></td>
+<td>Markdown</td>
+<td>Demonstrates how to bulk download LP DAAC data using Curl from command line</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/guides/bulk_download_using_wget.md">bulk_download_using_wget.md</a></strong></td>
+<td>Markdown</td>
+<td>Demonstrates how to bulk download LP DAAC data using Wget from command line</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/python/scripts/daac_data_download_python">DAACDataDownload.py</a></strong></td>
+<td>Python script</td>
+<td>Demonstrates how to download LP DAAC data using a command line executable script</td>
+</tr>
+<tr>
+<td><strong><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/guides/lp_product_guide.md">Land Product Guide</a></strong></td>
+<td>Markdown</td>
+<td>Cheat sheet including a high level overview of tools, resources, and URLs available for land data collections (including Landsat data)</td>
+</tr>
+</tbody>
+</table>
+<p>The other guides, tutorials, how-tos and scripts can be accessed in our mission specific repositories. </p>
+<table>
+<thead>
+<tr>
+<th>Resource Repository</th>
+<th>Summary</th>
+<th>Services and Tools</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nasa/ASTER-Data-Resources">ASTER Data</a></td>
+<td>How to find, access, and work with ASTER data (Advanced Spaceborne Thermal Emission and Reflection Radiometer)</td>
+<td>Tutorials, Direct Access</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/AppEEARS-Data-Resources">AppEEARS Data Resources</a></td>
+<td>How to use the Application for Extracting and Exploring Analysis Ready Samples (AppEEARS)</td>
+<td>Tutorials, AppEEARS API, Direct S3 Access</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/ECOSTRESS-Data-Resources">ECOSTRESS Data</a></td>
+<td>How to find, access, and work with ECOSTRESS data (The ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station)</td>
+<td>Tutorials, Scripts, Direct S3 Access</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/EMIT-Data-Resources">EMIT Data</a></td>
+<td>How to find, access, and work with EMIT data (Earth Surface Mineral Dust Source Investigation)</td>
+<td>Tutorials, Scripts, Direct S3 Access</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/GEDI-Data-Resources">GEDI Data</a></td>
+<td>How to find, access, and work with GEDI data (Global Ecosystem Dynamics Investigation)</td>
+<td>Tutorials</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/HLS-Data-Resources">HLS Data</a></td>
+<td>How to find, access, and work with HLS data (Harmonized Landsat Sentinel-2)</td>
+<td>Tutorials, Scripts, Direct S3 Access</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/MODIS-VIIRS-Data-Resources">MODIS-VIIRS Data</a></td>
+<td>How to find, access, and work with MODIS and VIIRS data</td>
+<td>Tutorials</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/VITALS">VITALS</a></td>
+<td>How to find and work with EMIT and ECOSTRESS data together</td>
+<td>Tutorials</td>
+</tr>
+</tbody>
+</table>
+<h2>Contact Info</h2>
+<p>Email: <a href="mailto:LPDAAC@usgs.gov">LPDAAC@usgs.gov</a><br />
+Voice: +1-866-573-3222<br />
+Organization: Land Processes Distributed Active Archive Center (LP DAAC)¹<br />
+Website: <a href="https://www.earthdata.nasa.gov/centers/lp-daac">https://www.earthdata.nasa.gov/centers/lp-daac</a>  </p>
+<p>¹Work performed under USGS contract G15PD00467 for NASA contract NNG14HH33I. </p>
+    </div>
+
+    <details class="raw">
+      <summary>Raw README.md — verbatim source</summary>
+      <pre># NASA Land Processes Distributed Active Archive Center (LP DAAC) Data Resources  
+
+&lt;img src=&quot;img/lpdaac-logo-black.png&quot; width=&quot;50%&quot; height=&quot;50%&quot;&gt;  
+
+This repository is a place to find data user resources that demonstrate how to use [LP DAAC](https://www.earthdata.nasa.gov/centers/lp-daac) tools, services, and data.
+
+Content include in this repository are listed below.
+| Resource | Type | Summary |
+|----|-----|----|
+| **[LP DAAC Data Access Guide](/guides/NASA_LPDAAC_Data_Access_Guide.md)** | Markdown | Provides an overview of available data access methods and services that can be used to find and access LP DAAC data |
+| **[data_discovery_CMR_API_requests.ipynb](/python/tutorials/data_discovery_CMR_API_requests.ipynb)** | Jupyter Notebook | Demonstrates how to search for Earthdata data collections and granules using CMR API and `Request` Python package|
+| **[earthaccess_introduction.ipynb](/python/tutorials/earthaccess_introduction.ipynb)** | Jupyter Notebook | Demonstrates how to search for Earthdata data collections and granules using CMR API and `earthaccess` Python package|
+| **[finding_data_cmr-stac_api.ipynb](/python/tutorials/finding_data_cmr-stac_api.ipynb)** | Jupyter Notebook | Demonstrates how to search for Earthdata data collections and granules using CMR-STAC API and `pystac_client` Python package|
+| **[Data_Discovery_CMR_API_Bulk_Query.ipynb](/python/tutorials/Data_Discovery_CMR_API_Bulk_Query.ipynb)** | Jupyter Notebook | Demonstrates how to search and extract data URLs for an entire collection using Python&#x27;s `asyncio` package|
+| **[glance_access.ipynb](/python/tutorials/glance_access.ipynb)** | Jupyter Notebook | Demonstrates how to search for process and visualize GLanCE30 Land Cover Data using Python|
+| **[create_netrc_file.md](/guides/create_netrc_file.md)** | Markdown | Demonstrates how to create a .netrc file in your home directory |
+| **[bulk_download_using_curl.md](/guides/bulk_download_using_curl.md)** | Markdown | Demonstrates how to bulk download LP DAAC data using Curl from command line |
+| **[bulk_download_using_wget.md](/guides/bulk_download_using_wget.md)** | Markdown | Demonstrates how to bulk download LP DAAC data using Wget from command line |
+| **[DAACDataDownload.py](/python/scripts/daac_data_download_python)** | Python script | Demonstrates how to download LP DAAC data using a command line executable script |
+| **[Land Product Guide](/guides/lp_product_guide.md)** | Markdown | Cheat sheet including a high level overview of tools, resources, and URLs available for land data collections (including Landsat data)|
+
+The other guides, tutorials, how-tos and scripts can be accessed in our mission specific repositories. 
+
+| Resource Repository | Summary | Services and Tools |
+|----|-----|----|
+|[ASTER Data](https://github.com/nasa/ASTER-Data-Resources) |How to find, access, and work with ASTER data (Advanced Spaceborne Thermal Emission and Reflection Radiometer)|Tutorials, Direct Access |
+|[AppEEARS Data Resources](https://github.com/nasa/AppEEARS-Data-Resources) |How to use the Application for Extracting and Exploring Analysis Ready Samples (AppEEARS) |Tutorials, AppEEARS API, Direct S3 Access |
+|[ECOSTRESS Data](https://github.com/nasa/ECOSTRESS-Data-Resources)|How to find, access, and work with ECOSTRESS data (The ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station)|Tutorials, Scripts, Direct S3 Access|
+|[EMIT Data](https://github.com/nasa/EMIT-Data-Resources) |How to find, access, and work with EMIT data (Earth Surface Mineral Dust Source Investigation)|Tutorials, Scripts, Direct S3 Access |
+|[GEDI Data](https://github.com/nasa/GEDI-Data-Resources) |How to find, access, and work with GEDI data (Global Ecosystem Dynamics Investigation)|Tutorials |
+|[HLS Data](https://github.com/nasa/HLS-Data-Resources)|How to find, access, and work with HLS data (Harmonized Landsat Sentinel-2)|Tutorials, Scripts, Direct S3 Access|
+|[MODIS-VIIRS Data](https://github.com/nasa/MODIS-VIIRS-Data-Resources)|How to find, access, and work with MODIS and VIIRS data|Tutorials|
+|[VITALS](https://github.com/nasa/VITALS)|How to find and work with EMIT and ECOSTRESS data together |Tutorials|
+
+## Contact Info  
+
+Email: &lt;LPDAAC@usgs.gov&gt;  
+Voice: +1-866-573-3222  
+Organization: Land Processes Distributed Active Archive Center (LP DAAC)¹  
+Website: &lt;https://www.earthdata.nasa.gov/centers/lp-daac&gt;  
+
+¹Work performed under USGS contract G15PD00467 for NASA contract NNG14HH33I. 
+</pre>
+    </details>
+
+    <footer class="foot">
+      Facts from the GitHub API, README from <code>raw.githubusercontent.com</code>, both read on
+      30 November 2026. Registry fields (contribution status, guide,
+      tracker) come from this project's scan of 2026-11-29 and may lag the
+      repository. Generated by <code>tools/build_repo_dossier.py</code>.
+    </footer>
+  </main>
+</div>
+</body>
+</html>

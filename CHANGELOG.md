@@ -9,6 +9,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+- Per-repository dossiers: `docs/repos/<owner>-<repo>.html` carries the basic facts of one repository (description, language, licence, dates, stars, forks, issues, topics, homepage, plus this project's scan fields) and the README transcribed verbatim, with the raw Markdown kept in a collapsed block. Rows in `docs/contribution-targets.html` link to their dossier from a 📄 emoji in the Repository cell; the page discovers dossiers from the files on disk, so adding one needs no edit to the ranking generator. Built by `tools/build_repo_dossier.py owner/repo`, which reads the GitHub API and `raw.githubusercontent.com` and refuses to write a page unless every source line survives into the rendered text (first run: `nasa/LPDAAC-Data-Resources`, 30/30 lines).
+
 - The Score explanation, transcribed into `docs/contribution-targets.html` as a section ("What the Score means") placed directly above the 209-row table: an inline SVG of the 100-point composition and the four tier bands, the five components with their weights, four worked decompositions, the three counterexamples, and the closing rule "Score >= 90 tells you where to look; Dispatch tells you where to write". The chat widget became inline SVG so the page stays self-contained and works from `file://`.
 
 ### Added
