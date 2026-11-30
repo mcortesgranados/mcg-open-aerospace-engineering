@@ -63,7 +63,8 @@ CSS = """
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;margin:6px 0 4px}
   .fact{border-bottom:1px solid var(--line-soft);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
   .fact dt{color:var(--muted);font-size:13px;margin:0}
-  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;
+    overflow-wrap:anywhere;word-break:break-word;min-width:0}
   .links{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
   .links li{margin:0}
   .readme{border-top:1px solid var(--line);margin-top:6px}
@@ -86,12 +87,71 @@ CSS = """
   details.raw pre{margin:0;border-radius:0 0 4px 4px;background:#1e242c;color:#e8eef5;padding:12px 14px;
     overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:12px;line-height:1.5}
   .note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .glossary{
+    border:1px solid #f0c2c0;border-left:4px solid #c62828;background:#fdf5f5;
+    border-radius:5px;padding:12px 16px 14px;margin:20px 0 10px;
+  }
+  .glossary h2{color:#a3201b;border-bottom:1px solid #f0d4d2;margin:0 0 5px;font-size:17px}
+  .glossary .gl-note{font-size:12px;color:#7a4a46;margin:0 0 10px}
+  .glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0 24px;margin:0}
+  .glossary .g{border-bottom:1px solid #f3e0de;padding:5px 0}
+  .glossary dt{font-weight:600;font-size:13px;color:#23272f;margin:0}
+  .glossary dd{margin:2px 0 0;font-size:12.5px;color:#4b5563}
+  .glossary code{padding:1px 4px;border:1px solid #eadaD8;border-radius:3px;background:#fff;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.88em}
+  .glossary .src{font-size:11px;color:#7a4a46;display:block;margin-top:1px}
   footer.foot{padding:10px 4px 2px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
   footer.foot a{color:var(--blue);text-decoration:none}
   @media (max-width:640px){.page{padding:3px}main{padding:10px 9px 14px}.fact{flex-direction:column;gap:2px}.fact dd{text-align:left}}
   @media print{body{background:#fff}.page{padding:0}main{border:0;padding:0}details.raw{display:none}}
 """
 
+
+
+# Glossary entries are written per repository, because a README's acronyms are
+# the point. Every expansion below is quoted from the source named in `src`;
+# where no source expands the term, the entry describes it instead of inventing
+# an expansion.
+GLOSSARY: dict[str, list[tuple[str, str, str]]] = {
+    "nasa/LPDAAC-Data-Resources": [
+        ("LP DAAC", "Land Processes Distributed Active Archive Center — a USGS/NASA partnership that archives and distributes land remote sensing data.",
+         "LP DAAC center page"),
+        ("DAAC", "Distributed Active Archive Center — the generic name for NASA's data archive centres; LP DAAC is one.",
+         "LP DAAC name"),
+        ("ASTER", "Advanced Spaceborne Thermal Emission and Reflection Radiometer.",
+         "LP DAAC center page"),
+        ("MODIS", "Moderate Resolution Imaging Spectroradiometer.",
+         "LP DAAC center page"),
+        ("VIIRS", "Visible Infrared Imaging Radiometer Suite — named by LP DAAC as the primary successor to MODIS for most applications.",
+         "LP DAAC center page"),
+        ("ECOSTRESS", "ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station.",
+         "LP DAAC center page"),
+        ("EMIT", "Earth surface Mineral dust source InvesTigation.",
+         "LP DAAC center page"),
+        ("GEDI", "Global Ecosystem Dynamics Investigation.",
+         "LP DAAC center page"),
+        ("HLS", "Harmonized Landsat Sentinel-2.",
+         "LP DAAC center page"),
+        ("AppEEARS", "Application for Extracting and Exploring Analysis Ready Samples — point and area subsetting of geospatial datasets.",
+         "LP DAAC center page"),
+        ("CMR", "Common Metadata Repository — NASA's system that catalogs Earth Science data and service metadata records.",
+         "Repository description"),
+        ("CMR-STAC", "The STAC interface to CMR, queried in this repository with <code>pystac_client</code>.",
+         "README resource table"),
+        ("STAC", "SpatioTemporal Asset Catalog — a common structure for describing and cataloging spatiotemporal assets.",
+         "stacspec.org"),
+        ("GLanCE30", "A land cover dataset used by the <code>glance_access</code> notebook. The sources on this page do not expand the name, so none is given here.",
+         "README resource table"),
+        ("VITALS", "A companion repository of notebooks for working with VSWIR and TIR data from the EMIT and ECOSTRESS missions.",
+         "Repository description"),
+        ("earthaccess", "Python package used in these tutorials to search for and access Earthdata collections and granules.",
+         "README resource table"),
+        ("pystac_client", "Python client for STAC APIs, used with the CMR-STAC endpoint.",
+         "README resource table"),
+        ("Granule", "One file, or one segment, of a collection — the unit a CMR search returns.",
+         "README usage"),
+    ],
+}
 
 def get_json(url: str) -> dict | list:
     req = urllib.request.Request(url, headers=UA)
@@ -314,6 +374,25 @@ def build(full_name: str) -> int:
             f'{"them" if blanks > 1 else "it"} to parse as a table. No text was altered.</p>'
         )
 
+    glossary_block = ""
+    entries = GLOSSARY.get(full_name, [])
+    if entries:
+        items = "\n".join(
+            f'          <div class="g"><dt>{esc(t)}</dt><dd>{esc(d) if "<code>" not in d else d}'
+            f'<span class="src">{esc(src)}</span></dd></div>'
+            for t, d, src in entries
+        )
+        glossary_block = f"""
+    <section class="glossary">
+      <h2>Glossary of terms</h2>
+      <p class="gl-note">Expansions are quoted from the source named under each entry. Where the
+        sources on this page do not expand a term, the entry describes it rather than guessing.</p>
+      <dl>
+{items}
+      </dl>
+    </section>
+"""
+
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -363,6 +442,7 @@ def build(full_name: str) -> int:
 {body}
     </div>
 
+{glossary_block}
     <details class="raw">
       <summary>Raw README.md — verbatim source</summary>
       <pre>{esc(readme)}</pre>

@@ -38,7 +38,8 @@
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;margin:6px 0 4px}
   .fact{border-bottom:1px solid var(--line-soft);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
   .fact dt{color:var(--muted);font-size:13px;margin:0}
-  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums}
+  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;
+    overflow-wrap:anywhere;word-break:break-word;min-width:0}
   .links{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
   .links li{margin:0}
   .readme{border-top:1px solid var(--line);margin-top:6px}
@@ -61,6 +62,19 @@
   details.raw pre{margin:0;border-radius:0 0 4px 4px;background:#1e242c;color:#e8eef5;padding:12px 14px;
     overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:12px;line-height:1.5}
   .note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .glossary{
+    border:1px solid #f0c2c0;border-left:4px solid #c62828;background:#fdf5f5;
+    border-radius:5px;padding:12px 16px 14px;margin:20px 0 10px;
+  }
+  .glossary h2{color:#a3201b;border-bottom:1px solid #f0d4d2;margin:0 0 5px;font-size:17px}
+  .glossary .gl-note{font-size:12px;color:#7a4a46;margin:0 0 10px}
+  .glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:0 24px;margin:0}
+  .glossary .g{border-bottom:1px solid #f3e0de;padding:5px 0}
+  .glossary dt{font-weight:600;font-size:13px;color:#23272f;margin:0}
+  .glossary dd{margin:2px 0 0;font-size:12.5px;color:#4b5563}
+  .glossary code{padding:1px 4px;border:1px solid #eadaD8;border-radius:3px;background:#fff;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.88em}
+  .glossary .src{font-size:11px;color:#7a4a46;display:block;margin-top:1px}
   footer.foot{padding:10px 4px 2px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
   footer.foot a{color:var(--blue);text-decoration:none}
   @media (max-width:640px){.page{padding:3px}main{padding:10px 9px 14px}.fact{flex-direction:column;gap:2px}.fact dd{text-align:left}}
@@ -252,6 +266,33 @@ Organization: Land Processes Distributed Active Archive Center (LP DAAC)¹<br />
 Website: <a href="https://www.earthdata.nasa.gov/centers/lp-daac">https://www.earthdata.nasa.gov/centers/lp-daac</a>  </p>
 <p>¹Work performed under USGS contract G15PD00467 for NASA contract NNG14HH33I. </p>
     </div>
+
+
+    <section class="glossary">
+      <h2>Glossary of terms</h2>
+      <p class="gl-note">Expansions are quoted from the source named under each entry. Where the
+        sources on this page do not expand a term, the entry describes it rather than guessing.</p>
+      <dl>
+          <div class="g"><dt>LP DAAC</dt><dd>Land Processes Distributed Active Archive Center — a USGS/NASA partnership that archives and distributes land remote sensing data.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>DAAC</dt><dd>Distributed Active Archive Center — the generic name for NASA&#x27;s data archive centres; LP DAAC is one.<span class="src">LP DAAC name</span></dd></div>
+          <div class="g"><dt>ASTER</dt><dd>Advanced Spaceborne Thermal Emission and Reflection Radiometer.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>MODIS</dt><dd>Moderate Resolution Imaging Spectroradiometer.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>VIIRS</dt><dd>Visible Infrared Imaging Radiometer Suite — named by LP DAAC as the primary successor to MODIS for most applications.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>ECOSTRESS</dt><dd>ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>EMIT</dt><dd>Earth surface Mineral dust source InvesTigation.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>GEDI</dt><dd>Global Ecosystem Dynamics Investigation.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>HLS</dt><dd>Harmonized Landsat Sentinel-2.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>AppEEARS</dt><dd>Application for Extracting and Exploring Analysis Ready Samples — point and area subsetting of geospatial datasets.<span class="src">LP DAAC center page</span></dd></div>
+          <div class="g"><dt>CMR</dt><dd>Common Metadata Repository — NASA&#x27;s system that catalogs Earth Science data and service metadata records.<span class="src">Repository description</span></dd></div>
+          <div class="g"><dt>CMR-STAC</dt><dd>The STAC interface to CMR, queried in this repository with <code>pystac_client</code>.<span class="src">README resource table</span></dd></div>
+          <div class="g"><dt>STAC</dt><dd>SpatioTemporal Asset Catalog — a common structure for describing and cataloging spatiotemporal assets.<span class="src">stacspec.org</span></dd></div>
+          <div class="g"><dt>GLanCE30</dt><dd>A land cover dataset used by the <code>glance_access</code> notebook. The sources on this page do not expand the name, so none is given here.<span class="src">README resource table</span></dd></div>
+          <div class="g"><dt>VITALS</dt><dd>A companion repository of notebooks for working with VSWIR and TIR data from the EMIT and ECOSTRESS missions.<span class="src">Repository description</span></dd></div>
+          <div class="g"><dt>earthaccess</dt><dd>Python package used in these tutorials to search for and access Earthdata collections and granules.<span class="src">README resource table</span></dd></div>
+          <div class="g"><dt>pystac_client</dt><dd>Python client for STAC APIs, used with the CMR-STAC endpoint.<span class="src">README resource table</span></dd></div>
+          <div class="g"><dt>Granule</dt><dd>One file, or one segment, of a collection — the unit a CMR search returns.<span class="src">README usage</span></dd></div>
+      </dl>
+    </section>
 
     <details class="raw">
       <summary>Raw README.md — verbatim source</summary>
