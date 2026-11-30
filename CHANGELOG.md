@@ -9,6 +9,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+- The Score explanation, transcribed into `docs/contribution-targets.html` as a section ("What the Score means") placed directly above the 209-row table: an inline SVG of the 100-point composition and the four tier bands, the five components with their weights, four worked decompositions, the three counterexamples, and the closing rule "Score >= 90 tells you where to look; Dispatch tells you where to write". The chat widget became inline SVG so the page stays self-contained and works from `file://`.
+
 ### Added
 - Sortable columns on the 209-row table in `docs/contribution-targets.html`: click a header for ascending, again for descending, a third time to restore the ranking order. Numeric columns sort numerically (`parseFloat`, so 11905 outranks 1408 rather than sorting lexically), tier sorts A→D, status sorts by a defined order rather than alphabetically, and unmeasured cells (`·`) stay at the bottom in both directions so "no data" never reads as "worst". Keyboard: `Enter`/`Space` on a focused header. Header states exposed via `aria-sort`, with the indicator raised to 10 px / 0.5 opacity so the affordance is visible before the click.
 

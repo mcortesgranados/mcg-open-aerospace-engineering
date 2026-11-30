@@ -115,6 +115,13 @@ CSS = """
   th.sortable[aria-sort="descending"]{color:var(--blue-dark)}
   th.sortable[aria-sort="descending"]::after{content:"▼";opacity:.95}
   th.sortable:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+  .scorebar{margin:8px 0 14px;max-width:100%;overflow-x:auto}
+  .scorebar svg{display:block;width:100%;max-width:920px;height:auto}
+  blockquote{
+    margin:14px 0;padding:10px 14px;border-left:4px solid var(--note-line);
+    background:var(--note-bg);border-radius:4px;
+  }
+  blockquote p:last-child{margin:0}
   .sort-help{font-size:12px;color:var(--muted);margin:0 0 8px}
   .sort-help b{color:#2b3a4a}
   code{
@@ -161,6 +168,128 @@ CSS = """
     pre{background:#f6f8fa;color:#23272f;border:1px solid var(--line)}
     table.long thead th{position:static}
   }
+"""
+
+SCORE_SECTION = """
+    <h2 id="score">What the Score means</h2>
+
+    <p>
+      A higher Score means <strong>more of the conditions for a contribution are documented</strong> —
+      nothing more. It is a 0–100 prior over five fields, not a measurement of whether anyone answers.
+    </p>
+
+    <div class="scorebar">
+      <svg viewBox="0 0 680 262" role="img" xmlns="http://www.w3.org/2000/svg">
+        <title>Composition of the 0–100 prior score, and the four tier bands</title>
+        <desc>A stacked bar of 100 points split into process 30, licence 22, activity 22, fit 16 and channel 10 — the first two, 52 points, come from files that never change. A second strip below maps score ranges to tiers A to D.</desc>
+
+        <text x="40" y="26" font-size="14" font-weight="500" fill="#23272f">Where the 100 points come from</text>
+
+        <rect x="40"  y="44" width="180" height="34" fill="#1565c0"/>
+        <rect x="220" y="44" width="132" height="34" fill="#2e7d32"/>
+        <rect x="352" y="44" width="132" height="34" fill="#ef6c00"/>
+        <rect x="484" y="44" width="96"  height="34" fill="#7b1fa2"/>
+        <rect x="580" y="44" width="60"  height="34" fill="#5f6b7a"/>
+
+        <path d="M40 90 L40 84 M40 90 L352 90 L352 84" fill="none" stroke="#8a94a2" stroke-width="1"/>
+        <text x="196" y="106" font-size="12" fill="#5f6b7a" text-anchor="middle">documentary — 52 of 100, fixed by files</text>
+
+        <circle cx="44" cy="128" r="4" fill="#1565c0"/>
+        <text x="56" y="132" font-size="12" fill="#5f6b7a">Process 30</text>
+        <circle cx="164" cy="128" r="4" fill="#2e7d32"/>
+        <text x="176" y="132" font-size="12" fill="#5f6b7a">Licence 22</text>
+        <circle cx="284" cy="128" r="4" fill="#ef6c00"/>
+        <text x="296" y="132" font-size="12" fill="#5f6b7a">Activity 22</text>
+        <circle cx="404" cy="128" r="4" fill="#7b1fa2"/>
+        <text x="416" y="132" font-size="12" fill="#5f6b7a">Fit 16</text>
+        <circle cx="524" cy="128" r="4" fill="#5f6b7a"/>
+        <text x="536" y="132" font-size="12" fill="#5f6b7a">Channel 10</text>
+
+        <text x="340" y="164" font-size="11" fill="#8a94a2" text-anchor="middle">50</text>
+        <text x="436" y="164" font-size="11" fill="#8a94a2" text-anchor="middle">66</text>
+        <text x="520" y="164" font-size="11" fill="#8a94a2" text-anchor="middle">80</text>
+
+        <rect x="40"  y="172" width="300" height="24" fill="#1565c0" opacity="0.38"/>
+        <rect x="340" y="172" width="96"  height="24" fill="#1565c0" opacity="0.58"/>
+        <rect x="436" y="172" width="84"  height="24" fill="#1565c0" opacity="0.78"/>
+        <rect x="520" y="172" width="120" height="24" fill="#1565c0"/>
+
+        <text x="190" y="212" font-size="13" fill="#5f6b7a" text-anchor="middle">D · under 50</text>
+        <text x="388" y="212" font-size="13" fill="#5f6b7a" text-anchor="middle">C · 50–65</text>
+        <text x="478" y="212" font-size="13" fill="#5f6b7a" text-anchor="middle">B · 66–79</text>
+        <text x="580" y="212" font-size="13" fill="#5f6b7a" text-anchor="middle">A · 80+</text>
+      </svg>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Component</th><th class="num">Max</th><th>What it scores</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Process</strong></td><td class="num">30</td>
+              <td><code>open</code> 30 (guide + code of conduct + tracker) · <code>documented</code> 24 ·
+                  <code>gated</code> 12 · <code>silent</code> 6 · <code>closed</code> 0</td></tr>
+          <tr><td><strong>Licence</strong></td><td class="num">22</td>
+              <td>Apache / MIT 22 · BSD 18 · GPL / MPL 14 · GitHub "Other" 5 · none 0</td></tr>
+          <tr><td><strong>Activity</strong></td><td class="num">22</td>
+              <td>≤ 14 d 22 · ≤ 30 d 18 · ≤ 60 d 14 · ≤ 90 d 9 · else 5</td></tr>
+          <tr><td><strong>Fit</strong></td><td class="num">16</td>
+              <td>20–499★ 16 · 500–1999★ 11 · ≥ 2000★ 6 · 5–19★ 13 · under 5★ 7</td></tr>
+          <tr><td><strong>Channel</strong></td><td class="num">10</td>
+              <td>Issue tracker open — 10 · closed — 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Worked examples from the table below</h3>
+
+    <pre><code><span class="k">ncompare</span>   96 = open 30 + Apache 22 + 27d 18 + 34★ 16 + issues 10
+<span class="k">terra-ui</span>   91 = documented 24 + MIT 22 + 2d 22 + 11★ 13 + issues 10
+<span class="k">LPDAAC</span>    100 = open 30 + Apache 22 + 2d 22 + 81★ 16 + issues 10
+<span class="k">openmct</span>    67 = documented 24 + "Other" 5 + 4d 22 + 13,234★ 6 + issues 10</code></pre>
+
+    <h3>What a high Score does not mean</h3>
+
+    <p>
+      It says <strong>"the paperwork is in order and the repository is warm"</strong> — not "a
+      maintainer will reply". The two largest components, 52 points, come from files that never
+      change: a <code>CONTRIBUTING.md</code> and a <code>LICENSE</code>.
+    </p>
+
+    <ul>
+      <li>
+        <code>bingo</code> scores 94 with a guide, a conduct policy and open governance — and one
+        merged PR per quarter.
+      </li>
+      <li>
+        <code>LPDAAC-Data-Resources</code> scores <strong>100</strong> and has <strong>0 open
+        issues</strong>: nothing to join.
+      </li>
+      <li>
+        <code>openmct</code> scores 67 with 193 open PRs and a dispatch of 0.14.
+      </li>
+    </ul>
+
+    <p>
+      That is why the ranking runs twice: the Score is the <em>prior</em> and
+      <strong>Dispatch</strong> — <code>merged / (merged + open)</code> — is the <em>measurement</em>.
+      Where they disagree, believe Dispatch.
+    </p>
+
+    <p>
+      Two further limits: the Score is <strong>blind to language</strong>, so <code>fpp</code> scores
+      94 in Scala and <code>cFS</code> 95 in C; and the fit band is the weakest component, since
+      <code>spacewasm</code> (1,637★) merges 47 PRs a quarter while <code>openmct</code> (13,234★)
+      merges 10.
+    </p>
+
+    <blockquote>
+      <p>
+        Practical reading: <strong>Score ≥ 90 tells you where to look; Dispatch tells you where to
+        write.</strong>
+      </p>
+    </blockquote>
 """
 
 LEAD = """
@@ -382,7 +511,8 @@ LIMITS = """
 
     <p>
       <strong>Prior score</strong> (all 209): process 30 · licence 22 · activity 22 · fit 16 ·
-      channel 10. Tiers: A ≥ 80, B 66–79, C 50–65, D &lt; 50. Full weights, per component, in
+      channel 10. Tiers: A ≥ 80, B 66–79, C 50–65, D &lt; 50. The components and what each one
+      scores are in <a href="#score">What the Score means</a>; the full method is in
       <a href="contribution-targets.md">contribution-targets.md</a>.
     </p>
 
@@ -481,6 +611,7 @@ def main() -> int:
   <main>
 
     <div class="prose">{LEAD}{SUMMARY}
+{SCORE_SECTION}
       <h2>All 209 candidates — most to least likely</h2>
 
       <p>
