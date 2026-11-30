@@ -143,7 +143,7 @@ screening results, not a to-do list.
 The scan above answers *who publishes a contribution process*. It does not answer the question a
 contributor actually asks: **where will my pull request be reviewed?**
 
-[`contribution-targets.md`](contribution-targets.md) answers that for the 209 repositories with a push in
+[`contribution-targets.md`](contribution-targets.md) (or the same text [rendered as HTML](contribution-targets.html)) answers that for the 209 repositories with a push in
 the last four months — ranked from most to least likely, with the reasons stated. It runs in two passes:
 
 | Pass | Input | Coverage | What it can see |
