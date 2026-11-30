@@ -60,13 +60,25 @@ CSS = """
   .chip.silent{background:#eef1f4;color:#55606d;border-color:#dde2e8}
   .chip.plain{background:#f2f5f8;color:#3b4552;border-color:#e0e5eb}
   .chip.A{background:#e6f4ea;color:#1b5e20;border-color:#c8e6c9}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;margin:6px 0 4px}
-  .fact{border-bottom:1px solid var(--line-soft);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
-  .fact dt{color:var(--muted);font-size:13px;margin:0}
-  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;
-    overflow-wrap:anywhere;word-break:break-word;min-width:0}
-  .links{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:12px 0 20px}
+  .stat{border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:#fbfcfd}
+  .stat-n{display:block;font-size:22px;font-weight:600;color:var(--blue);
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat-l{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.06em;margin-top:3px}
+  .fact-groups{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 32px;margin:0 0 16px}
+  .fgroup h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--muted);font-weight:700}
+  .fgroup dl{margin:0}
+  .fact{display:grid;grid-template-columns:minmax(92px,128px) minmax(0,1fr);gap:2px 14px;
+    padding:5px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .fact dt{color:var(--muted);font-size:12.5px;margin:0}
+  .fact dd{margin:0;font-size:13px;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  .links{list-style:none;padding:0;margin:2px 0 0;display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
   .links li{margin:0}
+  .links a{display:inline-block;padding:3px 11px;border:1px solid var(--line);border-radius:14px;
+    background:#fbfcfd;text-decoration:none;color:var(--blue)}
+  .links a:hover{background:#eef4fb;border-color:#c6d9f7}
   .readme{border-top:1px solid var(--line);margin-top:6px}
   .readme img{max-width:100%;height:auto}
   .readme table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 14px;
@@ -102,6 +114,7 @@ CSS = """
   .glossary .src{font-size:11px;color:#7a4a46;display:block;margin-top:1px}
   footer.foot{padding:10px 4px 2px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
   footer.foot a{color:var(--blue);text-decoration:none}
+  @media (max-width:880px){.fact-groups{grid-template-columns:1fr}}
   @media (max-width:640px){.page{padding:3px}main{padding:10px 9px 14px}.fact{flex-direction:column;gap:2px}.fact dd{text-align:left}}
   @media print{body{background:#fff}.page{padding:0}main{border:0;padding:0}details.raw{display:none}}
 """
@@ -303,35 +316,45 @@ def build(full_name: str) -> int:
     slug = f"{owner}-{repo}"
     out = OUT_DIR / f"{slug}.html"
 
-    facts = [
-        ("Owner", owner),
-        ("Repository", repo),
-        ("Description", meta.get("description") or "—"),
-        ("Language", meta.get("language") or "—"),
-        ("Licence", f"{licence_id} — {licence}" if licence_id != "none" else "none declared"),
-        ("Created", (meta.get("created_at") or "")[:10]),
-        ("Last push", (meta.get("pushed_at") or "").replace("T", " ")[:16] + " UTC"),
+    stats = [
         ("Stars", meta.get("stargazers_count")),
         ("Forks", meta.get("forks_count")),
-        ("Watchers", meta.get("subscribers_count", "—")),
+        ("Watchers", meta.get("subscribers_count")),
         ("Open issues", meta.get("open_issues_count")),
+    ]
+    repo_facts = [
+        ("Owner", owner),
+        ("Repository", repo),
+        ("Language", meta.get("language") or "—"),
+        ("Licence", licence_id if licence_id != "none" else "none declared"),
+        ("Created", (meta.get("created_at") or "")[:10]),
+        ("Last push", (meta.get("pushed_at") or "").replace("T", " ")[:16] + " UTC"),
         ("Default branch", branch),
         ("Size", f"{meta.get('size', 0):,} KB"),
         ("Archived", "yes" if meta.get("archived") else "no"),
         ("Topics", ", ".join(meta.get("topics") or []) or "—"),
         ("Homepage", meta.get("homepage") or "—"),
     ]
+    scan_facts = []
     if row:
-        facts += [
-            ("Contribution status", status),
-            ("Contribution guide", row.get("GuideSource") or "none found"),
+        scan_facts = [
+            ("Status", status),
+            ("Guide", row.get("GuideSource") or "none found"),
             ("Issue tracker", "open" if str(row.get("IssuesEnabled")).lower() in ("true", "-1") else "closed"),
-            ("Captured in registry", (row.get("CapturedOn") or "")[:10]),
+            ("Captured", (row.get("CapturedOn") or "")[:10]),
         ]
 
-    fact_rows = "\n".join(
-        f'          <div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in facts
-    )
+    def fact_rows(items: list[tuple[str, object]]) -> str:
+        return "\n".join(
+            f'            <div class="fact"><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in items
+        )
+
+    def stat_tile(label: str, value: object) -> str:
+        shown = "—" if value is None else f"{int(value):,}" if isinstance(value, int) else value
+        return (
+            f'        <div class="stat"><span class="stat-n">{esc(shown)}</span>'
+            f'<span class="stat-l">{esc(label)}</span></div>'
+        )
 
     link_items = [
         f'<a href="https://github.com/{owner}/{repo}" target="_blank" rel="noopener">Repository on GitHub</a>',
@@ -352,8 +375,7 @@ def build(full_name: str) -> int:
         f'<span class="chip {esc(status)}">{esc(status)}</span>',
         f'<span class="chip plain">{esc(licence_id)}</span>',
         f'<span class="chip plain">{esc(meta.get("language") or "unknown")}</span>',
-        f'<span class="chip plain">{esc(meta.get("stargazers_count"))} stars</span>',
-        f'<span class="chip plain">{esc(meta.get("forks_count"))} forks</span>',
+
     ]
 
     rewrite_note = ""
@@ -423,9 +445,26 @@ def build(full_name: str) -> int:
     </div>
 
     <h2>Basic information</h2>
-    <dl class="facts">
-{fact_rows}
-    </dl>
+
+    <div class="stats">
+{"".join(stat_tile(l, v) for l, v in stats)}
+    </div>
+
+    <div class="fact-groups">
+      <section class="fgroup">
+        <h3>Repository</h3>
+        <dl>
+{fact_rows(repo_facts)}
+        </dl>
+      </section>
+      <section class="fgroup">
+        <h3>Contribution scan</h3>
+        <dl>
+{fact_rows(scan_facts) if scan_facts else chr(8212)}
+        </dl>
+        <p class="note">Scan fields come from this project&#39;s registry capture, not from GitHub today.</p>
+      </section>
+    </div>
 
     <ul class="links">
       {"".join(f"<li>{item}</li>" for item in link_items)}

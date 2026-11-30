@@ -35,13 +35,25 @@
   .chip.silent{background:#eef1f4;color:#55606d;border-color:#dde2e8}
   .chip.plain{background:#f2f5f8;color:#3b4552;border-color:#e0e5eb}
   .chip.A{background:#e6f4ea;color:#1b5e20;border-color:#c8e6c9}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px 22px;margin:6px 0 4px}
-  .fact{border-bottom:1px solid var(--line-soft);padding:5px 0;display:flex;justify-content:space-between;gap:12px}
-  .fact dt{color:var(--muted);font-size:13px;margin:0}
-  .fact dd{margin:0;font-size:13.5px;text-align:right;font-variant-numeric:tabular-nums;
-    overflow-wrap:anywhere;word-break:break-word;min-width:0}
-  .links{list-style:none;padding:0;margin:6px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px;margin:12px 0 20px}
+  .stat{border:1px solid var(--line);border-radius:5px;padding:9px 12px;background:#fbfcfd}
+  .stat-n{display:block;font-size:22px;font-weight:600;color:var(--blue);
+    font-variant-numeric:tabular-nums;line-height:1.15}
+  .stat-l{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;
+    letter-spacing:.06em;margin-top:3px}
+  .fact-groups{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:4px 32px;margin:0 0 16px}
+  .fgroup h3{margin:0 0 4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;
+    color:var(--muted);font-weight:700}
+  .fgroup dl{margin:0}
+  .fact{display:grid;grid-template-columns:minmax(92px,128px) minmax(0,1fr);gap:2px 14px;
+    padding:5px 0;border-bottom:1px solid var(--line-soft);align-items:baseline}
+  .fact dt{color:var(--muted);font-size:12.5px;margin:0}
+  .fact dd{margin:0;font-size:13px;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  .links{list-style:none;padding:0;margin:2px 0 0;display:flex;gap:8px;flex-wrap:wrap;font-size:13px}
   .links li{margin:0}
+  .links a{display:inline-block;padding:3px 11px;border:1px solid var(--line);border-radius:14px;
+    background:#fbfcfd;text-decoration:none;color:var(--blue)}
+  .links a:hover{background:#eef4fb;border-color:#c6d9f7}
   .readme{border-top:1px solid var(--line);margin-top:6px}
   .readme img{max-width:100%;height:auto}
   .readme table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0 14px;
@@ -77,6 +89,7 @@
   .glossary .src{font-size:11px;color:#7a4a46;display:block;margin-top:1px}
   footer.foot{padding:10px 4px 2px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
   footer.foot a{color:var(--blue);text-decoration:none}
+  @media (max-width:880px){.fact-groups{grid-template-columns:1fr}}
   @media (max-width:640px){.page{padding:3px}main{padding:10px 9px 14px}.fact{flex-direction:column;gap:2px}.fact dd{text-align:left}}
   @media print{body{background:#fff}.page{padding:0}main{border:0;padding:0}details.raw{display:none}}
 </style>
@@ -98,32 +111,43 @@
     <p class="lede">This repository is a place to find data user resources that demonstrate how to use LP DAAC tools, services, and data.</p>
 
     <div class="chips">
-      <span class="chip open">open</span><span class="chip plain">Apache-2.0</span><span class="chip plain">Jupyter Notebook</span><span class="chip plain">81 stars</span><span class="chip plain">39 forks</span>
+      <span class="chip open">open</span><span class="chip plain">Apache-2.0</span><span class="chip plain">Jupyter Notebook</span>
     </div>
 
     <h2>Basic information</h2>
-    <dl class="facts">
-          <div class="fact"><dt>Owner</dt><dd>nasa</dd></div>
-          <div class="fact"><dt>Repository</dt><dd>LPDAAC-Data-Resources</dd></div>
-          <div class="fact"><dt>Description</dt><dd>This repository is a place to find data user resources that demonstrate how to use LP DAAC tools, services, and data.</dd></div>
-          <div class="fact"><dt>Language</dt><dd>Jupyter Notebook</dd></div>
-          <div class="fact"><dt>Licence</dt><dd>Apache-2.0 — Apache License 2.0</dd></div>
-          <div class="fact"><dt>Created</dt><dd>2022-12-30</dd></div>
-          <div class="fact"><dt>Last push</dt><dd>2026-11-27 14:33 UTC</dd></div>
-          <div class="fact"><dt>Stars</dt><dd>81</dd></div>
-          <div class="fact"><dt>Forks</dt><dd>39</dd></div>
-          <div class="fact"><dt>Watchers</dt><dd>13</dd></div>
-          <div class="fact"><dt>Open issues</dt><dd>2</dd></div>
-          <div class="fact"><dt>Default branch</dt><dd>main</dd></div>
-          <div class="fact"><dt>Size</dt><dd>32,695 KB</dd></div>
-          <div class="fact"><dt>Archived</dt><dd>no</dd></div>
-          <div class="fact"><dt>Topics</dt><dd>lpdaac</dd></div>
-          <div class="fact"><dt>Homepage</dt><dd>https://www.earthdata.nasa.gov/centers/lp-daac</dd></div>
-          <div class="fact"><dt>Contribution status</dt><dd>open</dd></div>
-          <div class="fact"><dt>Contribution guide</dt><dd>CONTRIBUTING.md</dd></div>
-          <div class="fact"><dt>Issue tracker</dt><dd>open</dd></div>
-          <div class="fact"><dt>Captured in registry</dt><dd>2026-11-29</dd></div>
-    </dl>
+
+    <div class="stats">
+        <div class="stat"><span class="stat-n">81</span><span class="stat-l">Stars</span></div>        <div class="stat"><span class="stat-n">39</span><span class="stat-l">Forks</span></div>        <div class="stat"><span class="stat-n">13</span><span class="stat-l">Watchers</span></div>        <div class="stat"><span class="stat-n">2</span><span class="stat-l">Open issues</span></div>
+    </div>
+
+    <div class="fact-groups">
+      <section class="fgroup">
+        <h3>Repository</h3>
+        <dl>
+            <div class="fact"><dt>Owner</dt><dd>nasa</dd></div>
+            <div class="fact"><dt>Repository</dt><dd>LPDAAC-Data-Resources</dd></div>
+            <div class="fact"><dt>Language</dt><dd>Jupyter Notebook</dd></div>
+            <div class="fact"><dt>Licence</dt><dd>Apache-2.0</dd></div>
+            <div class="fact"><dt>Created</dt><dd>2022-12-30</dd></div>
+            <div class="fact"><dt>Last push</dt><dd>2026-11-27 14:33 UTC</dd></div>
+            <div class="fact"><dt>Default branch</dt><dd>main</dd></div>
+            <div class="fact"><dt>Size</dt><dd>32,695 KB</dd></div>
+            <div class="fact"><dt>Archived</dt><dd>no</dd></div>
+            <div class="fact"><dt>Topics</dt><dd>lpdaac</dd></div>
+            <div class="fact"><dt>Homepage</dt><dd>https://www.earthdata.nasa.gov/centers/lp-daac</dd></div>
+        </dl>
+      </section>
+      <section class="fgroup">
+        <h3>Contribution scan</h3>
+        <dl>
+            <div class="fact"><dt>Status</dt><dd>open</dd></div>
+            <div class="fact"><dt>Guide</dt><dd>CONTRIBUTING.md</dd></div>
+            <div class="fact"><dt>Issue tracker</dt><dd>open</dd></div>
+            <div class="fact"><dt>Captured</dt><dd>2026-11-29</dd></div>
+        </dl>
+        <p class="note">Scan fields come from this project&#39;s registry capture, not from GitHub today.</p>
+      </section>
+    </div>
 
     <ul class="links">
       <li><a href="https://github.com/nasa/LPDAAC-Data-Resources" target="_blank" rel="noopener">Repository on GitHub</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/issues" target="_blank" rel="noopener">Issue tracker</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/README.md" target="_blank" rel="noopener">README source</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">CONTRIBUTING.md</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener">CODE_OF_CONDUCT.md</a></li><li><a href="https://github.com/nasa/LPDAAC-Data-Resources/blob/main/LICENSE.md" target="_blank" rel="noopener">LICENSE.md</a></li><li><a href="https://www.earthdata.nasa.gov/centers/lp-daac" target="_blank" rel="noopener">Project homepage</a></li>
