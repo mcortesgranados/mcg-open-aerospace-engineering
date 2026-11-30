@@ -7,6 +7,8 @@ This one answers a different and more practical question:
 > Of the 209 repositories with a push in the last four months, where is an
 > outside pull request most likely to be reviewed and merged?
 
+Rendered as a single page carrying all 209 rows: [`contribution-targets.html`](contribution-targets.html).
+
 Window: **122 days** before the capture, 2026-11-27 14:33:35. Candidates: **209** of 636.
 
 ## The ranking is a prior, not a measurement

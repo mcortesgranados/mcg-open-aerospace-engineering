@@ -276,6 +276,8 @@ def main() -> int:
         "> Of the 209 repositories with a push in the last four months, where is an",
         "> outside pull request most likely to be reviewed and merged?",
         "",
+        "Rendered as a single page carrying all 209 rows: [`contribution-targets.html`](contribution-targets.html).",
+        "",
         f"Window: **{WINDOW_DAYS} days** before the capture, {captured or 'unknown'}. "
         f"Candidates: **{len(cands)}** of 636.",
         "",
