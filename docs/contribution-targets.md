@@ -8,6 +8,7 @@ This one answers a different and more practical question:
 > outside pull request most likely to be reviewed and merged?
 
 Rendered as a single page carrying all 209 rows: [`contribution-targets.html`](contribution-targets.html).
+This report as a document: [`contribution-targets-report.html`](contribution-targets-report.html).
 
 Window: **122 days** before the capture, 2026-11-27 14:33:35. Candidates: **209** of 636.
 

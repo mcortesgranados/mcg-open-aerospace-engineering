@@ -1,0 +1,3991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contribution targets — the recently active repositories, ranked</title>
+<meta name="description" content="Full report: the 209 recently active NASA repositories ranked by the probability that an outside pull request is reviewed, with the measured cohort read page by page.">
+<style>
+  :root{
+    --bg:#fafbfc; --panel:#fff; --line:#e0e0e0; --line-soft:#eef1f4; --text:#23272f;
+    --muted:#5f6b7a; --blue:#1565c0; --blue-dark:#0d47a1; --green:#2e7d32;
+    --purple:#7b1fa2; --note-bg:#e3f2fd; --note-line:#1976d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:'Segoe UI',Arial,sans-serif;font-size:15.5px;line-height:1.6;
+  }
+  .page{margin:0;padding:6px}
+  .topbar{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+    padding:8px 4px 10px;border-bottom:1px solid var(--line);margin-bottom:8px;
+  }
+  .eyebrow{
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin:0;
+  }
+  .topbar .meta{margin:0;color:var(--muted);font-size:12.5px}
+  .topbar a{color:var(--blue);text-decoration:none;border-bottom:1px solid #cfe0f5}
+  main{
+    background:var(--panel);border:1px solid var(--line);border-radius:4px;
+    padding:12px 16px 18px;
+  }
+  .doc{max-width:1400px}
+  h1{
+    color:var(--blue);font-size:clamp(24px,2.5vw,31px);line-height:1.16;
+    letter-spacing:-.01em;margin:4px 0 10px;
+  }
+  h2{
+    color:var(--green);font-size:19.5px;line-height:1.28;margin:26px 0 8px;
+    padding-bottom:4px;border-bottom:1px solid var(--line-soft);
+  }
+  h3{color:var(--purple);font-size:15.5px;margin:18px 0 5px}
+  p{margin:0 0 10px}
+  strong{color:#11151b}
+  em{color:#3b4552}
+  a{color:var(--blue)}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin:0 0 6px}
+  hr{border:0;border-top:1px solid var(--line-soft);margin:20px 0}
+  blockquote{
+    margin:14px 0;padding:11px 16px;border-left:4px solid var(--note-line);
+    background:var(--note-bg);border-radius:5px;color:#1c3242;
+  }
+  blockquote p:last-child{margin:0}
+  code{
+    padding:1px 4px;border:1px solid #e6e9ed;border-radius:3px;background:#f3f5f7;
+    color:var(--blue-dark);font-family:Consolas,'Courier New',monospace;font-size:.88em;
+  }
+  pre{margin:12px 0 14px;padding:12px 14px;background:#1e242c;color:#e8eef5;border-radius:5px;overflow-x:auto}
+  pre code{background:transparent;border:0;padding:0;color:inherit;font-size:12.5px;font-family:Consolas,'Courier New',monospace}
+  /* tables: the report is mostly tables, so they get the tight treatment */
+  .tw{width:100%;max-width:100%;overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:4px}
+  .tw.fluid{overflow:visible}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel)}
+  th{
+    padding:5px 8px;background:#f2f5f8;color:var(--blue);font-size:11px;font-weight:700;
+    text-align:left;white-space:nowrap;border-bottom:1px solid #d7dde3;
+    letter-spacing:.02em;text-transform:uppercase;
+  }
+  td{padding:4px 8px;border-top:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:nth-child(even){background:#fcfdfe}
+  tbody tr:hover{background:#f2f8ff}
+  /* separate borders: with border-collapse the pinned cell leaks the row
+     scrolling underneath it through the shared border */
+  .tw.fluid table{border-collapse:separate;border-spacing:0}
+  .tw.fluid thead th{
+    position:sticky;top:0;z-index:3;background:#f2f5f8;
+    box-shadow:inset 0 -1px 0 #d7dde3,0 1px 0 #d7dde3;
+  }
+  td:first-child{font-variant-numeric:tabular-nums}
+  /* the contents block, built from the toc extension */
+  .toc{
+    border:1px solid var(--line);border-radius:4px;background:#fbfcfd;
+    padding:10px 14px;margin:0 0 18px;
+  }
+  .toc summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--blue);list-style:none}
+  .toc summary::-webkit-details-marker{display:none}
+  .toc summary::before{content:"+ ";font-weight:700}
+  .toc[open] summary::before{content:"– "}
+  .toc ul{margin:8px 0 0;padding-left:18px;columns:2;column-gap:34px}
+  .toc li{margin:0 0 4px;font-size:13px;break-inside:avoid}
+  .toc a{text-decoration:none;color:#2b3a4a}
+  .toc a:hover{color:var(--blue);text-decoration:underline}
+  footer.foot{padding:10px 4px 2px;margin-top:10px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  footer.foot a{color:var(--blue);text-decoration:none}
+  @media (max-width:1150px){
+    .tw.fluid{overflow-x:auto}
+    .tw.fluid thead th{position:static}
+    .toc ul{columns:1}
+  }
+  @media (max-width:640px){
+    .page{padding:3px}
+    main{padding:10px 9px 14px}
+  }
+  @media print{
+    body{background:#fff}
+    .page{padding:0}
+    main{border:0;padding:0}
+    .tw,.tw.fluid{overflow:visible}
+    .tw.fluid thead th{position:static}
+    pre{background:#f6f8fa;color:#23272f;border:1px solid var(--line)}
+    .toc{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar">
+    <p class="eyebrow">Open Aerospace Engineering · contribution analysis · full report</p>
+    <p class="meta">
+      29 November 2026 · 209 candidates · 15 measured ·
+      source <a href="contribution-targets.md">contribution-targets.md</a> ·
+      <a href="contribution-targets.html">ranked table view</a> ·
+      <a href="../AI_CONTEXT.md">AI_CONTEXT.md</a>
+    </p>
+  </div>
+
+  <main>
+    <div class="doc">
+      <h1>Contribution targets — the recently active repositories, ranked</h1>
+
+      <details class="toc">
+        <summary>Contents</summary>
+        <div class="toc">
+<ul>
+<li><a href="#the-ranking-is-a-prior-not-a-measurement">The ranking is a prior, not a measurement</a></li>
+<li><a href="#shape-of-the-result">Shape of the result</a></li>
+<li><a href="#the-measured-cohort-15-repositories-read-page-by-page">The measured cohort — 15 repositories read page by page</a><ul>
+<li><a href="#1-nasaterra-ui-components-strong">1. nasa/terra-ui-components - Strong</a></li>
+<li><a href="#2-nasancompare-strong">2. nasa/ncompare - Strong</a></li>
+<li><a href="#3-nasacfs-strong-domain-gated">3. nasa/cFS - Strong, domain-gated</a></li>
+<li><a href="#4-nasaspacewasm-strong-language-gated">4. nasa/spacewasm - Strong, language-gated</a></li>
+<li><a href="#5-nasafprime-strong-large">5. nasa/fprime - Strong, large</a></li>
+<li><a href="#6-nasafpp-strong-language-gated">6. nasa/fpp - Strong, language-gated</a></li>
+<li><a href="#7-nasacommon-metadata-repository-good-language-gated">7. nasa/Common-Metadata-Repository - Good, language-gated</a></li>
+<li><a href="#8-nasammt-good-backlogged">8. nasa/mmt - Good, backlogged</a></li>
+<li><a href="#9-nasacfe-conditional-latency">9. nasa/cFE - Conditional, latency</a></li>
+<li><a href="#10-nasagesdisc-meditor-conditional-bottlenecked">10. nasa/gesdisc-meditor - Conditional, bottlenecked</a></li>
+<li><a href="#11-nasalpdaac-data-resources-pr-only-nothing-to-pick-up">11. nasa/LPDAAC-Data-Resources - PR-only: nothing to pick up</a></li>
+<li><a href="#12-nasagedi-data-resources-pr-only-nothing-to-pick-up">12. nasa/GEDI-Data-Resources - PR-only: nothing to pick up</a></li>
+<li><a href="#13-nasabingo-process-without-capacity">13. nasa/bingo - Process without capacity</a></li>
+<li><a href="#14-nasavitals-pr-only-too-small-to-read">14. nasa/VITALS - PR-only, too small to read</a></li>
+<li><a href="#15-nasaopenmct-skip-queue-exceeds-capacity">15. nasa/openmct - Skip: queue exceeds capacity</a></li>
+</ul>
+</li>
+<li><a href="#where-the-prior-was-wrong">Where the prior was wrong</a></li>
+<li><a href="#top-40-by-score">Top 40 by score</a></li>
+<li><a href="#tier-a-best-odds-process-published-licence-clear-recently-pushed-right-size">Tier A — best odds: process published, licence clear, recently pushed, right size</a></li>
+<li><a href="#tier-b-good-odds-one-defect-no-conduct-policy-larger-project-or-slower-cadence">Tier B — good odds, one defect (no conduct policy, larger project, or slower cadence)</a></li>
+<li><a href="#tier-c-workable-but-expect-friction">Tier C — workable but expect friction</a></li>
+<li><a href="#tier-d-not-worth-a-first-contribution">Tier D — not worth a first contribution</a></li>
+<li><a href="#active-but-not-recommended">Active but not recommended</a></li>
+<li><a href="#how-to-use-this">How to use this</a></li>
+<li><a href="#limits-stated-plainly">Limits, stated plainly</a></li>
+</ul>
+</div>
+
+      </details>
+
+<p>Companion to <a href="issues/silent/README.md">the silent-repository dossiers</a> and the
+<a href="contributions.md">contribution ledger</a>. Those answer <em>who publishes a process</em>.
+This one answers a different and more practical question:</p>
+<blockquote>
+<p>Of the 209 repositories with a push in the last four months, where is an
+outside pull request most likely to be reviewed and merged?</p>
+</blockquote>
+<p>Rendered as a single page carrying all 209 rows: <a href="contribution-targets.html"><code>contribution-targets.html</code></a>.
+This report as a document: <a href="contribution-targets-report.html"><code>contribution-targets-report.html</code></a>.</p>
+<p>Window: <strong>122 days</strong> before the capture, 2026-11-27 14:33:35. Candidates: <strong>209</strong> of 636.</p>
+<h2 id="the-ranking-is-a-prior-not-a-measurement">The ranking is a prior, not a measurement</h2>
+<p>Nobody can compute the probability that a maintainer answers a stranger. What
+follows is a documented heuristic built from the captured fields, with the
+weights written down so the order can be argued with rather than trusted.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Max</th>
+<th>What it is trying to capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Process</strong></td>
+<td>30</td>
+<td>Is there a stated route for outside work? guide + conduct + tracker 30, guide + tracker 24, guide but tracker closed 12, tracker only 6, neither 0.</td>
+</tr>
+<tr>
+<td><strong>Licence</strong></td>
+<td>22</td>
+<td>Can the contribution legally land? Apache/MIT 22, BSD 18, copyleft 14, GitHub "Other" 5, none 0.</td>
+</tr>
+<tr>
+<td><strong>Activity</strong></td>
+<td>22</td>
+<td>Is the project alive? ≤14 d 22, ≤30 d 18, ≤60 d 14, ≤90 d 9, else 5.</td>
+</tr>
+<tr>
+<td><strong>Fit</strong></td>
+<td>16</td>
+<td>Is one PR visible? 20–499 ★ 16, 5–19 ★ 13, 500–1999 ★ 11, &lt;5 ★ 7, ≥2000 ★ 6.</td>
+</tr>
+<tr>
+<td><strong>Channel</strong></td>
+<td>10</td>
+<td>Is there an open issue tracker to discuss in first?</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tiers: <strong>A</strong> ≥ 80, <strong>B</strong> 66–79, <strong>C</strong> 50–65, <strong>D</strong> &lt; 50.</p>
+<p><strong>What the score cannot see.</strong> Whether a maintainer actually replies. Whether
+the last ten outside PRs were merged or ignored. Whether the guide is current or
+a 2019 template. Those are page-level facts, so they were checked by hand for the
+top of the list — those rows are marked ✔ and get a full reading; every other row
+is screening data only and its position is a prior, not a finding.</p>
+<h2 id="shape-of-the-result">Shape of the result</h2>
+<ul>
+<li><strong>209</strong> repositories inside the four-month window.</li>
+<li>Tier A: <strong>45</strong> · B: <strong>53</strong> · C: <strong>64</strong> · D: <strong>47</strong>.</li>
+<li>By contribution status: silent 108, documented 85, open 10, closed 4, gated 2.</li>
+</ul>
+<h2 id="the-measured-cohort-15-repositories-read-page-by-page">The measured cohort — 15 repositories read page by page</h2>
+<p>For these, the prior was replaced by observation. Four numbers come from the
+GitHub API on the capture date: open issues, open PRs, PRs merged in the
+preceding 90 days, and how many distinct people those merges belong to.</p>
+<p><strong>Dispatch</strong> is <code>merged / (merged + open)</code> — the share of incoming work that
+actually lands. It is the single most predictive number here: it separates
+projects that are reviewed from projects that merely accept pull requests.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Measured #</th>
+<th>Repository</th>
+<th>Verdict</th>
+<th>Merged 90 d</th>
+<th>Open PRs</th>
+<th>Dispatch</th>
+<th>Open issues</th>
+<th>Authors</th>
+<th>Prior rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/terra-ui-components">nasa/terra-ui-components</a></td>
+<td>Strong</td>
+<td>42</td>
+<td>11</td>
+<td>0.79</td>
+<td>9</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/ncompare">nasa/ncompare</a></td>
+<td>Strong</td>
+<td>6</td>
+<td>4</td>
+<td>0.6</td>
+<td>19</td>
+<td>5</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/cFS">nasa/cFS</a></td>
+<td>Strong, domain-gated</td>
+<td>53</td>
+<td>17</td>
+<td>0.76</td>
+<td>83</td>
+<td>8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/spacewasm">nasa/spacewasm</a></td>
+<td>Strong, language-gated</td>
+<td>47</td>
+<td>10</td>
+<td>0.82</td>
+<td>13</td>
+<td>10</td>
+<td>20</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/fprime">nasa/fprime</a></td>
+<td>Strong, large</td>
+<td>48</td>
+<td>14</td>
+<td>0.77</td>
+<td>86</td>
+<td>19</td>
+<td>18</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/fpp">nasa/fpp</a></td>
+<td>Strong, language-gated</td>
+<td>45</td>
+<td>3</td>
+<td>0.94</td>
+<td>87</td>
+<td>8</td>
+<td>12</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/Common-Metadata-Repository">nasa/Common-Metadata-Repository</a></td>
+<td>Good, language-gated</td>
+<td>32</td>
+<td>6</td>
+<td>0.84</td>
+<td>19</td>
+<td>8</td>
+<td>6</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/mmt">nasa/mmt</a></td>
+<td>Good, backlogged</td>
+<td>16</td>
+<td>18</td>
+<td>0.47</td>
+<td>18</td>
+<td>4</td>
+<td>5</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/cFE">nasa/cFE</a></td>
+<td>Conditional, latency</td>
+<td>34</td>
+<td>41</td>
+<td>0.45</td>
+<td>59</td>
+<td>8</td>
+<td>21</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/gesdisc-meditor">nasa/gesdisc-meditor</a></td>
+<td>Conditional, bottlenecked</td>
+<td>2</td>
+<td>3</td>
+<td>0.4</td>
+<td>20</td>
+<td>2</td>
+<td>15</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/LPDAAC-Data-Resources">nasa/LPDAAC-Data-Resources</a></td>
+<td>PR-only: nothing to pick up</td>
+<td>1</td>
+<td>2</td>
+<td>0.33</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/GEDI-Data-Resources">nasa/GEDI-Data-Resources</a></td>
+<td>PR-only: nothing to pick up</td>
+<td>1</td>
+<td>2</td>
+<td>0.33</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/bingo">nasa/bingo</a></td>
+<td>Process without capacity</td>
+<td>1</td>
+<td>1</td>
+<td>0.5</td>
+<td>5</td>
+<td>1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/VITALS">nasa/VITALS</a></td>
+<td>PR-only, too small to read</td>
+<td>3</td>
+<td>0</td>
+<td>1.0</td>
+<td>0</td>
+<td>2</td>
+<td>13</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/openmct">nasa/openmct</a></td>
+<td>Skip: queue exceeds capacity</td>
+<td>10</td>
+<td>60</td>
+<td>0.14</td>
+<td>40</td>
+<td>3</td>
+<td>96</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Small samples are labelled as such in the readings. A dispatch of 1.00 built on
+three merges and no open PRs is not evidence of responsiveness; it is an absence
+of data.</p>
+</blockquote>
+<h3 id="1-nasaterra-ui-components-strong">1. nasa/terra-ui-components - Strong</h3>
+<p>Prior score <strong>91</strong> (tier A, rank 16) · documented · MIT License · pushed 2 d before the capture · 11 ★</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td>11</td>
+<td>42</td>
+<td>8</td>
+<td>0.79</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 91 - contribution guide + open tracker, no code of conduct; MIT; pushed 2d ago; 11 stars - very small, audience may be thin; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md is a 322-byte pointer to terra-ui.netlify.app/about/contributing/ - real guidance, hosted outside the repository</p>
+<p><strong>Why this probability:</strong> The strongest measured combination in the cohort: 42 merges in 90 days into a single component library, with eight distinct people landing work. Two handles in the merged set (benforshey, LiamHeffernan) do not look like staff accounts, which is the closest thing to evidence that an outside contributor is welcome - I did not verify their affiliation, only that the project merges work from more than a handful of recurring names. Nine open issues is the right size: enough to find work, few enough that yours is not invisible. The one soft spot is licensing: LICENSE.md carries the MIT notice of A Beautiful Site, LLC (the Shoelace lineage the components build on), not a NASA copyright line, and no contributor agreement is published.</p>
+<p><strong>Where to start:</strong> #121 (location placeholder allows an unintended new plot) or #118 (generalise layer diffing in terra-map). Avoid #76 and #79 - both already have open PRs (#124, #126).</p>
+<h3 id="2-nasancompare-strong">2. nasa/ncompare - Strong</h3>
+<p>Prior score <strong>96</strong> (tier A, rank 3) · open · Apache License 2.0 · pushed 27 d before the capture · 34 ★</p>
+<blockquote>
+<p>Compare the structure of two netCDF (or HDF5) files</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>4</td>
+<td>6</td>
+<td>5</td>
+<td>0.6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 96 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 27d ago; 34 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> 7.4 KB guide: protected develop/main, feature/issue-N branches, changelog entry per PR, tests required per PR, review conventions</p>
+<p><strong>Why this probability:</strong> Lower throughput than the large projects but the best odds of a <em>substantive</em> first review. Nineteen open issues, and the ones visible on the tracker were all filed by the same maintainer (danielfromearth) with a precise title and a proposed direction - the triage work a newcomer usually has to do is already done. The process is unusually explicit for a 34-star tool, which cuts both ways: your PR will be held to the changelog and test conventions, and it will be read. Dispatch of 0.60 on a base of six merges is a small sample; treat it as 'steady', not 'fast'.</p>
+<p><strong>Where to start:</strong> #366 (route colour through the Outputter instead of mutating colorama globals) is the cleanest bounded refactor. #363 (h5py imported before netCDF4 breaks the CLI on Linux) is a real user-facing bug open since 30 August.</p>
+<h3 id="3-nasacfs-strong-domain-gated">3. nasa/cFS - Strong, domain-gated</h3>
+<p>Prior score <strong>95</strong> (tier A, rank 4) · open · Apache License 2.0 · pushed 0 d before the capture · 1597 ★</p>
+<blockquote>
+<p>The Core Flight System (cFS)</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>83</td>
+<td>17</td>
+<td>53</td>
+<td>8</td>
+<td>0.76</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 95 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 0d ago; 1597 stars - mid-size, review queue is longer; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md plus a coding standard, and two open issues labelled 'good first issue' (cFE has three; no other repository in this cohort uses the label)</p>
+<p><strong>Why this probability:</strong> Highest raw throughput here, and the only project that explicitly maintains entry-level labels. The obstacle is not process but physics: this is C flight software with a mandated coding standard, a formal review culture, and a domain vocabulary (software bus, table services, apps) that takes weeks to absorb. High probability of review, low probability that a casual PR is the right shape.</p>
+<p><strong>Where to start:</strong> Filter the tracker by the 'good first issue' label - there are two open.</p>
+<h3 id="4-nasaspacewasm-strong-language-gated">4. nasa/spacewasm - Strong, language-gated</h3>
+<p>Prior score <strong>89</strong> (tier A, rank 20) · documented · Apache License 2.0 · pushed 4 d before the capture · 1637 ★</p>
+<blockquote>
+<p>A flight-compliant WebAssembly interpreter.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13</td>
+<td>10</td>
+<td>47</td>
+<td>10</td>
+<td>0.82</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 89 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 4d ago; 1637 stars - mid-size, review queue is longer; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; no code of conduct</p>
+<p><strong>Why this probability:</strong> The surprise of the cohort. 1,637 stars and still merging 47 PRs per quarter from ten people, which is unusual at that size - most projects this popular have a queue. Thirteen open issues is workable. The gate is Rust plus WASM runtime internals; there is no beginner path here, but for someone who already writes Rust this is the highest-throughput realistic target.</p>
+<h3 id="5-nasafprime-strong-large">5. nasa/fprime - Strong, large</h3>
+<p>Prior score <strong>90</strong> (tier A, rank 18) · open · Apache License 2.0 · pushed 0 d before the capture · 11905 ★</p>
+<blockquote>
+<p>F´ - A flight software and embedded systems framework</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>86</td>
+<td>14</td>
+<td>48</td>
+<td>19</td>
+<td>0.77</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 90 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 0d ago; 11905 stars - large project, PR competes with a backlog; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md, code of conduct and governance all present - the complete process set</p>
+<p><strong>Why this probability:</strong> Nineteen distinct authors in 90 days is the widest contributor base measured, and the handle set does not look like a single team (I did not verify individual affiliations). The complete process trio (guide, conduct, governance) means expectations are written down. Against that: 11,905 stars, 86 open issues, and a rigorous C++ flight-software standard. Your PR will be reviewed; it will also be compared to work by people who do this full time. Good second contribution, difficult first one.</p>
+<h3 id="6-nasafpp-strong-language-gated">6. nasa/fpp - Strong, language-gated</h3>
+<p>Prior score <strong>94</strong> (tier A, rank 12) · documented · Apache License 2.0 · pushed 11 d before the capture · 125 ★</p>
+<blockquote>
+<p>F Prime Prime: A modeling language for F Prime</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>87</td>
+<td>3</td>
+<td>45</td>
+<td>8</td>
+<td>0.94</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 94 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 11d ago; 125 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; no code of conduct</p>
+<p><strong>Why this probability:</strong> The highest dispatch ratio in the cohort - 45 merges against 3 open PRs means almost nothing sits unanswered. FPP is F´'s modelling and analysis tool, written in Scala, with a formal-methods flavour. Excellent odds if you write Scala; near zero otherwise. The 87 open issues suggest the maintainers themselves are the bottleneck for new work even though PRs clear fast.</p>
+<h3 id="7-nasacommon-metadata-repository-good-language-gated">7. nasa/Common-Metadata-Repository - Good, language-gated</h3>
+<p>Prior score <strong>94</strong> (tier A, rank 6) · documented · Apache License 2.0 · pushed 2 d before the capture · 403 ★</p>
+<blockquote>
+<p>The Common Metadata Repository (CMR) is a high-performance, high-quality, continuously evolving metadata system that catalogs Earth Science data and associated service metadata records. These metadata records are registered, modified, discovered, and accessed through programmatic interfaces leveraging standard protocols and APIs.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19</td>
+<td>6</td>
+<td>32</td>
+<td>8</td>
+<td>0.84</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 94 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 2d ago; 403 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; no code of conduct</p>
+<p><strong>Why this probability:</strong> A healthy backend: 32 merges, only 6 open PRs, eight authors. The gate is Clojure - CMR is NASA's Earthdata metadata system and its server side is Clojure with Elasticsearch. Very few contributors can read it, which is exactly why the ones who can are valuable, and exactly why a newcomer cannot start cold.</p>
+<h3 id="8-nasammt-good-backlogged">8. nasa/mmt - Good, backlogged</h3>
+<p>Prior score <strong>94</strong> (tier A, rank 5) · documented · Apache License 2.0 · pushed 2 d before the capture · 105 ★</p>
+<blockquote>
+<p>NASA's Metadata Management Tool.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18</td>
+<td>18</td>
+<td>16</td>
+<td>4</td>
+<td>0.47</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 94 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 2d ago; 105 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; no code of conduct</p>
+<p><strong>Why this probability:</strong> Steady but constrained: four people merging at roughly the same rate as PRs arrive, so the open queue never shrinks. MMT is the Earthdata metadata curation UI (JavaScript frontend). A reasonable target with the honest expectation that review may take a few weeks rather than days.</p>
+<h3 id="9-nasacfe-conditional-latency">9. nasa/cFE - Conditional, latency</h3>
+<p>Prior score <strong>89</strong> (tier A, rank 21) · documented · Apache License 2.0 · pushed 5 d before the capture · 535 ★</p>
+<blockquote>
+<p>The Core Flight System (cFS) Core Flight Executive (cFE)</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>59</td>
+<td>41</td>
+<td>34</td>
+<td>8</td>
+<td>0.45</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 89 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 5d ago; 535 stars - mid-size, review queue is longer; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md plus coding standard; three open issues labelled 'good first issue'</p>
+<p><strong>Why this probability:</strong> Same family and standards as cFS, but the queue is the story: 41 open PRs against 34 merges over 90 days means the backlog is larger than the merge stream. Three 'good first issue' labels make it approachable on paper; expect latency in practice. Reasonable if you specifically want cFS core experience and can wait.</p>
+<p><strong>Where to start:</strong> Filter by 'good first issue' - three open.</p>
+<h3 id="10-nasagesdisc-meditor-conditional-bottlenecked">10. nasa/gesdisc-meditor - Conditional, bottlenecked</h3>
+<p>Prior score <strong>91</strong> (tier A, rank 15) · documented · MIT License · pushed 2 d before the capture · 8 ★</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+<td>0.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 91 - contribution guide + open tracker, no code of conduct; MIT; pushed 2d ago; 8 stars - very small, audience may be thin; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; MIT licensed</p>
+<p><strong>Why this probability:</strong> The clearest example of a project where issues accumulate faster than they close: 20 open against 2 merges in 90 days from two people. MIT-licensed TypeScript on an 8-star repository, so the code is approachable - the review bandwidth is not. Worth watching, not worth counting on.</p>
+<h3 id="11-nasalpdaac-data-resources-pr-only-nothing-to-pick-up">11. nasa/LPDAAC-Data-Resources - PR-only: nothing to pick up</h3>
+<p>Prior score <strong>100</strong> (tier A, rank 1) · open · Apache License 2.0 · pushed 2 d before the capture · 81 ★</p>
+<blockquote>
+<p>This repository is a place to find data user resources that demonstrate how to use LP DAAC tools, services, and data.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0.33</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 100 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 2d ago; 81 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled but the tracker is empty</p>
+<p><strong>Why this probability:</strong> Ranked first by the model and it is not a work queue. The repository is a curated collection of tutorial notebooks published under the LP DAAC account; changes arrive as their own PRs. One merge in 90 days from one author. The model saw 'guide + conduct + open tracker + freshly pushed' and scored 100, which is precisely the blindness the verification step exists to catch: an empty tracker is not an open door, it is an absent conversation. If you want in, the move is to open an issue proposing a specific notebook, not a surprise PR.</p>
+<p><strong>Where to start:</strong> No open issue to take. Propose the notebook first - the tracker is empty, so a proposal costs the maintainer nothing to consider.</p>
+<h3 id="12-nasagedi-data-resources-pr-only-nothing-to-pick-up">12. nasa/GEDI-Data-Resources - PR-only: nothing to pick up</h3>
+<p>Prior score <strong>100</strong> (tier A, rank 2) · open · Apache License 2.0 · pushed 9 d before the capture · 110 ★</p>
+<blockquote>
+<p>This repository provides guides, short how-tos, and tutorials to help users access and work with data from the Global Ecosystem Dynamics Investigation (GEDI) mission.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>0.33</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 100 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 9d ago; 110 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled, three open</p>
+<p><strong>Why this probability:</strong> Same shape as LPDAAC: a team-maintained notebook collection for GEDI data products. Three open issues exist but the merge stream is one PR per quarter from one author. The realistic contribution is a tutorial for a workflow the team has not covered, offered as a proposal first.</p>
+<h3 id="13-nasabingo-process-without-capacity">13. nasa/bingo - Process without capacity</h3>
+<p>Prior score <strong>94</strong> (tier A, rank 7) · documented · Apache License 2.0 · pushed 4 d before the capture · 75 ★</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 94 - contribution guide + open tracker, no code of conduct; Apache-2.0; pushed 4d ago; 75 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md, code of conduct, governance - the full set, on a 75-star Python tool</p>
+<p><strong>Why this probability:</strong> The best paperwork in the cohort attached to the thinnest capacity: one person merged one PR in 90 days. This is what 'open to contributions' looks like when the maintainer has moved on to other work - the documentation still invites you, nobody is reading it. Do not mistake a complete CONTRIBUTING.md for an active reviewer.</p>
+<h3 id="14-nasavitals-pr-only-too-small-to-read">14. nasa/VITALS - PR-only, too small to read</h3>
+<p>Prior score <strong>92</strong> (tier A, rank 13) · open · Apache License 2.0 · pushed 37 d before the capture · 61 ★</p>
+<blockquote>
+<p>This repository provides Python Jupyter notebook examples to help users work with VSWIR and TIR data from the EMIT and ECOSTRESS missions.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 92 - contribution guide + code of conduct + open tracker; Apache-2.0; pushed 37d ago; 61 stars - one PR is visible to the maintainers; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled but empty</p>
+<p><strong>Why this probability:</strong> A perfect dispatch ratio built on three merges with no open PRs - which says nothing at all at that sample size. Two authors, no issue queue. Any contribution is a proposal you write yourself, reviewed by whoever is on the Earthdata visualisation team that week.</p>
+<h3 id="15-nasaopenmct-skip-queue-exceeds-capacity">15. nasa/openmct - Skip: queue exceeds capacity</h3>
+<p>Prior score <strong>67</strong> (tier B, rank 96) · documented · Other · pushed 4 d before the capture · 13234 ★</p>
+<blockquote>
+<p>A web based mission control framework.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Open issues</th>
+<th>Open PRs</th>
+<th>Merged, 90 d</th>
+<th>Distinct authors</th>
+<th>Dispatch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>40</td>
+<td>60</td>
+<td>10</td>
+<td>3</td>
+<td>0.14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Prior said:</strong> 67 - contribution guide + open tracker, no code of conduct; GitHub 'Other' - unclassified, needs manual reading; pushed 4d ago; 13234 stars - large project, PR competes with a backlog; issue tracker open.</p>
+<p><strong>Contribution guide:</strong> CONTRIBUTING.md present; issues enabled; licence reported by GitHub as 'Other' (unclassified)</p>
+<p><strong>Why this probability:</strong> The most instructive negative result. 13,234 stars, forty open issues, sixty open pull requests, ten merges in 90 days from three people. Inflow is six times the outflow: a new PR joins a queue it will probably die in, and the licence is GitHub's unclassified 'Other' on top. Stars measure attention, not capacity - this repository is the proof, and it is why the fit component deliberately penalises very large projects.</p>
+<h2 id="where-the-prior-was-wrong">Where the prior was wrong</h2>
+<p>The gap between the two orders is the useful part of this document. Every one
+of these was invisible to the dataset and visible on the page.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Prior rank</th>
+<th>Measured rank</th>
+<th>What the data could not see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nasa/LPDAAC-Data-Resources">nasa/LPDAAC-Data-Resources</a></td>
+<td>1</td>
+<td>11</td>
+<td>Scored 100 on process and pushed two days ago, but the tracker has zero issues: the highest score in the dataset belongs to a repository with no conversation to join.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/GEDI-Data-Resources">nasa/GEDI-Data-Resources</a></td>
+<td>2</td>
+<td>12</td>
+<td>Scored 100 like its sibling: 'open' is a documentary fact about a guide and a tracker flag, not an activity measure. One merge per quarter from one account.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/bingo">nasa/bingo</a></td>
+<td>7</td>
+<td>13</td>
+<td>The only repository here with guide, conduct <em>and</em> governance, and one merged PR per quarter: process is not capacity.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/mmt">nasa/mmt</a></td>
+<td>5</td>
+<td>8</td>
+<td>Prior put it fifth on recency and licence; the page shows 18 open PRs against 16 merges, so the queue never shrinks. Recency of the default branch hides review latency.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/gesdisc-meditor">nasa/gesdisc-meditor</a></td>
+<td>15</td>
+<td>10</td>
+<td>20 open issues against 2 merges in 90 days — issues accumulate faster than they close, so a new issue is a long wait.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/fpp">nasa/fpp</a></td>
+<td>12</td>
+<td>6</td>
+<td>Six places better than the prior: 45 merges against 3 open PRs is the best dispatch in the cohort, and only the page could show it.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/cFE">nasa/cFE</a></td>
+<td>21</td>
+<td>9</td>
+<td>Thirteen places better on throughput (34 merges) — but 41 open PRs is the backlog the prior's fit penalty was reaching for, arrived at by accident rather than by measurement.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/fprime">nasa/fprime</a></td>
+<td>18</td>
+<td>5</td>
+<td>Prior penalised 11,905 stars as 'a large project with a backlog'; measured, it merges 48 PRs a quarter from 19 people. It is large and staffed, which the star count cannot distinguish.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/terra-ui-components">nasa/terra-ui-components</a></td>
+<td>16</td>
+<td>1</td>
+<td>42 merges in 90 days — the busiest reviewer in the cohort sat at #16 because it is a small repository with 11 stars, and the fit component reads small as low-signal.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/spacewasm">nasa/spacewasm</a></td>
+<td>20</td>
+<td>4</td>
+<td>1,637 stars but 47 merges and 10 authors: large did not mean slow here, which is why the fit penalty is a weak component.</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/openmct">nasa/openmct</a></td>
+<td>96</td>
+<td>15</td>
+<td>13,234 stars and a complete guide, yet 60 open PRs against 10 merges — capacity collapses at this scale and no field in the dataset records it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="top-40-by-score">Top 40 by score</h2>
+<p>✔ = page-level verification, see above. Everything else is the model talking.</p>
+<div class="tw fluid"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Repository</th>
+<th>Tier</th>
+<th>Score</th>
+<th>Status</th>
+<th>Licence</th>
+<th>Last push</th>
+<th>★</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/LPDAAC-Data-Resources">nasa/LPDAAC-Data-Resources</a> ✔</td>
+<td>A</td>
+<td><strong>100</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>81</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/GEDI-Data-Resources">nasa/GEDI-Data-Resources</a> ✔</td>
+<td>A</td>
+<td><strong>100</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>9 d</td>
+<td>110</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/ncompare">nasa/ncompare</a> ✔</td>
+<td>A</td>
+<td><strong>96</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>27 d</td>
+<td>34</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/cFS">nasa/cFS</a> ✔</td>
+<td>A</td>
+<td><strong>95</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>1597</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/mmt">nasa/mmt</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>105</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/Common-Metadata-Repository">nasa/Common-Metadata-Repository</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>403</td>
+<td>Clojure</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/bingo">nasa/bingo</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>75</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/MD">nasa/MD</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>10 d</td>
+<td>26</td>
+<td>C</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/DS">nasa/DS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>10 d</td>
+<td>51</td>
+<td>C</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/CS">nasa/CS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>39</td>
+<td>C</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/HS">nasa/HS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>48</td>
+<td>C</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/fpp">nasa/fpp</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>125</td>
+<td>Scala</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/VITALS">nasa/VITALS</a> ✔</td>
+<td>A</td>
+<td><strong>92</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>37 d</td>
+<td>61</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/AppEEARS-Data-Resources">nasa/AppEEARS-Data-Resources</a></td>
+<td>A</td>
+<td><strong>92</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>53 d</td>
+<td>38</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/gesdisc-meditor">nasa/gesdisc-meditor</a> ✔</td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>MIT</td>
+<td>2 d</td>
+<td>8</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/nasa/terra-ui-components">nasa/terra-ui-components</a> ✔</td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>MIT</td>
+<td>2 d</td>
+<td>11</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/nasa/sample_lib">nasa/sample_lib</a></td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>12</td>
+<td>C</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/nasa/fprime">nasa/fprime</a> ✔</td>
+<td>A</td>
+<td><strong>90</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>11905</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/nasa/LC">nasa/LC</a></td>
+<td>A</td>
+<td><strong>90</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>19 d</td>
+<td>36</td>
+<td>C</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/nasa/spacewasm">nasa/spacewasm</a> ✔</td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>1637</td>
+<td>Rust</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/nasa/cFE">nasa/cFE</a> ✔</td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>5 d</td>
+<td>535</td>
+<td>C</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/nasa/osal">nasa/osal</a></td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>5 d</td>
+<td>682</td>
+<td>C</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/nasa/stitchee">nasa/stitchee</a></td>
+<td>A</td>
+<td><strong>87</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>16 d</td>
+<td>10</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/nasa/batchee">nasa/batchee</a></td>
+<td>A</td>
+<td><strong>87</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>19 d</td>
+<td>6</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/nasa/SC">nasa/SC</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>31 d</td>
+<td>48</td>
+<td>C</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/nasa/CF">nasa/CF</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>31 d</td>
+<td>123</td>
+<td>C</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/nasa/HK">nasa/HK</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>33 d</td>
+<td>44</td>
+<td>C</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/nasa/FM">nasa/FM</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>33 d</td>
+<td>47</td>
+<td>C</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/nasa/sch_lab">nasa/sch_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>22</td>
+<td>C</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/nasa/to_lab">nasa/to_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>28</td>
+<td>C</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/nasa/elf2cfetbl">nasa/elf2cfetbl</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>28</td>
+<td>C</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/nasa/ci_lab">nasa/ci_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>30</td>
+<td>C</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/nasa/sample_app">nasa/sample_app</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>70</td>
+<td>C</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/nasa/PSP">nasa/PSP</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>84</td>
+<td>C</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/nasa/cFS-GroundSystem">nasa/cFS-GroundSystem</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>111</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/nasa/MM">nasa/MM</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>52 d</td>
+<td>35</td>
+<td>C</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/nasa/harmony-casper">nasa/harmony-casper</a></td>
+<td>A</td>
+<td><strong>85</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/nasa/oceandata-notebooks">nasa/oceandata-notebooks</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>open</td>
+<td>Other</td>
+<td>5 d</td>
+<td>24</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/nasa/tblCRCTool">nasa/tblCRCTool</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>16</td>
+<td>C</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/nasa/materialite">nasa/materialite</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>54 d</td>
+<td>16</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tier-a-best-odds-process-published-licence-clear-recently-pushed-right-size">Tier A — best odds: process published, licence clear, recently pushed, right size</h2>
+<p>45 repositories.</p>
+<div class="tw fluid"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Repository</th>
+<th>Tier</th>
+<th>Score</th>
+<th>Status</th>
+<th>Licence</th>
+<th>Last push</th>
+<th>★</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/LPDAAC-Data-Resources">nasa/LPDAAC-Data-Resources</a> ✔</td>
+<td>A</td>
+<td><strong>100</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>81</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/GEDI-Data-Resources">nasa/GEDI-Data-Resources</a> ✔</td>
+<td>A</td>
+<td><strong>100</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>9 d</td>
+<td>110</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/ncompare">nasa/ncompare</a> ✔</td>
+<td>A</td>
+<td><strong>96</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>27 d</td>
+<td>34</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/cFS">nasa/cFS</a> ✔</td>
+<td>A</td>
+<td><strong>95</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>1597</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/mmt">nasa/mmt</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>105</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/Common-Metadata-Repository">nasa/Common-Metadata-Repository</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>2 d</td>
+<td>403</td>
+<td>Clojure</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/bingo">nasa/bingo</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>75</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/MD">nasa/MD</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>10 d</td>
+<td>26</td>
+<td>C</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/DS">nasa/DS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>10 d</td>
+<td>51</td>
+<td>C</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/CS">nasa/CS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>39</td>
+<td>C</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/HS">nasa/HS</a></td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>48</td>
+<td>C</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/fpp">nasa/fpp</a> ✔</td>
+<td>A</td>
+<td><strong>94</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>125</td>
+<td>Scala</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/VITALS">nasa/VITALS</a> ✔</td>
+<td>A</td>
+<td><strong>92</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>37 d</td>
+<td>61</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/AppEEARS-Data-Resources">nasa/AppEEARS-Data-Resources</a></td>
+<td>A</td>
+<td><strong>92</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>53 d</td>
+<td>38</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/gesdisc-meditor">nasa/gesdisc-meditor</a> ✔</td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>MIT</td>
+<td>2 d</td>
+<td>8</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/nasa/terra-ui-components">nasa/terra-ui-components</a> ✔</td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>MIT</td>
+<td>2 d</td>
+<td>11</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/nasa/sample_lib">nasa/sample_lib</a></td>
+<td>A</td>
+<td><strong>91</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>12</td>
+<td>C</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/nasa/fprime">nasa/fprime</a> ✔</td>
+<td>A</td>
+<td><strong>90</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>11905</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/nasa/LC">nasa/LC</a></td>
+<td>A</td>
+<td><strong>90</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>19 d</td>
+<td>36</td>
+<td>C</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/nasa/spacewasm">nasa/spacewasm</a> ✔</td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>1637</td>
+<td>Rust</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/nasa/cFE">nasa/cFE</a> ✔</td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>5 d</td>
+<td>535</td>
+<td>C</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/nasa/osal">nasa/osal</a></td>
+<td>A</td>
+<td><strong>89</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>5 d</td>
+<td>682</td>
+<td>C</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/nasa/stitchee">nasa/stitchee</a></td>
+<td>A</td>
+<td><strong>87</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>16 d</td>
+<td>10</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/nasa/batchee">nasa/batchee</a></td>
+<td>A</td>
+<td><strong>87</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>19 d</td>
+<td>6</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/nasa/SC">nasa/SC</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>31 d</td>
+<td>48</td>
+<td>C</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/nasa/CF">nasa/CF</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>31 d</td>
+<td>123</td>
+<td>C</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/nasa/HK">nasa/HK</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>33 d</td>
+<td>44</td>
+<td>C</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/nasa/FM">nasa/FM</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>33 d</td>
+<td>47</td>
+<td>C</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/nasa/sch_lab">nasa/sch_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>22</td>
+<td>C</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/nasa/to_lab">nasa/to_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>28</td>
+<td>C</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/nasa/elf2cfetbl">nasa/elf2cfetbl</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>28</td>
+<td>C</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/nasa/ci_lab">nasa/ci_lab</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>30</td>
+<td>C</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/nasa/sample_app">nasa/sample_app</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>70</td>
+<td>C</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/nasa/PSP">nasa/PSP</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>84</td>
+<td>C</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/nasa/cFS-GroundSystem">nasa/cFS-GroundSystem</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>111</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/nasa/MM">nasa/MM</a></td>
+<td>A</td>
+<td><strong>86</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>52 d</td>
+<td>35</td>
+<td>C</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/nasa/harmony-casper">nasa/harmony-casper</a></td>
+<td>A</td>
+<td><strong>85</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>0 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/nasa/oceandata-notebooks">nasa/oceandata-notebooks</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>open</td>
+<td>Other</td>
+<td>5 d</td>
+<td>24</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/nasa/tblCRCTool">nasa/tblCRCTool</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>16</td>
+<td>C</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/nasa/materialite">nasa/materialite</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>54 d</td>
+<td>16</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="https://github.com/nasa/ECOSTRESS-Data-Resources">nasa/ECOSTRESS-Data-Resources</a></td>
+<td>A</td>
+<td><strong>83</strong></td>
+<td>open</td>
+<td>Apache 2.0</td>
+<td>91 d</td>
+<td>49</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="https://github.com/nasa/harmony-filtering-service">nasa/harmony-filtering-service</a></td>
+<td>A</td>
+<td><strong>81</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>26 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="https://github.com/nasa/apod-api">nasa/apod-api</a></td>
+<td>A</td>
+<td><strong>81</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>55 d</td>
+<td>1102</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="https://github.com/nasa/delta">nasa/delta</a></td>
+<td>A</td>
+<td><strong>81</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>61 d</td>
+<td>231</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="https://github.com/nasa/cea">nasa/cea</a></td>
+<td>A</td>
+<td><strong>81</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>61 d</td>
+<td>239</td>
+<td>Fortran</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tier-b-good-odds-one-defect-no-conduct-policy-larger-project-or-slower-cadence">Tier B — good odds, one defect (no conduct policy, larger project, or slower cadence)</h2>
+<p>53 repositories.</p>
+<div class="tw fluid"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Repository</th>
+<th>Tier</th>
+<th>Score</th>
+<th>Status</th>
+<th>Licence</th>
+<th>Last push</th>
+<th>★</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/cumulus">nasa/cumulus</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>1 d</td>
+<td>305</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/hds-core">nasa/hds-core</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>2 d</td>
+<td>21</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/ziggy">nasa/ziggy</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>4 d</td>
+<td>31</td>
+<td>Java</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/cmr-opensearch">nasa/cmr-opensearch</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>5 d</td>
+<td>28</td>
+<td>Ruby</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/harmony-py">nasa/harmony-py</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>73</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/fmdtools">nasa/fmdtools</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>9 d</td>
+<td>61</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/trick">nasa/trick</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>9 d</td>
+<td>186</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/CryptoLib">nasa/CryptoLib</a></td>
+<td>B</td>
+<td><strong>77</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>11 d</td>
+<td>177</td>
+<td>C</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/hermes">nasa/hermes</a></td>
+<td>B</td>
+<td><strong>76</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>62</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/SBN">nasa/SBN</a></td>
+<td>B</td>
+<td><strong>76</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>5 d</td>
+<td>46</td>
+<td>C</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/fprime-tools">nasa/fprime-tools</a></td>
+<td>B</td>
+<td><strong>76</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>6 d</td>
+<td>39</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/EdsLib">nasa/EdsLib</a></td>
+<td>B</td>
+<td><strong>76</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>6 d</td>
+<td>42</td>
+<td>C</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/fprime-gds">nasa/fprime-gds</a></td>
+<td>B</td>
+<td><strong>76</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>10 d</td>
+<td>50</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/cml">nasa/cml</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>2 d</td>
+<td>17</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/earthdata-varinfo">nasa/earthdata-varinfo</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>4 d</td>
+<td>12</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/nasa/esdis-services-governance-model">nasa/esdis-services-governance-model</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>5</td>
+<td>SCSS</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/nasa/harmony-trajectory-subsetter">nasa/harmony-trajectory-subsetter</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>5</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/nasa/harmony-browse-image-generator">nasa/harmony-browse-image-generator</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>9</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/nasa/cfs-cosmos-plugin">nasa/cfs-cosmos-plugin</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>9 d</td>
+<td>5</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/nasa/cumulus-api">nasa/cumulus-api</a></td>
+<td>B</td>
+<td><strong>74</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>12 d</td>
+<td>16</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/nasa/wavepool">nasa/wavepool</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>4 d</td>
+<td>9</td>
+<td>Rust</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/nasa/fprime-examples">nasa/fprime-examples</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>6 d</td>
+<td>10</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/nasa/opera-sds-pge">nasa/opera-sds-pge</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>11 d</td>
+<td>18</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/nasa/cumulus-dashboard">nasa/cumulus-dashboard</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>20 d</td>
+<td>69</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/nasa/MXMCPy">nasa/MXMCPy</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>23 d</td>
+<td>23</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/nasa/LHASA">nasa/LHASA</a></td>
+<td>B</td>
+<td><strong>73</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>30 d</td>
+<td>82</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/nasa/COTS-Star-Tracker">nasa/COTS-Star-Tracker</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>silent</td>
+<td>BSD 3-Clause "New" or "Revised"</td>
+<td>3 d</td>
+<td>128</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/nasa/OnAIR">nasa/OnAIR</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>4 d</td>
+<td>111</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/nasa/earthdata-search">nasa/earthdata-search</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>4 d</td>
+<td>828</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/nasa/nos3">nasa/nos3</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>10 d</td>
+<td>674</td>
+<td>C</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/nasa/GMAT">nasa/GMAT</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>19 d</td>
+<td>159</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/nasa/HDTN">nasa/HDTN</a></td>
+<td>B</td>
+<td><strong>72</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>26 d</td>
+<td>151</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/nasa/ogma">nasa/ogma</a></td>
+<td>B</td>
+<td><strong>71</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>7 d</td>
+<td>594</td>
+<td>Haskell</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/nasa/cmr-graphql">nasa/cmr-graphql</a></td>
+<td>B</td>
+<td><strong>70</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>16 d</td>
+<td>18</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/nasa/cumulus-ecs-task">nasa/cumulus-ecs-task</a></td>
+<td>B</td>
+<td><strong>70</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>23 d</td>
+<td>6</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/nasa/cumulus-message-adapter">nasa/cumulus-message-adapter</a></td>
+<td>B</td>
+<td><strong>70</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>27 d</td>
+<td>12</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/nasa/cumulus-message-adapter-js">nasa/cumulus-message-adapter-js</a></td>
+<td>B</td>
+<td><strong>70</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>30 d</td>
+<td>5</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/nasa/harmony-autotester">nasa/harmony-autotester</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>2 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/nasa/earthdata-hashdiff">nasa/earthdata-hashdiff</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>5 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/nasa/esdis-data-catalog">nasa/esdis-data-catalog</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>5 d</td>
+<td>2</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="https://github.com/nasa/harmony-regridding-service">nasa/harmony-regridding-service</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="https://github.com/nasa/harmony-metadata-annotator">nasa/harmony-metadata-annotator</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="https://github.com/nasa/harmony-SMAP-L2-gridding-service">nasa/harmony-SMAP-L2-gridding-service</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="https://github.com/nasa/harmony-variable-fan-out">nasa/harmony-variable-fan-out</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="https://github.com/nasa/harmony-swath-projector">nasa/harmony-swath-projector</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>6 d</td>
+<td>4</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a href="https://github.com/nasa/pvslib">nasa/pvslib</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>17 d</td>
+<td>317</td>
+<td>Common Lisp</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="https://github.com/nasa/gesdisc-tutorials">nasa/gesdisc-tutorials</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>26 d</td>
+<td>99</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a href="https://github.com/nasa/python_cmr">nasa/python_cmr</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>silent</td>
+<td>MIT</td>
+<td>37 d</td>
+<td>29</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a href="https://github.com/nasa/muscat">nasa/muscat</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>41 d</td>
+<td>35</td>
+<td>MATLAB</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="https://github.com/nasa/AppEEARS-QGIS-Plugin">nasa/AppEEARS-QGIS-Plugin</a></td>
+<td>B</td>
+<td><strong>68</strong></td>
+<td>documented</td>
+<td>Apache 2.0</td>
+<td>91 d</td>
+<td>3</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>51</td>
+<td><a href="https://github.com/nasa/openmct">nasa/openmct</a> ✔</td>
+<td>B</td>
+<td><strong>67</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>4 d</td>
+<td>13234</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a href="https://github.com/nasa/PWOM">nasa/PWOM</a></td>
+<td>B</td>
+<td><strong>67</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>6 d</td>
+<td>2</td>
+<td>Fortran</td>
+</tr>
+<tr>
+<td>53</td>
+<td><a href="https://github.com/nasa/Kamodo-core">nasa/Kamodo-core</a></td>
+<td>B</td>
+<td><strong>66</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>45 d</td>
+<td>7</td>
+<td>Python</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tier-c-workable-but-expect-friction">Tier C — workable but expect friction</h2>
+<p>64 repositories.</p>
+<div class="tw fluid"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Repository</th>
+<th>Tier</th>
+<th>Score</th>
+<th>Status</th>
+<th>Licence</th>
+<th>Last push</th>
+<th>★</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/virgo">nasa/virgo</a></td>
+<td>C</td>
+<td><strong>65</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>25 d</td>
+<td>5</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/opera-sds">nasa/opera-sds</a></td>
+<td>C</td>
+<td><strong>65</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>31 d</td>
+<td>15</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/ASTER-Data-Resources">nasa/ASTER-Data-Resources</a></td>
+<td>C</td>
+<td><strong>65</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>37 d</td>
+<td>8</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/opera-sds-bach-api">nasa/opera-sds-bach-api</a></td>
+<td>C</td>
+<td><strong>65</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>41 d</td>
+<td>6</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/edsc-smart-handoffs">nasa/edsc-smart-handoffs</a></td>
+<td>C</td>
+<td><strong>64</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>20 d</td>
+<td>4</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/harmony-maskfill">nasa/harmony-maskfill</a></td>
+<td>C</td>
+<td><strong>64</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>27 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/harmony-opendap-subsetter">nasa/harmony-opendap-subsetter</a></td>
+<td>C</td>
+<td><strong>64</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>27 d</td>
+<td>3</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/OSDR_Skills">nasa/OSDR_Skills</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>12 d</td>
+<td>1</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/openmct-build">nasa/openmct-build</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>12 d</td>
+<td>2</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/opera-sds-ops">nasa/opera-sds-ops</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>17 d</td>
+<td>3</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/MODIS-VIIRS-Data-Resources">nasa/MODIS-VIIRS-Data-Resources</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>23 d</td>
+<td>3</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/GHRC-PyLOT">nasa/GHRC-PyLOT</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>24 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/opera-sds-bach-ui">nasa/opera-sds-bach-ui</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>30 d</td>
+<td>3</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/scrub">nasa/scrub</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>61 d</td>
+<td>50</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/open-science-tools">nasa/open-science-tools</a></td>
+<td>C</td>
+<td><strong>63</strong></td>
+<td>open</td>
+<td>Other</td>
+<td>91 d</td>
+<td>15</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/nasa/opera-sds-pcm">nasa/opera-sds-pcm</a></td>
+<td>C</td>
+<td><strong>60</strong></td>
+<td>closed</td>
+<td>Apache 2.0</td>
+<td>1 d</td>
+<td>31</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/nasa/GeneLab-Training">nasa/GeneLab-Training</a></td>
+<td>C</td>
+<td><strong>60</strong></td>
+<td>silent</td>
+<td>GNU General Public v3.0</td>
+<td>38 d</td>
+<td>53</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/nasa/AMMPER">nasa/AMMPER</a></td>
+<td>C</td>
+<td><strong>60</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>41 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/nasa/earthdata-download">nasa/earthdata-download</a></td>
+<td>C</td>
+<td><strong>60</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>91 d</td>
+<td>62</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/nasa/SMCPy">nasa/SMCPy</a></td>
+<td>C</td>
+<td><strong>60</strong></td>
+<td>documented</td>
+<td>Other</td>
+<td>122 d</td>
+<td>138</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/nasa/TrickHLA">nasa/TrickHLA</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>2 d</td>
+<td>81</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/nasa/Plot3D_utilities">nasa/Plot3D_utilities</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>4 d</td>
+<td>55</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/nasa/harmony">nasa/harmony</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>4 d</td>
+<td>98</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/nasa/cmr-stac">nasa/cmr-stac</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>5 d</td>
+<td>67</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/nasa/HyperCP">nasa/HyperCP</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>12 d</td>
+<td>53</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/nasa/Kamodo">nasa/Kamodo</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>12 d</td>
+<td>60</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/nasa/vscode-pvs">nasa/vscode-pvs</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>13 d</td>
+<td>54</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/nasa/Earthdata-DUCS">nasa/Earthdata-DUCS</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>24 d</td>
+<td>3</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/nasa/harmony-compositor-service">nasa/harmony-compositor-service</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>34 d</td>
+<td>0</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/nasa/Cumulus-API-Python">nasa/Cumulus-API-Python</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>silent</td>
+<td>Apache 2.0</td>
+<td>41 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/nasa/api-docs">nasa/api-docs</a></td>
+<td>C</td>
+<td><strong>59</strong></td>
+<td>documented</td>
+<td>none</td>
+<td>55 d</td>
+<td>561</td>
+<td>SCSS</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/nasa/harmony-gdal-adapter">nasa/harmony-gdal-adapter</a></td>
+<td>C</td>
+<td><strong>56</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>6 d</td>
+<td>6</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/nasa/koviz">nasa/koviz</a></td>
+<td>C</td>
+<td><strong>55</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>17 d</td>
+<td>31</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/nasa/jeod">nasa/jeod</a></td>
+<td>C</td>
+<td><strong>55</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>19 d</td>
+<td>52</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/nasa/IDF">nasa/IDF</a></td>
+<td>C</td>
+<td><strong>55</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>23 d</td>
+<td>92</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/nasa/SROMPy">nasa/SROMPy</a></td>
+<td>C</td>
+<td><strong>55</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>30 d</td>
+<td>49</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/nasa/monitoring">nasa/monitoring</a></td>
+<td>C</td>
+<td><strong>55</strong></td>
+<td>gated</td>
+<td>Apache 2.0</td>
+<td>46 d</td>
+<td>1</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/nasa/AI4LS">nasa/AI4LS</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>1 d</td>
+<td>36</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/nasa/earthdata-mcp">nasa/earthdata-mcp</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>2 d</td>
+<td>48</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/nasa/ASDC_Data_and_User_Services">nasa/ASDC_Data_and_User_Services</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>2 d</td>
+<td>51</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="https://github.com/nasa/cpr">nasa/cpr</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>4 d</td>
+<td>20</td>
+<td>OCaml</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="https://github.com/nasa/Open-Source-Catalog">nasa/Open-Source-Catalog</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>5 d</td>
+<td>352</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="https://github.com/nasa/coda">nasa/coda</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>6 d</td>
+<td>21</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="https://github.com/nasa/GFR">nasa/GFR</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>6 d</td>
+<td>76</td>
+<td>Fortran</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="https://github.com/nasa/GeneLab_Data_Processing">nasa/GeneLab_Data_Processing</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>6 d</td>
+<td>136</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a href="https://github.com/nasa/OSDR_Data_Curation">nasa/OSDR_Data_Curation</a></td>
+<td>C</td>
+<td><strong>54</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>11 d</td>
+<td>29</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="https://github.com/nasa/tvsio">nasa/tvsio</a></td>
+<td>C</td>
+<td><strong>52</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>19 d</td>
+<td>7</td>
+<td>C</td>
+</tr>
+<tr>
+<td>48</td>
+<td><a href="https://github.com/nasa/harmony-service-example">nasa/harmony-service-example</a></td>
+<td>C</td>
+<td><strong>52</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>20 d</td>
+<td>5</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>49</td>
+<td><a href="https://github.com/nasa/aegis">nasa/aegis</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>1 d</td>
+<td>14</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>50</td>
+<td><a href="https://github.com/nasa/harmony-regression-tests">nasa/harmony-regression-tests</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>2 d</td>
+<td>8</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>51</td>
+<td><a href="https://github.com/nasa/kms">nasa/kms</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>5 d</td>
+<td>5</td>
+<td>JavaScript</td>
+</tr>
+<tr>
+<td>52</td>
+<td><a href="https://github.com/nasa/GeneLab_AmpliconSeq_Workflow">nasa/GeneLab_AmpliconSeq_Workflow</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>10 d</td>
+<td>11</td>
+<td>R</td>
+</tr>
+<tr>
+<td>53</td>
+<td><a href="https://github.com/nasa/opera-sds-lambdas">nasa/opera-sds-lambdas</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>closed</td>
+<td>Apache 2.0</td>
+<td>12 d</td>
+<td>4</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>54</td>
+<td><a href="https://github.com/nasa/progpy">nasa/progpy</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>37 d</td>
+<td>140</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>55</td>
+<td><a href="https://github.com/nasa/UQPCE">nasa/UQPCE</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>39 d</td>
+<td>71</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>56</td>
+<td><a href="https://github.com/nasa/pyrefine">nasa/pyrefine</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>45 d</td>
+<td>28</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>57</td>
+<td><a href="https://github.com/nasa/DTNME">nasa/DTNME</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>46 d</td>
+<td>25</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>58</td>
+<td><a href="https://github.com/nasa/svrstormsig">nasa/svrstormsig</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>46 d</td>
+<td>30</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>59</td>
+<td><a href="https://github.com/nasa/condor">nasa/condor</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>47 d</td>
+<td>64</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>60</td>
+<td><a href="https://github.com/nasa/cape">nasa/cape</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>51 d</td>
+<td>36</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>61</td>
+<td><a href="https://github.com/nasa/NDAS">nasa/NDAS</a></td>
+<td>C</td>
+<td><strong>51</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>54 d</td>
+<td>110</td>
+<td>LabVIEW</td>
+</tr>
+<tr>
+<td>62</td>
+<td><a href="https://github.com/nasa/harmony-cicd-tools">nasa/harmony-cicd-tools</a></td>
+<td>C</td>
+<td><strong>50</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>4 d</td>
+<td>0</td>
+<td>Shell</td>
+</tr>
+<tr>
+<td>63</td>
+<td><a href="https://github.com/nasa/PLEXIL-V">nasa/PLEXIL-V</a></td>
+<td>C</td>
+<td><strong>50</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>23 d</td>
+<td>20</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>64</td>
+<td><a href="https://github.com/nasa/CARA_Analysis_Tools">nasa/CARA_Analysis_Tools</a></td>
+<td>C</td>
+<td><strong>50</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>24 d</td>
+<td>113</td>
+<td>MATLAB</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="tier-d-not-worth-a-first-contribution">Tier D — not worth a first contribution</h2>
+<p>47 repositories.</p>
+<div class="tw fluid"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Repository</th>
+<th>Tier</th>
+<th>Score</th>
+<th>Status</th>
+<th>Licence</th>
+<th>Last push</th>
+<th>★</th>
+<th>Language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://github.com/nasa/pysips">nasa/pysips</a></td>
+<td>D</td>
+<td><strong>48</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>34 d</td>
+<td>16</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/nasa/prog_server">nasa/prog_server</a></td>
+<td>D</td>
+<td><strong>48</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>37 d</td>
+<td>11</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/nasa/cumulus-template-deploy">nasa/cumulus-template-deploy</a></td>
+<td>D</td>
+<td><strong>48</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>45 d</td>
+<td>11</td>
+<td>HCL</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/nasa/AmesGCM">nasa/AmesGCM</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>33 d</td>
+<td>26</td>
+<td>Fortran</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/nasa/ExoMiner">nasa/ExoMiner</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>47 d</td>
+<td>137</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/nasa/turbo-design">nasa/turbo-design</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>54 d</td>
+<td>113</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/nasa/GlennOPT">nasa/GlennOPT</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>29</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/nasa/abaverify">nasa/abaverify</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>38</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/nasa/gunns">nasa/gunns</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>74</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/nasa/icarous">nasa/icarous</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>182</td>
+<td>C</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/nasa/uas_standards">nasa/uas_standards</a></td>
+<td>D</td>
+<td><strong>46</strong></td>
+<td>gated</td>
+<td>Apache 2.0</td>
+<td>122 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nasa/cumulus-gap-detection">nasa/cumulus-gap-detection</a></td>
+<td>D</td>
+<td><strong>45</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>6 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/nasa/GeneLab_Metagenomics_Workflow">nasa/GeneLab_Metagenomics_Workflow</a></td>
+<td>D</td>
+<td><strong>45</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>9 d</td>
+<td>0</td>
+<td>Nextflow</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/nasa/ExoVista">nasa/ExoVista</a></td>
+<td>D</td>
+<td><strong>45</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>10 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://github.com/nasa/fprime-actions">nasa/fprime-actions</a></td>
+<td>D</td>
+<td><strong>45</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>12 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="https://github.com/nasa/OSDR_Tutorials">nasa/OSDR_Tutorials</a></td>
+<td>D</td>
+<td><strong>45</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>12 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://github.com/nasa/Second-Generation-Beacon-Performance-Analysis-Test-Tools">nasa/Second-Generation-Beacon-Performance-Analysis-Test-Tools</a></td>
+<td>D</td>
+<td><strong>43</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>47 d</td>
+<td>5</td>
+<td>MATLAB</td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://github.com/nasa/dcapp">nasa/dcapp</a></td>
+<td>D</td>
+<td><strong>43</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>52 d</td>
+<td>13</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://github.com/nasa/pbs4py">nasa/pbs4py</a></td>
+<td>D</td>
+<td><strong>43</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>13</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://github.com/nasa/gigatraj">nasa/gigatraj</a></td>
+<td>D</td>
+<td><strong>42</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>37 d</td>
+<td>2</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="https://github.com/nasa/TrickFMI">nasa/TrickFMI</a></td>
+<td>D</td>
+<td><strong>42</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>91 d</td>
+<td>26</td>
+<td>C</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="https://github.com/nasa/Mirage.jl">nasa/Mirage.jl</a></td>
+<td>D</td>
+<td><strong>42</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>122 d</td>
+<td>26</td>
+<td>Julia</td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="https://github.com/nasa/GeneLab_RNASeq_Workflow">nasa/GeneLab_RNASeq_Workflow</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>17 d</td>
+<td>2</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="https://github.com/nasa/tvsio-demo">nasa/tvsio-demo</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>19 d</td>
+<td>2</td>
+<td>C</td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="https://github.com/nasa/DCATUS-Validator">nasa/DCATUS-Validator</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>23 d</td>
+<td>3</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="https://github.com/nasa/PolyCARP">nasa/PolyCARP</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>61 d</td>
+<td>40</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="https://github.com/nasa/PRECiSA">nasa/PRECiSA</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>61 d</td>
+<td>60</td>
+<td>Haskell</td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="https://github.com/nasa/Kodiak">nasa/Kodiak</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>61 d</td>
+<td>117</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="https://github.com/nasa/instructions">nasa/instructions</a></td>
+<td>D</td>
+<td><strong>41</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>61 d</td>
+<td>393</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="https://github.com/nasa/sgdass">nasa/sgdass</a></td>
+<td>D</td>
+<td><strong>39</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>91 d</td>
+<td>19</td>
+<td>Fortran</td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="https://github.com/nasa/cfs-commandline-tools">nasa/cfs-commandline-tools</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>34 d</td>
+<td>0</td>
+<td>C</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="https://github.com/nasa/spotthestation-backend">nasa/spotthestation-backend</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>35 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="https://github.com/nasa/slr_sam">nasa/slr_sam</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>37 d</td>
+<td>0</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="https://github.com/nasa/nasmat-prepost">nasa/nasmat-prepost</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>38 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>35</td>
+<td><a href="https://github.com/nasa/madi">nasa/madi</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>39 d</td>
+<td>0</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>36</td>
+<td><a href="https://github.com/nasa/cape-doc">nasa/cape-doc</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>3</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>37</td>
+<td><a href="https://github.com/nasa/frost">nasa/frost</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>61 d</td>
+<td>3</td>
+<td>MATLAB</td>
+</tr>
+<tr>
+<td>38</td>
+<td><a href="https://github.com/nasa/pyturbo-aero">nasa/pyturbo-aero</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>91 d</td>
+<td>97</td>
+<td>Jupyter Notebook</td>
+</tr>
+<tr>
+<td>39</td>
+<td><a href="https://github.com/nasa/spotthestation">nasa/spotthestation</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>122 d</td>
+<td>41</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>40</td>
+<td><a href="https://github.com/nasa/NPSS-Power-System-Library">nasa/NPSS-Power-System-Library</a></td>
+<td>D</td>
+<td><strong>37</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>122 d</td>
+<td>47</td>
+<td>PLSQL</td>
+</tr>
+<tr>
+<td>41</td>
+<td><a href="https://github.com/nasa/automated_testing_interfaces">nasa/automated_testing_interfaces</a></td>
+<td>D</td>
+<td><strong>34</strong></td>
+<td>closed</td>
+<td>Apache 2.0</td>
+<td>91 d</td>
+<td>0</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>42</td>
+<td><a href="https://github.com/nasa/mimic">nasa/mimic</a></td>
+<td>D</td>
+<td><strong>33</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>122 d</td>
+<td>0</td>
+<td>C++</td>
+</tr>
+<tr>
+<td>43</td>
+<td><a href="https://github.com/nasa/camel">nasa/camel</a></td>
+<td>D</td>
+<td><strong>33</strong></td>
+<td>silent</td>
+<td>Other</td>
+<td>122 d</td>
+<td>3</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>44</td>
+<td><a href="https://github.com/nasa/earthdata-conductor">nasa/earthdata-conductor</a></td>
+<td>D</td>
+<td><strong>28</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>91 d</td>
+<td>1</td>
+<td>Not specified</td>
+</tr>
+<tr>
+<td>45</td>
+<td><a href="https://github.com/nasa/sector33">nasa/sector33</a></td>
+<td>D</td>
+<td><strong>28</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>91 d</td>
+<td>2</td>
+<td>HTML</td>
+</tr>
+<tr>
+<td>46</td>
+<td><a href="https://github.com/nasa/spreadsheet-row-indexer">nasa/spreadsheet-row-indexer</a></td>
+<td>D</td>
+<td><strong>28</strong></td>
+<td>silent</td>
+<td>none</td>
+<td>122 d</td>
+<td>0</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>47</td>
+<td><a href="https://github.com/nasa/spaceapps">nasa/spaceapps</a></td>
+<td>D</td>
+<td><strong>20</strong></td>
+<td>closed</td>
+<td>none</td>
+<td>61 d</td>
+<td>1408</td>
+<td>Not specified</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="active-but-not-recommended">Active but not recommended</h2>
+<p><strong>114</strong> of the 209 active repositories are active without a usable
+contribution route — <code>silent</code> (tracker open, no guide), <code>gated</code> (guide, tracker
+closed) or <code>closed</code> (neither). Pushing a PR into one of these is not forbidden, it
+is simply unplanned for: nothing states what the maintainers expect, and no issue
+thread exists to ask. If one of them is a tool you actually depend on, the
+productive move is an issue offering to write the <code>CONTRIBUTING.md</code>, not an
+unannounced pull request. Per-repository detail is in
+<a href="issues/silent/README.md"><code>issues/silent/</code></a>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Status</th>
+<th>Score</th>
+<th>Last push</th>
+<th>★</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nasa/hermes">nasa/hermes</a></td>
+<td>silent</td>
+<td>76</td>
+<td>4 d</td>
+<td>62</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/SBN">nasa/SBN</a></td>
+<td>silent</td>
+<td>76</td>
+<td>5 d</td>
+<td>46</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/fprime-tools">nasa/fprime-tools</a></td>
+<td>silent</td>
+<td>76</td>
+<td>6 d</td>
+<td>39</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/EdsLib">nasa/EdsLib</a></td>
+<td>silent</td>
+<td>76</td>
+<td>6 d</td>
+<td>42</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/fprime-gds">nasa/fprime-gds</a></td>
+<td>silent</td>
+<td>76</td>
+<td>10 d</td>
+<td>50</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/wavepool">nasa/wavepool</a></td>
+<td>silent</td>
+<td>73</td>
+<td>4 d</td>
+<td>9</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/fprime-examples">nasa/fprime-examples</a></td>
+<td>silent</td>
+<td>73</td>
+<td>6 d</td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds-pge">nasa/opera-sds-pge</a></td>
+<td>silent</td>
+<td>73</td>
+<td>11 d</td>
+<td>18</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/COTS-Star-Tracker">nasa/COTS-Star-Tracker</a></td>
+<td>silent</td>
+<td>72</td>
+<td>3 d</td>
+<td>128</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/GMAT">nasa/GMAT</a></td>
+<td>silent</td>
+<td>72</td>
+<td>19 d</td>
+<td>159</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/HDTN">nasa/HDTN</a></td>
+<td>silent</td>
+<td>72</td>
+<td>26 d</td>
+<td>151</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/ogma">nasa/ogma</a></td>
+<td>silent</td>
+<td>71</td>
+<td>7 d</td>
+<td>594</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/python_cmr">nasa/python_cmr</a></td>
+<td>silent</td>
+<td>68</td>
+<td>37 d</td>
+<td>29</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/muscat">nasa/muscat</a></td>
+<td>silent</td>
+<td>68</td>
+<td>41 d</td>
+<td>35</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/PWOM">nasa/PWOM</a></td>
+<td>silent</td>
+<td>67</td>
+<td>6 d</td>
+<td>2</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds">nasa/opera-sds</a></td>
+<td>silent</td>
+<td>65</td>
+<td>31 d</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/ASTER-Data-Resources">nasa/ASTER-Data-Resources</a></td>
+<td>silent</td>
+<td>65</td>
+<td>37 d</td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds-bach-api">nasa/opera-sds-bach-api</a></td>
+<td>silent</td>
+<td>65</td>
+<td>41 d</td>
+<td>6</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds-ops">nasa/opera-sds-ops</a></td>
+<td>silent</td>
+<td>63</td>
+<td>17 d</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/MODIS-VIIRS-Data-Resources">nasa/MODIS-VIIRS-Data-Resources</a></td>
+<td>silent</td>
+<td>63</td>
+<td>23 d</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/GHRC-PyLOT">nasa/GHRC-PyLOT</a></td>
+<td>silent</td>
+<td>63</td>
+<td>24 d</td>
+<td>1</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds-bach-ui">nasa/opera-sds-bach-ui</a></td>
+<td>silent</td>
+<td>63</td>
+<td>30 d</td>
+<td>3</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/scrub">nasa/scrub</a></td>
+<td>silent</td>
+<td>63</td>
+<td>61 d</td>
+<td>50</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/opera-sds-pcm">nasa/opera-sds-pcm</a></td>
+<td>closed</td>
+<td>60</td>
+<td>1 d</td>
+<td>31</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nasa/GeneLab-Training">nasa/GeneLab-Training</a></td>
+<td>silent</td>
+<td>60</td>
+<td>38 d</td>
+<td>53</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>…and 89 more in <code>db/contribution_targets.csv</code>.</em></p>
+<h2 id="how-to-use-this">How to use this</h2>
+<ol>
+<li>Take the top three of tier A. Read the issue tracker, not the README — the
+   tracker is where the maintainers' current expectations live.</li>
+<li>Pick an issue that is already open and specific. Do not invent work: on a small
+   project the maintainer has usually done the triage, and an issue with a clear
+   scope is an invitation.</li>
+<li>Comment with your intended approach before writing code. On <code>nasa/ncompare</code>,
+   issue #363 sat open for three months for want of a volunteer.</li>
+<li>Run the existing test suite on a clean checkout first. If it is red, that is
+   information, and often the most useful issue you can file.</li>
+</ol>
+<h2 id="limits-stated-plainly">Limits, stated plainly</h2>
+<ul>
+<li>The weights are judgement, not regression. They were chosen to encode the
+  reasoning in <code>§7.5.1</code> of <a href="../AI_CONTEXT.md"><code>../AI_CONTEXT.md</code></a> and are open to
+  revision.</li>
+<li>Reputation, response latency and review tone are invisible here. A tier A row
+  can still be a project whose maintainer is on leave.</li>
+<li>Stars are a poor proxy for maintainer capacity; they were used only to keep the
+  fit band honest, and that is the weakest component in the model.</li>
+<li>Regenerate with <code>python tools/rank_contribution_targets.py</code> after any new scan.</li>
+</ul>
+    </div>
+  </main>
+
+  <footer class="foot">
+    Rendered from <code>docs/contribution-targets.md</code> by
+    <code>tools/render_markdown_report.py</code> — the Markdown remains the source of truth.
+    Relative links to <code>.md</code> files open the Markdown source.
+  </footer>
+</div>
+</body>
+</html>

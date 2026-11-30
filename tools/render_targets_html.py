@@ -81,7 +81,12 @@ CSS = """
   /* the 209-row table gets a pinned head, otherwise the columns are lost */
   .table-wrap.fluid{overflow:visible}
   @media (max-width:1150px){.table-wrap.fluid{overflow-x:auto}}
-  table.long thead th{position:sticky;top:0;z-index:3;box-shadow:inset 0 -1px 0 #d7dde3}
+  /* separate borders, so the pinned head is opaque over the rows beneath */
+  table.long{border-collapse:separate;border-spacing:0}
+  table.long thead th{
+    position:sticky;top:0;z-index:3;background:#f2f5f8;
+    box-shadow:inset 0 -1px 0 #d7dde3,0 1px 0 #d7dde3;
+  }
   .chip{
     display:inline-block;padding:0 6px;border-radius:9px;font-size:10.5px;font-weight:700;
     letter-spacing:.03em;line-height:17px;white-space:nowrap;
@@ -369,7 +374,8 @@ def main() -> int:
     <h1>Contribution targets — all 209, ranked</h1>
     <p class="meta">
       29 November 2026 · 209 repositories pushed within four months · {"15"} measured, 194 from the
-      prior · source <a href="contribution-targets.md">contribution-targets.md</a>
+      prior · source <a href="contribution-targets.md">contribution-targets.md</a> ·
+      <a href="contribution-targets-report.html">read it as a document</a>
     </p>
   </header>
 
