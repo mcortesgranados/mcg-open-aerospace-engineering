@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+- `docs/contacts.html`, linked from the sidebar of `docs/index.html`: the NASA and congressional contact directory gathered on 2 December 2026. Seven sections — the three places NASA publishes its organisation chart (nasa.gov/organization, the Sep 2026 chart PDF, NPD 1000.3F in NODIS), the eleven addresses NASA actually prints, phones and addresses, what is deliberately not published (no executive email, no OCIO/OSBP contact, OLIA postal only), which channel fits which message, the four congressional budget bodies with their FY27 testimony deadlines, and the method. Every address is attributed to the page it was read from; nothing was inferred from a naming pattern.
+
+
 - `docs/contribution-targets.html`: every repository row is now followed by a description band spanning all 13 columns — at least 500 characters each (generated range 926–1,697, mean ~1,040), built by `tools/targets_desc.py` from the dataset alone: the repository's own description, its stack and licence terms, a direct answer on whether anyone can contribute (yes / appears open / gated / undocumented / closed) with the evidence behind it, activity and size, measured throughput where available, and the score with a reminder that the label is this project's screening, not the maintainers' statement. Sorting carries each band with its row.
 
 
