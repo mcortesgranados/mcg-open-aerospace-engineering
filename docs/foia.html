@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOIA — asking NASA for the record — Open Aerospace Engineering</title>
+<meta name="description" content="What a FOIA request is, what it can and cannot produce, how the process runs, where to file one at NASA, and how to scope a request that survives review.">
+<style>
+  :root{
+    --bg:#f4f7fa; --panel:#fff; --line:#dde3ea; --line-soft:#eef1f5;
+    --ink:#1f2733; --muted:#5f6b7a; --blue:#1565c0; --blue-dark:#0b3d91; --green:#2f6f4f;
+    --note-bg:#e3f2fd; --note-line:#1976d2; --warn-bg:#fff6e5; --warn-line:#b26a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px;line-height:1.5}
+  .page{padding:6px}
+  header.top{padding:10px 2px 8px}
+  .eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin:0 0 4px}
+  h1{margin:0;font-size:26px;line-height:1.2;color:var(--blue-dark);letter-spacing:-.01em}
+  .meta{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+  .meta a{color:var(--blue);text-decoration:none;border-bottom:1px solid #c9d8ec}
+  main{background:var(--panel);border:1px solid var(--line);border-radius:4px;
+    padding:10px 8px 16px;margin-top:6px}
+  h2{font-size:17px;color:var(--green);margin:22px 0 8px;padding-bottom:5px;
+    border-bottom:1px solid var(--line-soft)}
+  h2:first-of-type{margin-top:6px}
+  h3{font-size:14px;color:#3d4a5c;margin:16px 0 6px}
+  p{margin:8px 0;max-width:120ch}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid #c9d8ec}
+  a:hover{border-bottom-color:var(--blue)}
+  code{font-family:Consolas,"Courier New",monospace;font-size:12.5px;background:#f3f6f9;
+    border:1px solid #e3e9f0;border-radius:3px;padding:0 4px}
+  .mail{font-family:Consolas,"Courier New",monospace;font-size:12.5px;color:var(--blue-dark);font-weight:600}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;margin:8px 0 4px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px;background:var(--panel)}
+  th{text-align:left;padding:7px 10px;background:#f2f5f8;color:#2b3a4d;font-size:10.5px;
+    letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:6px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover td{background:#f8fbfe}
+  td.yes{color:#1f6b3f;font-weight:600;white-space:nowrap}
+  td.no{color:#92221d;font-weight:600;white-space:nowrap}
+  .callout{border-left:4px solid var(--note-line);background:var(--note-bg);border-radius:4px;
+    padding:9px 13px;margin:12px 0;font-size:13px}
+  .callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg)}
+  .callout strong{color:var(--blue-dark)}
+  pre{margin:10px 0;padding:12px 14px;background:#1e242c;color:#e8eef5;border-radius:6px;
+    overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:12.5px;line-height:1.55}
+  pre code{background:transparent;border:0;padding:0;color:inherit;font-size:inherit}
+  ol.steps{margin:8px 0;padding-left:22px;max-width:110ch}
+  ol.steps li{margin:5px 0}
+  footer.foot{padding:10px 4px 2px;font-size:11.5px;color:var(--muted);
+    border-top:1px solid var(--line);margin-top:14px}
+  @media (max-width:720px){h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <p class="eyebrow">Open Aerospace Engineering · access to records</p>
+    <h1>FOIA — asking NASA for the record</h1>
+    <p class="meta">
+      Compiled 2 December 2026 · 5 U.S.C. § 552 · <a href="index.html">back to the project index</a> ·
+      <a href="contacts.html">contacts</a>
+    </p>
+  </header>
+
+  <main>
+
+    <h2 id="what">1 · What it actually is</h2>
+
+    <p>
+      FOIA is the <em>Freedom of Information Act</em>, 5 U.S.C. § 552, in force since 1967. It is not a
+      courtesy desk: it obliges a federal agency to search for records, disclose what it can, and justify what
+      it withholds. If it refuses without a lawful basis, the requester can take it to a federal court.
+    </p>
+
+    <p>
+      The single most important thing to understand before writing one: FOIA releases <strong>records that
+      already exist</strong>. It does not create a document, and it does not oblige anyone to answer a question.
+      Asking “why do these repositories have no contribution guide?” is a query, not a request, and it will be
+      closed as such.
+    </p>
+
+    <h2 id="gives">2 · What it gives and what it does not</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>It reaches</th><th>It does not reach</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="yes">Records in any format — email, PDF, slides, database extracts, chat logs held as records</td>
+            <td class="no">Documents that do not exist. The agency is not required to create, compile or explain</td>
+          </tr>
+          <tr>
+            <td class="yes">Anyone. There is no citizenship or residency requirement</td>
+            <td class="no">Classified material, personal privacy data, confidential commercial information — exemptions 1, 3, 4 and 6</td>
+          </tr>
+          <tr>
+            <td class="yes">A reasoned withholding decision, exemption by exemption, document by document</td>
+            <td class="no">Congress, the courts, or the White House — none of them is subject to FOIA</td>
+          </tr>
+          <tr>
+            <td class="yes">An administrative appeal, and after it a lawsuit</td>
+            <td class="no">Speed. The statutory clock is not the real one</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="process">3 · How the process runs</h2>
+
+    <ol class="steps">
+      <li><strong>You describe the records.</strong> Not the topic — the records: type, period, offices.</li>
+      <li><strong>The agency acknowledges</strong> and assigns a tracking number.</li>
+      <li><strong>It searches and applies exemptions.</strong> You are told how many documents and pages exist.</li>
+      <li><strong>It releases, redacts or withholds,</strong> citing the exemption for each withholding.</li>
+      <li><strong>You appeal</strong> within the agency, typically 30 to 90 days depending on its rules.</li>
+      <li><strong>You sue</strong> in a federal district court if the appeal fails. Costs can be recovered if you
+          substantially prevail.</li>
+    </ol>
+
+    <p>
+      The statutory answer is <strong>20 working days</strong>, extendable by 10 in unusual circumstances.
+      Those are the legal numbers, not the lived ones: backlogs at large agencies mean months.
+    </p>
+
+    <p>
+      Since the FOIA Improvement Act of 2016, an agency that withholds under a discretionary exemption must
+      show <em>foreseeable harm</em> from release. “It is internal” stopped being a sufficient answer.
+    </p>
+
+    <h2 id="accelerators">4 · Two levers almost nobody uses</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Lever</th><th>What it does</th><th>What you must argue</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Fee waiver</strong></td>
+            <td>Removes search, review and duplication charges</td>
+            <td>That disclosure serves the public interest and you will publish it — not that you personally cannot pay</td>
+          </tr>
+          <tr>
+            <td><strong>Expedited processing</strong></td>
+            <td>Moves the request to the front of the queue</td>
+            <td>Urgency to life or safety, or urgency to a news cycle for a media requester</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="here">5 · What it can and cannot do for this project</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plausible to obtain</th><th>Not obtainable this way</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Internal memoranda implementing SPD-41a between the Science Mission Directorate and the
+                Office of the Chief Information Officer</td>
+            <td>An explanation of why 471 repositories publish no contribution guidance — that is an absence,
+                and absences are not records</td>
+          </tr>
+          <tr>
+            <td>OCI O guidance, checklists or review forms used when releasing software</td>
+            <td>Anything from Congress, which FOIA does not cover</td>
+          </tr>
+          <tr>
+            <td>Correspondence between headquarters and the centres about contribution requirements</td>
+            <td>A ranking, a budget figure or a judgement about any individual repository</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="where">6 · Where to file at NASA</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Route</th><th>Channel</th></tr></thead>
+        <tbody>
+          <tr><td>Official portal</td><td>the one NASA links from <code>nasa.gov/foia</code></td></tr>
+          <tr><td>Principal Agency FOIA Officer</td><td class="mail">sarah.a.scharf@nasa.gov</td></tr>
+          <tr><td>FOIA Public Liaison</td><td class="mail">stephanie.k.fox@nasa.gov</td></tr>
+          <tr><td>Inspector General FOIA</td><td class="mail">foiaoig@hq.nasa.gov</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="scope">7 · Writing a request that survives</h2>
+
+    <p>
+      A request that says “all documents about open source” is refused for volume or priced out of reach.
+      Three parameters make the difference: <strong>one record type</strong>, <strong>a bounded period</strong>,
+      and <strong>named offices</strong>.
+    </p>
+
+    <pre><code>Records requested.
+
+1. Internal guidance, memoranda, or policy documents issued between
+   1 January 2025 and 30 November 2026 by the Office of the Chief
+   Information Officer or the Science Mission Directorate, describing
+   how NASA determines whether a public software repository must publish
+   contribution guidance under SPD-41a.
+
+2. Any template, checklist, or review form used to make that
+   determination during the same period.
+
+Offices to search: Office of the Chief Information Officer; Science
+Mission Directorate; Open Innovation program.
+
+Format: electronic copies preferred.
+
+Fee category: news media. I also request a public-interest fee waiver:
+the records concern how a public agency's open-source policy is applied,
+and any material released will be published openly.</code></pre>
+
+    <div class="callout warn">
+      <strong>Scope is the whole game.</strong> Every additional office multiplies the search. Every
+      “all documents relating to” invites a volume denial. A narrow request that returns twelve pages beats
+      a broad one that returns a bill you will not pay.
+    </div>
+
+    <h2 id="limits">8 · Limits worth knowing before you start</h2>
+
+    <p>
+      Redactions are normal and not proof of concealment: a name, a phone number or a pre-decisional
+      deliberative note can be removed lawfully while the substance survives. A “no records” response is also
+      an answer — it tells you the agency never wrote anything down, which is itself a finding about process.
+      And a FOIA request is a public act: the request itself can be published, and often is.
+    </p>
+
+    <p>
+      One practical asymmetry matters here. This project's evidence is a snapshot of public repositories.
+      FOIA could show how NASA says it decides; it cannot show what the repositories already told us — that
+      the guidance is missing. The two are complementary, and the second one is already in hand.
+    </p>
+
+  </main>
+
+  <footer class="foot">
+    Legal summary, not legal advice. Statutory reference: 5 U.S.C. § 552 (FOIA), as amended by the
+    FOIA Improvement Act of 2016. NASA contacts verified on 2 December 2026 on nasa.gov.
+  </footer>
+
+</div>
+</body>
+</html>
