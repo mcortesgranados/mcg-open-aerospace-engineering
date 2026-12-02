@@ -174,7 +174,9 @@ def render(row: dict, cache_entry: dict | None) -> tuple[str, str]:
         f"- License: {row.get('License') or 'Not specified'}",
         f"- Issue tracker: {'open' if row.get('IssuesEnabled') == 'TRUE' else 'disabled'}",
         f"- Guide source: {row.get('GuideSource') or 'none'}",
-        f"- Screened: {datetime.now(timezone.utc).strftime('%Y-%m-%d')}",
+        # the date the dataset was captured, not the date this file was rebuilt:
+        # re-running the generator must not re-date the evidence
+        f"- Screened: {(row.get('CapturedOn') or '')[:10] or 'unknown'}",
         "",
         "## Why it is silent",
         "",
@@ -296,7 +298,20 @@ def main() -> int:
             f"{r['license']} | {r['days']:.0f} d | `{r['bucket']}` | [{r['file']}]({r['file']}) |"
         )
 
-    index += ["", f"Full list: {len(rows)} dossiers in this directory, one per silent repository.", ""]
+    # Every dossier has to be reachable from this file: an index that stops at the
+    # top 60 leaves 411 pages that only a directory listing can find.
+    index += ["", f"## All {len(rows)} dossiers, A\u2013Z", "",
+              "Grouped by bucket, alphabetical inside each. Every file in this directory is listed once, "
+              "so none is reachable only by listing the folder.", ""]
+    for key in order:
+        group = sorted((r for r in index_rows if r["bucket"] == key), key=lambda r: r["full"].lower())
+        if not group:
+            continue
+        index += [f"### `{key}` \u2014 {len(group)}", ""]
+        for r in group:
+            index.append(f"- [{r['full']}]({r['file']}) \u00b7 {r['lang']} \u00b7 {r['days']:.0f} d")
+        index.append("")
+
     (out / "README.md").write_text("\n".join(index), encoding="utf-8")
 
     print(f"dossiers written: {len(rows)} -> {out}")

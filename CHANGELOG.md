@@ -9,6 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+- `docs/index.html`: new **Contribution analysis** section plus sidebar entry, linking `contribution-targets.html`, the report, `contributions.md`, the silent index and `contribution-targets.md`. The index previously linked none of them, so the whole post-snapshot layer was unreachable from the entry page.
+- `docs/issues/silent/README.md`: now lists all 471 dossiers in a grouped A–Z index. The old file stopped at the top 60, leaving 411 pages reachable only by listing the directory.
+- `tools/generate_silent_dossiers.py`: the "Screened" date now comes from the dataset capture (`CapturedOn`) instead of the build clock, so re-running it no longer re-dates 471 files; and it emits the complete dossier index rather than a truncation.
+
+
 - `docs/repos/nasa-LPDAAC-Data-Resources.html`: the "Basic information" block rebuilt for legibility — four stat tiles (stars, forks, watchers, open issues), then two labelled columns ("Repository" 11 rows, "Contribution scan" 4 rows) with label and value baseline-aligned and values left-aligned, then link pills. Removed three duplications: the description repeated the lede, stars and forks appeared both as chips and as tiles, and the licence printed its SPDX id next to its own long name.
 
 - `docs/repos/nasa-LPDAAC-Data-Resources.html`: a "Glossary of terms" panel between the README and the raw source — 18 entries, rose background with a red left rule to set it apart from the surrounding prose. Expansions are quoted from a named source per entry (the LP DAAC centre page, `stacspec.org`, the sibling repository descriptions); where no source on the page expands a term, the entry describes it instead of guessing, and says so (`GLanCE30`). Entries are keyed by repository in `tools/build_repo_dossier.py`, so each dossier carries its own glossary.
