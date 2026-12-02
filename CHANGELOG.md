@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+- `docs/contribution-targets.html`: every repository row is now followed by a description band spanning all 13 columns — at least 500 characters each (generated range 926–1,697, mean ~1,040), built by `tools/targets_desc.py` from the dataset alone: the repository's own description, its stack and licence terms, a direct answer on whether anyone can contribute (yes / appears open / gated / undocumented / closed) with the evidence behind it, activity and size, measured throughput where available, and the score with a reminder that the label is this project's screening, not the maintainers' statement. Sorting carries each band with its row.
+
+
 - `docs/index.html`: new **Contribution analysis** section plus sidebar entry, linking `contribution-targets.html`, the report, `contributions.md`, the silent index and `contribution-targets.md`. The index previously linked none of them, so the whole post-snapshot layer was unreachable from the entry page.
 - `docs/issues/silent/README.md`: now lists all 471 dossiers in a grouped A–Z index. The old file stopped at the top 60, leaving 411 pages reachable only by listing the directory.
 - `tools/generate_silent_dossiers.py`: the "Screened" date now comes from the dataset capture (`CapturedOn`) instead of the build clock, so re-running it no longer re-dates 471 files; and it emits the complete dossier index rather than a truncation.
